@@ -1,6 +1,6 @@
 # Final exercise: Design an API from one message
 #
-# Press l to read Tuan's message. He builds the server, and you give him the endpoints.
+# Press l to read Tuan's message. Tuan builds the server. You design the endpoints.
 #
 # Task: design the endpoints of the collection pickups. One line per endpoint: method, path, status code,
 # the word key where a key is needed, and the fields of the body where there is one.

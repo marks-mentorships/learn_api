@@ -5,7 +5,7 @@
 # Check it:  press v in the course window
 
 Linh: "Show me booking 12."                               ->
-Quan wants to stay in listing 8. Write his booking down.  ->
+Quan wants to stay in listing 8. Make the booking.        ->
 Hoa arrives a week later. Booking 12 must change.         ->
 Hoa does not come at all. Booking 12 must go.             ->
 Which listings are in Hue?                                ->

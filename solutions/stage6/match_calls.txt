@@ -5,7 +5,7 @@
 # Check it:  press v in the course window
 
 Linh: "Show me booking 12."                               ->  GET /bookings/12
-Quan wants to stay in listing 8. Write his booking down.  ->  POST /bookings
+Quan wants to stay in listing 8. Make the booking.        ->  POST /bookings
 Hoa arrives a week later. Booking 12 must change.         ->  PUT /bookings/12
 Hoa does not come at all. Booking 12 must go.             ->  DELETE /bookings/12
 Which listings are in Hue?                                ->  GET /listings?city=Hue

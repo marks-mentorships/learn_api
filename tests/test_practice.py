@@ -1,10 +1,12 @@
 """The practice server, the endpoint lists and the skill map: the parts that every exercise stands on."""
 
+from importlib import import_module
 from pathlib import Path
 
 import pytest
 import yaml
 
+from checks import helpers
 from checks.helpers import call, practice_api
 from cli.skill_map import levels, render
 from practice.server import DesignError, read_design
@@ -43,6 +45,31 @@ def test_refusals():
         assert call(server, "GET", "/payouts", key="practice-key")[0] == 200
         assert call(server, "GET", "/report")[0] == 500
         assert call(server, "GET", "/bookings?page=zero")[0] == 400
+
+
+def test_a_body_cannot_steer_the_terminal(capsys):
+    with practice_api(show=True) as server:
+        call(server, "POST", "/bookings", {"guest": "x"})
+        server.answer = lambda *_: (200, {}, {})
+        helpers.urllib.request.urlopen(f"http://127.0.0.1:{server.port}/", data=b"\x1b]0;owned\x07").close()
+    printed = capsys.readouterr().out
+    assert "\x1b" not in printed and "\\x1b]0;owned" in printed
+
+
+@pytest.mark.parametrize("name", [str(p.relative_to(ROOT / "solutions").with_suffix("")) for p in sorted((ROOT / "solutions").rglob("*.txt"))
+                                  if "->" in p.read_text(encoding="utf-8") and p.stem not in ("placement", "postman_get", "postman_post", "final_postman")])
+def test_every_wrong_line_gets_one_whole_question(name, monkeypatch):
+    """The engine cuts a message at 200 characters. The question stands at the end, so it must fit."""
+    stage, item = name.split("/")
+    check = import_module(f"checks.{stage}.test_{item}")
+    run = next(getattr(check, test) for test in dir(check) if test.startswith("test_"))
+    monkeypatch.setattr(helpers, "EXERCISES", ROOT / "solutions")
+    right = helpers.answers(f"{name}.txt")
+    for question in right:
+        monkeypatch.setattr(check, "answers", lambda _: {**right, question: "GET /something/else"})
+        with pytest.raises(pytest.fail.Exception) as failure:
+            run()
+        assert question[:70] in failure.value.msg and failure.value.msg.endswith("?") and len(failure.value.msg) <= 200, failure.value.msg
 
 
 def test_filters_and_pages():

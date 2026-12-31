@@ -132,6 +132,11 @@ def pretty(body) -> str:
     return "{" + ", ".join(parts) + "}"
 
 
+def _visible(text: str) -> str:
+    """Control characters written out: any web page can send a body here, and it must not steer the terminal."""
+    return "".join(c if c.isprintable() or c in "\n\t" else repr(c)[1:-1] for c in text)
+
+
 class ApiServer(ThreadingHTTPServer):
     """Serves `design`. `log` holds every request with its answer, and `log_file` gets the same as JSON lines."""
 
@@ -265,7 +270,7 @@ class Handler(BaseHTTPRequestHandler):
                 with server.log_file.open("a", encoding="utf-8") as f:
                     f.write(json.dumps(entry, ensure_ascii=False) + "\n")
             if server.show:
-                print(f"{self.command} {self.path}  ->  {status}" + (f"\n    body: {raw}" if raw else ""), flush=True)
+                print(_visible(f"{self.command} {self.path}  ->  {status}" + (f"\n    body: {raw}" if raw else "")), flush=True)
         payload = b"" if body is None else (pretty(body) + "\n").encode()
         self.send_response(status)
         for name, value in headers.items():

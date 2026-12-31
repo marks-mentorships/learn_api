@@ -2,7 +2,7 @@
 #
 # Mai books listing 5 from 2027-08-01, for 2 nights. The server says: "The body is not valid JSON."
 #
-# Task: repair the body below. It has four mistakes. Change the signs, not the facts.
+# Task: repair the body below. It has four mistakes. Change the punctuation, not the facts.
 #
 # Check it:  press v in the course window
 

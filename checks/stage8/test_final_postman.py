@@ -14,8 +14,5 @@ def test_the_order_was_made_and_cancelled():
     gone = f"/v1/orders/{made[-1]['answer']['id']}"
     ask(any(e["method"] == "DELETE" and e["path"] == gone and e["status"] == 204 for e in log[log.index(made[-1]):]),
         f"The order {gone} still exists. Which call takes it away?")
-
-
-def test_you_read_the_answer():
     found = {question: answer.removesuffix(" No Content") for question, answer in answers("stage8/final_postman.txt").items()}
     one_by_one(found, [("204", "The body was empty. Which number stood next to it?")])

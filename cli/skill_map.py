@@ -17,7 +17,7 @@ def progress(root: Path) -> dict:
 
 def levels(root: Path, verified: set[str]) -> dict[str, int]:
     """Stage id -> level."""
-    *stages, final = yaml.safe_load((root / "curriculum.yaml").read_text(encoding="utf-8"))["stages"]
+    *stages, final = _stages(root)
     found = {}
     for stage in stages:
         exercises = [item["id"] for item in stage["items"] if item["type"] == "exercise"]

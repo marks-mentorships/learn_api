@@ -3,7 +3,7 @@
 # The address:  https://api.homestay.example/bookings/12?lang=vi
 #
 # Task: write each part of this address after its arrow. One part is not written in the address.
-# Which one is it, and what is it anyway?
+# Which one is it, and what does the client use instead?
 #
 # Check it:  press v in the course window
 

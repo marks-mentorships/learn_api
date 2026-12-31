@@ -1,6 +1,7 @@
 """What the checks share: a practice server on a free port, running a learner's script against it, reading answer files.
 
 A check never uses the ports 8400 to 8402. Those belong to the learner's own servers.
+Every check is one test that stops at the first problem, so the learner gets one question at a time.
 """
 
 import json
@@ -46,11 +47,11 @@ def answers(name: str) -> dict[str, str]:
 
 
 def one_by_one(found: dict[str, str], rules: list[tuple[set[str] | str, str]]) -> None:
-    """Compare the answers in order. Stop at the first wrong one with its narrower question: one question at a time."""
+    """Compare the answers in order. Stop at the first wrong one and ask its narrower question."""
     ask(len(found) == len(rules), f"The file needs {len(rules)} lines with an arrow. Press x to get them back.")
     for (question, given), (right, narrower) in zip(found.items(), rules):
         options = {right.lower()} if isinstance(right, str) else {option.lower() for option in right}
-        ask(given.lower() in options, f"{question[:70]} You wrote {given[:40]}. {narrower}")
+        ask(given.lower() in options, f"Your line: {question[:70]} -> {given[:40]}. {narrower}")
 
 
 # --- Servers ---
@@ -86,6 +87,29 @@ def call(server, method: str, path: str, body: dict | None = None, key: str = ""
     except urllib.error.HTTPError as e:
         status, raw = e.code, e.read()
     return status, json.loads(raw) if raw.strip() else None
+
+
+def a_collection_works(design: str, path: str, first: dict, change: dict, wrong: dict) -> None:
+    """A client without a key writes, reads, replaces and deletes one item, and bodies with a gap or a wrong kind are refused."""
+    with practice_api(design) as server:
+        status, made = call(server, "POST", path, first)
+        ask(status not in (404, 405), f"A client sends POST {path}, and your API answers {status}. How does something new get into a collection?")
+        ask(status != 400, f"A client sends a good body to POST {path}. Your API says: {(made or {}).get('error')} Which word in your list asks for that?")
+        ask(status == 201, f"POST {path} answers {status}. Which code says that something new exists now?")
+        one = f"{path}/{made['id']}"
+        status, body = call(server, "GET", one)
+        ask(status == 200 and body["id"] == made["id"], f"A client without a key sends GET {one} and gets {status}. How does it read a single one?")
+        for name in first:
+            status, _ = call(server, "POST", path, {k: v for k, v in first.items() if k != name})
+            ask(status == 400, f"A client forgets {name}, and your API answers {status}. How does your list say which fields the body needs?")
+        status, _ = call(server, "POST", path, {**first, **wrong})
+        ask(status == 400, f"A client sends {json.dumps(wrong)[1:-1]}, and your API takes it. Which kind of value should that field have?")
+        status, _ = call(server, "PUT", one, {**first, **change})
+        ask(status == 200, f"PUT {one} answers {status}. How does a new version take the place of the old one?")
+        status, _ = call(server, "PUT", one, change)
+        ask(status == 400, f"A client sends PUT with one field, and your API answers {status}. Does PUT need less than POST?")
+        status, _ = call(server, "DELETE", one)
+        ask(status == 204, f"DELETE {one} answers {status}. Which code says that it worked, and that there is nothing to show?")
 
 
 def seen_by(name: str) -> list[dict]:
