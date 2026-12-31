@@ -67,7 +67,7 @@ questions:
       d: "Both get the same data"
     answer: d
     explanation: |
-      A server answers the request. It does not care which program sent it. The app turns the data into a nice screen by itself, after the answer has arrived.
+      This server answers the request, and does not look at the program that sent it. The app turns the data into a nice screen by itself, after the answer has arrived.
     related_item: request_and_answer
 
   - id: stage0_06
@@ -81,5 +81,5 @@ questions:
       d: "Nothing, because a body never comes with a status code"
     answer: a
     explanation: |
-      Every answer has a status code, but curl shows only the body unless you ask for more. With `-i` you see the first line. A code from 400 to 499 means that the request is wrong.
+      Every answer has a status code, but curl shows only the body unless you ask for more. With `-i` you see the first line. A code from 400 to 499 means that something is wrong on your side.
     related_item: request_and_answer

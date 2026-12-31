@@ -22,7 +22,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <blockquote>
 <p><strong>Question:</strong> You type one address, and nothing else. What else could the server want to know about you and your request?</p>
 </blockquote>
-<p>The option <code>-v</code> (verbose) shows everything that goes out and everything that comes in:</p>
+<p>The option <code>-v</code> (verbose) shows the first line and the headers of both messages:</p>
 <pre><code class="language-bash">curl -v http://127.0.0.1:8400/listings/4
 </code></pre>
 <details>
@@ -34,7 +34,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 &gt; 
 &lt; HTTP/1.1 200 OK
 &lt; Server: practice-api
-&lt; Date: Thu, 31 Dec 2026 16:46:54 GMT
+&lt; Date: Thu, 31 Dec 2026 17:15:04 GMT
 &lt; Content-Type: application/json
 &lt; Content-Length: 95
 &lt; 
@@ -56,7 +56,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 95
 
@@ -85,7 +85,7 @@ Content-Length: 95
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 401 Unauthorized
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 WWW-Authenticate: Bearer
 Content-Type: application/json
 Content-Length: 83
@@ -111,6 +111,7 @@ Content-Length: 83
 <p>No. Git keeps the old version, and there are programs that search GitHub for keys all day. A key that was public for a minute is not a secret any more. Ask the owner for a new one, and have the old one switched off.</p>
 </details>
 <p>The address is a bad place too. Servers write the addresses they get into their logs.</p>
+<p>Send a key only to an address that starts with <code>https</code>. With <code>http</code>, everybody between you and the server can read it. The practice API uses <code>http</code>, but its requests never leave your computer.</p>
 <p>So keep the key in a <strong>variable</strong> of your shell. Your file then holds only the name of the variable.</p>
 <blockquote>
 <p><strong>Question:</strong> The last two lines below differ only in their quotes. What will each one print?</p>
@@ -127,6 +128,16 @@ I live in $CITY
 <p>In double quotes, your shell replaces the name with the value. In single quotes, it changes nothing.</p>
 </details>
 <p><code>export</code> makes a variable for this tab, and for the programs you start in it. When you close the tab, the variable is gone.</p>
+<h2>Set your key</h2>
+<p>Your key for the practice API is <code>practice-key</code>. Type this in your own tab, and never into a file:</p>
+<pre><code>export HOMESTAY_KEY=practice-key
+</code></pre>
+<p>This key is not a real secret. A real one needs more care, because your shell remembers every line that you type. Let the shell ask for the key instead:</p>
+<ol>
+<li>Type <code>read -rs SHOP_KEY</code>, and press Enter.</li>
+<li>Paste the key, and press Enter. You see nothing while you do it.</li>
+<li>Type <code>export SHOP_KEY</code>.</li>
+</ol>
 <h2>Common mistakes</h2>
 <ul>
 <li>The header holds the key, but the word <code>Bearer</code> is missing.</li>

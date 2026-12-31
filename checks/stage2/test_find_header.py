@@ -7,5 +7,5 @@ def test_every_header_is_found():
         ("User-Agent", "Which line that starts with > holds the word curl?"),
         ("Host", "Which line that starts with > holds 127.0.0.1:8400?"),
         ("Content-Type", "Which line that starts with < holds the word json?"),
-        ("Content-Length", "Which line that starts with < holds a number of characters?"),
+        ("Content-Length", "Which line that starts with < holds only a number?"),
     ])

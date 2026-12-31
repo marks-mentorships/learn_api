@@ -1,4 +1,4 @@
-"""The practice server, the endpoint lists and the skill map: the parts that every exercise stands on."""
+"""The practice server, the endpoint lists and the skill map: the parts that every exercise needs."""
 
 from importlib import import_module
 from pathlib import Path
@@ -45,6 +45,9 @@ def test_refusals():
         assert call(server, "GET", "/payouts", key="practice-key")[0] == 200
         assert call(server, "GET", "/report")[0] == 500
         assert call(server, "GET", "/bookings?page=zero")[0] == 400
+        assert "does not hold a number" in call(server, "GET", "/bookings?min_check_in=20270701")[1]["error"]
+        assert "does not take put" in call(server, "put", "/bookings/12", MAI)[1]["error"]  # methods have capital letters
+        assert server.answer("GET", "/payouts", {}, {"Authorization": "bearer practice-key"}, "")[0] == 200
 
 
 def test_a_body_cannot_steer_the_terminal(capsys):
@@ -59,7 +62,7 @@ def test_a_body_cannot_steer_the_terminal(capsys):
 @pytest.mark.parametrize("name", [str(p.relative_to(ROOT / "solutions").with_suffix("")) for p in sorted((ROOT / "solutions").rglob("*.txt"))
                                   if "->" in p.read_text(encoding="utf-8") and p.stem not in ("placement", "postman_get", "postman_post", "final_postman")])
 def test_every_wrong_line_gets_one_whole_question(name, monkeypatch):
-    """The engine cuts a message at 200 characters. The question stands at the end, so it must fit."""
+    """The engine cuts a message at 200 characters. The question is at the end, so it must fit."""
     stage, item = name.split("/")
     check = import_module(f"checks.{stage}.test_{item}")
     run = next(getattr(check, test) for test in dir(check) if test.startswith("test_"))

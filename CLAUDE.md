@@ -111,7 +111,7 @@ A block without a language is not compared. Use it for the server's own window, 
 
 - Every exercise fails on its untouched scaffold and passes with its solution.
 - Check what reached the server, not how the command is written. `run_script()` in `checks/helpers.py` sends every curl call to a test server, whatever address the script holds.
-- Add typical wrong answers to `WRONG` in `tests/test_engine_smoke.py`, each with words from the question it must get back.
+- Add typical wrong answers to `ANSWERS` in `tests/test_engine_smoke.py`, each with words from the question it must get back. Add right answers in an unusual form too.
 - A message is at most 200 characters and ends with its question. The engine cuts the rest.
 
 ## Quizzes

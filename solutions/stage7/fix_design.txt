@@ -5,14 +5,15 @@
 # Before you start: read only the first line. Can you guess how the second one is spelled?
 #
 # Task: rewrite the list with the rules from the lesson. Keep what a client can do with it.
+# Then ask for every line: may everybody do this?
 # One line is not needed at all. Which one?
 #
 # Try it:    api-learn serve exercises/stage7/fix_design.txt
 # Check it:  press v in the course window
 
-# method  path                    status
+# method  path                    status  key
 GET       /listings               200
 GET       /listings/{id}          200
-POST      /bookings               201
-PUT       /bookings/{id}          200
-DELETE    /bookings/{id}          204
+POST      /bookings               201     key
+PUT       /bookings/{id}          200     key
+DELETE    /bookings/{id}          204     key

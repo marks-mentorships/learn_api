@@ -6,7 +6,7 @@
 # Linh writes: "Listing 3 in Da Nang needs a cleaning on 2027-07-17, for 3 hours. Take the cheapest cleaner
 # in that city who is free."
 #
-# Your key is in the variable CLEANING_KEY. Set it in your own tab: export CLEANING_KEY=cleaning-key
+# The documentation shows your key. Put it in the variable CLEANING_KEY, in your own tab.
 #
 # Task: find the cleaner. Then write the curl command below that orders the cleaning.
 

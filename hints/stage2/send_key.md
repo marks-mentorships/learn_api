@@ -11,5 +11,5 @@ The header has a name, the word `Bearer`, and the key. Which option of curl adds
 Another API wants the header `X-Api-Key`, and the key is in the variable `SHOP_KEY`:
 
 ```
-curl -H "X-Api-Key: $SHOP_KEY" http://shop.example/orders
+curl -H "X-Api-Key: $SHOP_KEY" https://shop.example/orders
 ```

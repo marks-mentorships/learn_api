@@ -15,7 +15,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <h1>What is a body?</h1>
 <h2>From memory</h2>
 <blockquote>
-<p><strong>Question:</strong> Every answer of this API says which format it has. In which header?</p>
+<p><strong>Question:</strong> Every answer with a body says which format the body has. In which header?</p>
 </blockquote>
 <details>
 <summary>Compare</summary>
@@ -71,13 +71,13 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 415 Unsupported Media Type
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 101
 
 {&quot;error&quot;: &quot;The body must be JSON. Your Content-Type header says application/x-www-form-urlencoded.&quot;}
 </code></pre>
-<p>A server does not guess the format. It reads a header, and curl wrote one for you: <code>application/x-www-form-urlencoded</code>. That is the format of old web forms. It is not true here.</p>
+<p>This server does not guess the format. It reads a header, and curl wrote one for you: <code>application/x-www-form-urlencoded</code>. That is the format of web forms. It is not true here.</p>
 </details>
 <blockquote>
 <p><strong>Question:</strong> Which header repairs this, and with which value?</p>
@@ -91,7 +91,7 @@ Content-Length: 101
 </code></pre>
 <pre><code class="language-text">HTTP/1.1 201 Created
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Location: /bookings/58
 Content-Type: application/json
 Content-Length: 83
@@ -127,7 +127,7 @@ Content-Length: 83
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 400 Bad Request
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 78
 
@@ -137,7 +137,7 @@ Content-Length: 78
 </details>
 <h2>The quotes around it</h2>
 <p>JSON is full of double quotes. So put single quotes around the whole body. Then your shell leaves it alone.</p>
-<p>A long body is easier to write in a file. <code>-d @booking.json</code> sends what the file <code>booking.json</code> holds.</p>
+<p>A long body is easier to write in a file. <code>--data-binary @booking.json</code> sends what the file <code>booking.json</code> holds.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li>You forget the <code>Content-Type</code> header, and get a 415. Some other APIs say 400.</li>

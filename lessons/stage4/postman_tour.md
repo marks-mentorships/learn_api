@@ -46,7 +46,7 @@ This is a request in Postman:
 | --- | --- |
 | nothing for `GET`, and `-d` for `POST` | The list to the left of the address. It says `GET` at first |
 | the address | The box next to it |
-| `?city=Hue` | The tab **Params**, one row per filter |
+| `?city=Hanoi` | The tab **Params**, one row per filter |
 | `-H` | The tab **Headers**, one row per header |
 | `-d` | The tab **Body**: choose **raw**, and then **JSON** |
 | Enter | The button **Send** |

@@ -60,12 +60,12 @@ GET   /removeGuest/7           DELETE  /guests/{id}
 </details>
 <h2>Say what happened</h2>
 <p>A client looks at the status code first. When it works, the code depends on the call: 200 for reading and replacing, 201 for something new, 204 when nothing is left to show.</p>
-<p>When it does not work, ask yourself three questions, in this order:</p>
-<ol>
+<p>When it does not work, ask yourself three questions:</p>
+<ul>
 <li>Do I know who is asking, and may they do this?</li>
 <li>Is the request right: its path, its method, its body?</li>
 <li>Is everything fine on my own side?</li>
-</ol>
+</ul>
 <p>You know a code for each case. The table is in the lesson &ldquo;The number in the answer&rdquo;.</p>
 <blockquote>
 <p><strong>Question:</strong> These are two answers to the same mistake. Which one would you like to get?</p>
@@ -86,7 +86,8 @@ GET   /removeGuest/7           DELETE  /guests/{id}
 <summary>Compare</summary>
 <p>Please do not. A real API needs a key for every line with <code>/bookings</code>. The practice API leaves them open, so that you could start without a key.</p>
 </details>
-<p>A key only says who is asking. The server still has to check what this person may do. A guest with a good key may change their own booking, but not the booking of somebody else. That is a 403.</p>
+<p>A key only says who is asking. The server still has to check what this person may do. A guest with a good key may change their own booking, but not the booking of somebody else. That is a 403. Some APIs, such as GitHub, send a 404 here on purpose, so that nobody learns that the thing exists.</p>
+<p>A program gets its key from the owner of the API. A person signs in, and the app then gets a key that works only for this person, and only for a while. Documentation calls it a <strong>token</strong>.</p>
 <h2>From a message to a list</h2>
 <p>Linh writes: &ldquo;Owners want to add photos to a listing. Every guest can look at them. When a photo is bad, the owner takes it away.&rdquo;</p>
 <blockquote>
@@ -128,8 +129,8 @@ DELETE    /photos/{id}    204     key
 <p>When you must change something like that, offer a new version next to the old one. That is why many paths begin with <code>/v1/</code>.</p>
 <h2>Common mistakes</h2>
 <ul>
-<li>An action in the path: <code>/createBooking</code>, <code>/bookings/12/cancel</code>.</li>
-<li>One endpoint per filter: <code>/listingsInHue</code>.</li>
+<li>An action in the path: <code>/addPhoto</code>, <code>/photos/3/remove</code>.</li>
+<li>One endpoint per filter: <code>/photosOfListing3</code>.</li>
 <li>The code 200 for everything, with an error in the body. A client that checks only the code thinks that it worked.</li>
 <li>Endpoints for things that somebody may need one day.</li>
 </ul>

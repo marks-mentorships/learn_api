@@ -18,5 +18,4 @@ def test_the_order_was_made_and_cancelled():
         last = deletes[-1]
         ask(last["path"] == gone, f"You deleted {last['path']}, and the order {gone} still exists. Which id did the answer to your POST hold?")
         ask(False, f"The order {gone} still exists. The server says: {last['answer']['error']} What is missing in your request?")
-    found = {question: answer.removesuffix(" No Content") for question, answer in answers("stage8/final_postman.txt").items()}
-    one_by_one(found, [("204", "The body was empty. Which number did you see next to it?")])
+    one_by_one(answers("stage8/final_postman.txt"), [("204", "The body was empty. Which number did you see next to it?")])

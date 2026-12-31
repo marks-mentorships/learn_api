@@ -64,11 +64,11 @@ Browsers, chat programs and search engines open links on their own, to show a pr
 
 A client looks at the status code first. When it works, the code depends on the call: 200 for reading and replacing, 201 for something new, 204 when nothing is left to show.
 
-When it does not work, ask yourself three questions, in this order:
+When it does not work, ask yourself three questions:
 
-1. Do I know who is asking, and may they do this?
-2. Is the request right: its path, its method, its body?
-3. Is everything fine on my own side?
+- Do I know who is asking, and may they do this?
+- Is the request right: its path, its method, its body?
+- Is everything fine on my own side?
 
 You know a code for each case. The table is in the lesson "The number in the answer".
 
@@ -99,7 +99,9 @@ Please do not. A real API needs a key for every line with `/bookings`. The pract
 
 </details>
 
-A key only says who is asking. The server still has to check what this person may do. A guest with a good key may change their own booking, but not the booking of somebody else. That is a 403.
+A key only says who is asking. The server still has to check what this person may do. A guest with a good key may change their own booking, but not the booking of somebody else. That is a 403. Some APIs, such as GitHub, send a 404 here on purpose, so that nobody learns that the thing exists.
+
+A program gets its key from the owner of the API. A person signs in, and the app then gets a key that works only for this person, and only for a while. Documentation calls it a **token**.
 
 ## From a message to a list
 
@@ -153,8 +155,8 @@ When you must change something like that, offer a new version next to the old on
 
 ## Common mistakes
 
-- An action in the path: `/createBooking`, `/bookings/12/cancel`.
-- One endpoint per filter: `/listingsInHue`.
+- An action in the path: `/addPhoto`, `/photos/3/remove`.
+- One endpoint per filter: `/photosOfListing3`.
 - The code 200 for everything, with an error in the body. A client that checks only the code thinks that it worked.
 - Endpoints for things that somebody may need one day.
 

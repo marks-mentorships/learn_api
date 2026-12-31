@@ -17,7 +17,7 @@ questions:
   - id: stage6_02
     difficulty: medium
     type: multiple_choice
-    prompt: "The app sends `POST /bookings`. No answer comes, so it sends the same request again. What can happen?"
+    prompt: "The app sends `POST /bookings` to the practice API. No answer comes, so it sends the same request again. Both arrive. What happens?"
     options:
       a: "The guest has two bookings"
       b: "The server notices it, and makes only one"
@@ -25,7 +25,7 @@ questions:
       d: "The second one gets a 404"
     answer: a
     explanation: |
-      Every `POST` makes a new booking. The server cannot see that you meant the same one. `POST` is not idempotent.
+      `POST` is not idempotent: here every one makes a new booking. This server cannot see that you meant the same one. Some APIs take a header such as `Idempotency-Key`, and then make only one.
     related_item: send_it_twice
 
   - id: stage6_03

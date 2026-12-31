@@ -4,7 +4,7 @@ Read the address from left to right. Which signs cut it into parts?
 
 ## Hint 2
 
-Four parts are written in it, and the port is not. What does a client use when nobody writes a port? Does that depend on the first word of the address?
+Four parts are written in it. Which one can you not find? What does a client use when nobody writes it? Does that depend on the first word of the address?
 
 ## Hint 3
 

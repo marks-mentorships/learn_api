@@ -40,7 +40,7 @@ curl -i http://127.0.0.1:8400/bookings/58
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -119,14 +119,14 @@ curl -i -X POST http://127.0.0.1:8400/payouts
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 41
 
 {"error": "There is nothing at /hosts."}
 HTTP/1.1 405 Method Not Allowed
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Allow: GET
 Content-Type: application/json
 Content-Length: 56
@@ -134,7 +134,7 @@ Content-Length: 56
 {"error": "/payouts does not take POST. It takes GET."}
 ```
 
-- **404**: no line of the list has this path.
+- **404**: no line of the list has this path. Or a line fits, and the thing itself is not there, like booking 58.
 - **405**: the path is in the list, but not with this method. The header `Allow` names the methods that work.
 
 </details>
@@ -182,7 +182,7 @@ curl http://127.0.0.1:8401/listings/3
 {"error": "There is nothing at /listings/3."}
 ```
 
-The listings are in its memory too. But your list has no line for them, so no client can get them. An API offers what its list says, and nothing else.
+The listings are in its memory too. But your list has no line for them, so no client can get them. An API offers what its list says, and nothing else. (The practice server has one extra: `/` shows its list.)
 
 </details>
 

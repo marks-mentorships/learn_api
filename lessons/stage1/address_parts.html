@@ -33,7 +33,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 158
 
@@ -102,7 +102,7 @@ Content-Length: 158
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 55
 
@@ -136,9 +136,9 @@ Content-Length: 55
 <blockquote>
 <p><strong>Question:</strong> You write <code>town</code> instead of <code>city</code>. Do you get an error, no homes, or something else?</p>
 </blockquote>
-<pre><code class="language-bash">curl -s 'http://127.0.0.1:8400/listings?town=Hue' | tail -1
+<pre><code class="language-bash">curl -sS 'http://127.0.0.1:8400/listings?town=Hue' | tail -1
 </code></pre>
-<p>Here <code>| tail -1</code> keeps only the last line. <code>-s</code> turns off the progress display that curl shows when its output goes to another program.</p>
+<p>Here <code>| tail -1</code> keeps only the last line. <code>-sS</code> turns off the progress display that curl shows when its output goes to another program. Error messages still come through.</p>
 <details>
 <summary>Compare</summary>
 <pre><code class="language-text">], &quot;total&quot;: 12, &quot;page&quot;: 1, &quot;next_page&quot;: null}
@@ -173,7 +173,7 @@ Content-Length: 55
 <h2>Common mistakes</h2>
 <ul>
 <li>No quotes around an address with a <code>?</code> or a <code>&amp;</code>.</li>
-<li>A space in the address. curl then complains about the URL, and sends nothing.</li>
+<li>A space in the address. Inside quotes, curl complains about the URL and sends nothing.</li>
 <li>You trust a 200, and never check if the filter worked.</li>
 <li>You take the first page for the whole list.</li>
 </ul>

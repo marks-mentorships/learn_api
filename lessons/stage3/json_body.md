@@ -2,7 +2,7 @@
 
 ## From memory
 
-> **Question:** Every answer of this API says which format it has. In which header?
+> **Question:** Every answer with a body says which format the body has. In which header?
 
 <details markdown="1">
 <summary>Compare</summary>
@@ -80,14 +80,14 @@ A `\` at the end of a line means: the command goes on in the next line.
 ```text
 HTTP/1.1 415 Unsupported Media Type
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 101
 
 {"error": "The body must be JSON. Your Content-Type header says application/x-www-form-urlencoded."}
 ```
 
-A server does not guess the format. It reads a header, and curl wrote one for you: `application/x-www-form-urlencoded`. That is the format of old web forms. It is not true here.
+This server does not guess the format. It reads a header, and curl wrote one for you: `application/x-www-form-urlencoded`. That is the format of web forms. It is not true here.
 
 </details>
 
@@ -107,7 +107,7 @@ curl -i -H "Content-Type: application/json" \
 ```text
 HTTP/1.1 201 Created
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Location: /bookings/58
 Content-Type: application/json
 Content-Length: 83
@@ -155,7 +155,7 @@ curl -i -H "Content-Type: application/json" \
 ```text
 HTTP/1.1 400 Bad Request
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 78
 
@@ -170,7 +170,7 @@ The first digit says that it is your turn. The body says what to repair. Change 
 
 JSON is full of double quotes. So put single quotes around the whole body. Then your shell leaves it alone.
 
-A long body is easier to write in a file. `-d @booking.json` sends what the file `booking.json` holds.
+A long body is easier to write in a file. `--data-binary @booking.json` sends what the file `booking.json` holds.
 
 ## Common mistakes
 

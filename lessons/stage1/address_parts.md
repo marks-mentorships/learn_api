@@ -29,7 +29,7 @@ Copy the address to paper and draw a line between the parts. Then send the reque
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 158
 
@@ -85,7 +85,7 @@ curl -i 'http://127.0.0.1:8400/listings?city=Vinh'
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 55
 
@@ -132,10 +132,10 @@ So put quotes around every address with a `?`.
 > **Question:** You write `town` instead of `city`. Do you get an error, no homes, or something else?
 
 ```bash
-curl -s 'http://127.0.0.1:8400/listings?town=Hue' | tail -1
+curl -sS 'http://127.0.0.1:8400/listings?town=Hue' | tail -1
 ```
 
-Here `| tail -1` keeps only the last line. `-s` turns off the progress display that curl shows when its output goes to another program.
+Here `| tail -1` keeps only the last line. `-sS` turns off the progress display that curl shows when its output goes to another program. Error messages still come through.
 
 <details markdown="1">
 <summary>Compare</summary>
@@ -184,7 +184,7 @@ A page after the last one is empty. It is not an error, because the collection e
 ## Common mistakes
 
 - No quotes around an address with a `?` or a `&`.
-- A space in the address. curl then complains about the URL, and sends nothing.
+- A space in the address. Inside quotes, curl complains about the URL and sends nothing.
 - You trust a 200, and never check if the filter worked.
 - You take the first page for the whole list.
 

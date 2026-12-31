@@ -40,7 +40,7 @@ Then read the headers of the answer too. One of them tells you how many requests
 
 The protocol is `https`, the host is `api.github.com`, and the path is `/repos/marks-mentorships/learn_terminal`. The body describes one repository, in JSON.
 
-The header is `x-ratelimit-remaining`. Without a key, you have 60 requests in an hour. Did you get a 403? Then you, or somebody else in your network, used them up. Try again later.
+The header is `x-ratelimit-remaining`. Without a key, you have 60 requests in an hour. Did you get a 403 or a 429? Then you, or somebody else in your network, used them up. The body says so. Try again later.
 
 </details>
 

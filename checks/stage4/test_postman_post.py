@@ -13,6 +13,6 @@ def test_the_server_got_the_booking_from_postman():
     ask(last["status"] == 201, f"The server says: {(last['answer'] or {}).get('error', '')} What does that ask you to change in Postman?")
     wrong = next((name for name in RIGHT if last["answer"].get(name) != RIGHT[name]), None)
     ask(wrong is None, f"The booking is made, but {wrong} is {last['answer'].get(wrong)}. What did Lan ask for?")
-    found = {question: answer.split(";")[0].removesuffix(" Created") for question, answer in answers("stage4/postman_post.txt").items()}
+    found = {question: answer.split(";")[0] for question, answer in answers("stage4/postman_post.txt").items()}
     one_by_one(found, [("201", "It worked, but it is not the code of a search. Which number did you see?"),
                        ("application/json", "Which value comes after Content-Type in the last line of the log?")])

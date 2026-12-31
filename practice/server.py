@@ -113,6 +113,8 @@ def pick(rows: list[dict], query: dict) -> list[dict]:
     for name, value in query.items():
         limit, _, field = name.partition("_")
         if limit in ("min", "max") and any(field in row for row in rows):
+            if not all(isinstance(row.get(field), (int, float)) for row in rows):
+                raise Refusal(400, f"{name}: {field} does not hold a number, so min_ and max_ do not work with it.")
             if not value.isdecimal():
                 raise Refusal(400, f"{name} must be a number.")
             rows = [row for row in rows if (row[field] >= int(value) if limit == "min" else row[field] <= int(value))]
@@ -197,7 +199,11 @@ class ApiServer(ThreadingHTTPServer):
 
     def _check_key(self, header: str, headers) -> None:
         bearer = header == "Authorization"
-        if headers.get(header) != (f"Bearer {self.key}" if bearer else self.key):
+        sent = headers.get(header, "")
+        if bearer:
+            scheme, _, sent = sent.partition(" ")
+            sent = sent if scheme.lower() == "bearer" else ""
+        if sent != self.key:
             raise Refusal(401, f"I do not know who you are. Send your key in the {header} header.",
                           {"WWW-Authenticate": "Bearer"} if bearer else {})
 
@@ -283,6 +289,11 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(payload)
 
     do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = do_HEAD = do_OPTIONS = respond
+
+    def __getattr__(self, name: str):  # any other word, such as `put` in small letters
+        if name.startswith("do_"):
+            return self.respond
+        raise AttributeError(name)
 
 
 def make_server(source: str = "homestay", **options) -> ApiServer:

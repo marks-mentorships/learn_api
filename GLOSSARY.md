@@ -46,8 +46,8 @@ One piece of a long list. `next_page` says if there is another one.
 One line with a name, a colon and a value. It says something about the message.
 
 **Key**:
-A secret text that shows who is asking. It travels in a header.
-_Avoid_: token, password
+A secret text that shows who is asking. It travels in a header. A key that an app gets when a person signs in is also called a token.
+_Avoid_: password
 
 **Body**:
 The data in a request or in an answer. It comes after an empty line.

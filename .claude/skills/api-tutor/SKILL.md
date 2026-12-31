@@ -65,7 +65,7 @@ Show the map after every change of a level, and when the learner asks for progre
 The learner sends the requests, and you look at what arrived. Do not send them yourself, and do not trust a description.
 
 - `api-learn serve` runs the homestay API at `http://127.0.0.1:8400`. `api-learn serve cleaning` runs another one at port 8402. The learner starts them in a tab of their own.
-- `workspace/homestay.jsonl` and `workspace/cleaning.jsonl` hold every request that arrived, with its headers, its body and the answer. Read the last lines after the learner says that a request is sent. Quote the line, and let the learner say what it means. `User-Agent` shows if it came from curl or from Postman.
+- `workspace/homestay.jsonl`, `workspace/cleaning.jsonl` and `workspace/design.jsonl` (the learner's own list) hold every request that arrived, with its headers, its body and the answer. Read the last lines after the learner says that a request is sent. Quote the line, and let the learner say what it means. `User-Agent` shows if it came from curl or from Postman.
 - `practice/homestay.txt` is the list of endpoints. For a design task, let the learner write a list of their own and start it with `api-learn serve my_list.txt`, at port 8401. The key of both is `practice-key`.
 - Never open or quote `solutions/`. Do not solve an exercise of the course. Set a task of your own with another listing or booking.
 

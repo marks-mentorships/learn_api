@@ -16,7 +16,7 @@ curl -i http://127.0.0.1:8400/listings/99
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -69,6 +69,8 @@ The first digit of the status code says whose turn it is:
 | **4xx** | The request is wrong | Yours. Change the request |
 | **5xx** | The server failed | The owner's. Wait, or tell them |
 
+One code is special: **429** means that you asked too often. Then wait, and send the same request again.
+
 There is also **3xx**: "look at this other address". A browser goes there by itself. curl does it when you add `-L`.
 
 ![Three answers: 200 means done, 404 means change your request, 500 means the server must be repaired](../../images/stage0/status_codes/01_whose_turn.png)
@@ -82,9 +84,9 @@ You do not have to learn this table. Read the first digit, then read the body of
 | 200 | OK | Here it is |
 | 201 | Created | Something new exists now |
 | 204 | No Content | It worked, and there is nothing to show |
-| 400 | Bad Request | I do not understand your request |
+| 400 | Bad Request | Something in your request is wrong |
 | 401 | Unauthorized | I do not know who you are |
-| 403 | Forbidden | I know who you are, and you may not do this |
+| 403 | Forbidden | I understand you, and you may not do this |
 | 404 | Not Found | There is nothing at this address |
 | 405 | Method Not Allowed | The address is fine, but you cannot do that here |
 | 429 | Too Many Requests | Slow down |
@@ -105,7 +107,7 @@ curl -i http://127.0.0.1:8400/listings/three
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 44
 
@@ -121,7 +123,9 @@ A 4: it is your turn. The request names a listing that does not exist. The body 
 <details markdown="1">
 <summary>Compare</summary>
 
-After a 500 it can help. The server may be fine again in a minute, and your request was never the problem. After a 404 it cannot. The same wrong question gets the same answer.
+After a 500 it can help. The server may be fine again in a minute. Be careful with a request that makes something new: Stage 6 shows why.
+
+After a 404 it rarely helps. The same question gets the same answer, until somebody adds what you asked for.
 
 </details>
 
@@ -129,6 +133,6 @@ After a 500 it can help. The server may be fine again in a minute, and your requ
 
 - You see an error in the body, but you never look at the code. Add `-i`.
 - You repeat a request that got a 4xx, and hope. Change something first.
-- You mix up 401 and 403. With 401 the server asks "Who are you?" With 403 it knows, and still says no.
+- You mix up 401 and 403. With 401 the server asks "Who are you?" With 403 the answer is no, and the same key will not change that.
 
 Press `n` and do the exercise.

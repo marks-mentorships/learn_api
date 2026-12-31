@@ -99,7 +99,7 @@ curl -i http://127.0.0.1:8400/listings/3
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 101
 
@@ -132,7 +132,7 @@ Try it, and look at both.
 <details markdown="1">
 <summary>Compare</summary>
 
-You see the same data, and the server prints the same line as before. The server does not know if a person, a phone or a script asked. The same request gets the same answer.
+You see the same data, and the server prints the same line as before. This server gives every program the same answer. It could see which program asked: Stage 2 shows you the line that says it.
 
 There may be a second line: `GET /favicon.ico  ->  404`. Browsers ask for a small picture for the tab, even when nobody told them to. This API has none.
 

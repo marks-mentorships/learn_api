@@ -10,7 +10,7 @@ Write the number down. You will meet it on this page.
 
 > **Question:** You type one address, and nothing else. What else could the server want to know about you and your request?
 
-The option `-v` (verbose) shows everything that goes out and everything that comes in:
+The option `-v` (verbose) shows the first line and the headers of both messages:
 
 ```bash
 curl -v http://127.0.0.1:8400/listings/4
@@ -27,7 +27,7 @@ curl -v http://127.0.0.1:8400/listings/4
 > 
 < HTTP/1.1 200 OK
 < Server: practice-api
-< Date: Thu, 31 Dec 2026 16:46:54 GMT
+< Date: Thu, 31 Dec 2026 17:15:04 GMT
 < Content-Type: application/json
 < Content-Length: 95
 < 
@@ -60,7 +60,7 @@ curl -i -H "X-Homework: done" http://127.0.0.1:8400/listings/4
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 95
 
@@ -106,7 +106,7 @@ curl -i http://127.0.0.1:8400/payouts
 ```text
 HTTP/1.1 401 Unauthorized
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 WWW-Authenticate: Bearer
 Content-Type: application/json
 Content-Length: 83
@@ -147,6 +147,8 @@ No. Git keeps the old version, and there are programs that search GitHub for key
 
 The address is a bad place too. Servers write the addresses they get into their logs.
 
+Send a key only to an address that starts with `https`. With `http`, everybody between you and the server can read it. The practice API uses `http`, but its requests never leave your computer.
+
 So keep the key in a **variable** of your shell. Your file then holds only the name of the variable.
 
 > **Question:** The last two lines below differ only in their quotes. What will each one print?
@@ -170,6 +172,20 @@ In double quotes, your shell replaces the name with the value. In single quotes,
 </details>
 
 `export` makes a variable for this tab, and for the programs you start in it. When you close the tab, the variable is gone.
+
+## Set your key
+
+Your key for the practice API is `practice-key`. Type this in your own tab, and never into a file:
+
+```
+export HOMESTAY_KEY=practice-key
+```
+
+This key is not a real secret. A real one needs more care, because your shell remembers every line that you type. Let the shell ask for the key instead:
+
+1. Type `read -rs SHOP_KEY`, and press Enter.
+2. Paste the key, and press Enter. You see nothing while you do it.
+3. Type `export SHOP_KEY`.
 
 ## Common mistakes
 

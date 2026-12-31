@@ -25,7 +25,7 @@ questions:
       d: "The header with the format"
     answer: d
     explanation: |
-      415 is about the format. Without `-H "Content-Type: application/json"`, curl says that the body is an old web form. `-d` makes it a `POST` by itself.
+      415 is about the format. Without `-H "Content-Type: application/json"`, curl says that the body is a web form. `-d` makes it a `POST` by itself.
     related_item: create_booking
 
   - id: stage3_03

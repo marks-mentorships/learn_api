@@ -7,7 +7,7 @@ RIGHT = {"listing_id": 5, "guest": "Nam", "check_in": "2027-08-20", "nights": 4}
 def test_the_booking_is_made():
     with practice_api() as server:
         log = run_script("stage3/read_error.sh", server)
-    last = log[-1]
+    last = next((entry for entry in reversed(log) if entry["method"] == "POST"), log[-1])
     ask(last["method"] == "POST", f"The server got a {last['method']}. Which option of curl carries a body, and turns the call into a POST?")
     ask(last["path"] == "/bookings", f"The server got POST {last['path']}. Where do the bookings live?")
     ask(last["status"] != 415, "The server answered 415. What did curl tell it about the format of your body?")

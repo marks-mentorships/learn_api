@@ -49,11 +49,11 @@ questions:
     options:
       a: "401"
       b: "403"
-      c: "400"
+      c: "500"
       d: "405"
     answer: b
     explanation: |
-      The server knows who is asking, so it is not a 401. The path and the method are fine. But this guest may not do it: 403.
+      The server knows who is asking, so it is not a 401. The path and the method are fine. But this guest may not do it: 403. Some APIs, such as GitHub, send a 404 here on purpose, so that nobody learns that the thing exists.
     related_item: plan_errors
 
   - id: stage7_05

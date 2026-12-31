@@ -24,7 +24,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -81,6 +81,7 @@ Content-Length: 41
 </tr>
 </tbody>
 </table>
+<p>One code is special: <strong>429</strong> means that you asked too often. Then wait, and send the same request again.</p>
 <p>There is also <strong>3xx</strong>: &ldquo;look at this other address&rdquo;. A browser goes there by itself. curl does it when you add <code>-L</code>.</p>
 <p><img alt="Three answers: 200 means done, 404 means change your request, 500 means the server must be repaired" src="../../images/stage0/status_codes/01_whose_turn.png" /></p>
 <h2>The codes you will meet</h2>
@@ -112,7 +113,7 @@ Content-Length: 41
 <tr>
 <td>400</td>
 <td>Bad Request</td>
-<td>I do not understand your request</td>
+<td>Something in your request is wrong</td>
 </tr>
 <tr>
 <td>401</td>
@@ -122,7 +123,7 @@ Content-Length: 41
 <tr>
 <td>403</td>
 <td>Forbidden</td>
-<td>I know who you are, and you may not do this</td>
+<td>I understand you, and you may not do this</td>
 </tr>
 <tr>
 <td>404</td>
@@ -161,7 +162,7 @@ Content-Length: 41
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:54 GMT
+Date: Thu, 31 Dec 2026 17:15:03 GMT
 Content-Type: application/json
 Content-Length: 44
 
@@ -174,13 +175,14 @@ Content-Length: 44
 </blockquote>
 <details>
 <summary>Compare</summary>
-<p>After a 500 it can help. The server may be fine again in a minute, and your request was never the problem. After a 404 it cannot. The same wrong question gets the same answer.</p>
+<p>After a 500 it can help. The server may be fine again in a minute. Be careful with a request that makes something new: Stage 6 shows why.</p>
+<p>After a 404 it rarely helps. The same question gets the same answer, until somebody adds what you asked for.</p>
 </details>
 <h2>Common mistakes</h2>
 <ul>
 <li>You see an error in the body, but you never look at the code. Add <code>-i</code>.</li>
 <li>You repeat a request that got a 4xx, and hope. Change something first.</li>
-<li>You mix up 401 and 403. With 401 the server asks &ldquo;Who are you?&rdquo; With 403 it knows, and still says no.</li>
+<li>You mix up 401 and 403. With 401 the server asks &ldquo;Who are you?&rdquo; With 403 the answer is no, and the same key will not change that.</li>
 </ul>
 <p>Press <code>n</code> and do the exercise.</p>
 </body>

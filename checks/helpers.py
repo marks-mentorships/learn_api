@@ -51,6 +51,7 @@ def one_by_one(found: dict[str, str], rules: list[tuple[set[str] | str, str]]) -
     ask(len(found) == len(rules), f"The file needs {len(rules)} lines with an arrow. Press x to get them back.")
     for (question, given), (right, narrower) in zip(found.items(), rules):
         options = {right.lower()} if isinstance(right, str) else {option.lower() for option in right}
+        given = re.sub(r"^(\d{3}) (?!or\b)\D*$", r"\1", given)
         ask(given.lower() in options, f"Your line: {question[:70]} -> {given[:40]}. {narrower}")
 
 
@@ -89,7 +90,7 @@ def call(server, method: str, path: str, body: dict | None = None, key: str = ""
     return status, json.loads(raw) if raw.strip() else None
 
 
-def a_collection_works(design: str, path: str, first: dict, change: dict, wrong: dict, open_to_all: set[str]) -> None:
+def a_collection_works(design: str, path: str, first: dict, change: dict, wrong: list[dict], open_to_all: set[str]) -> None:
     """A client with a key can write, read, replace and delete one item, and a wrong body is refused.
 
     Without a key, only the methods in `open_to_all` work. A key where none is needed does no harm, so that comes last.
@@ -108,10 +109,12 @@ def a_collection_works(design: str, path: str, first: dict, change: dict, wrong:
         for name in first:
             status, _ = send("POST", path, {k: v for k, v in first.items() if k != name})
             ask(status == 400, f"A client forgets {name}, and your API answers {status}. How does your list say which fields the body needs?")
-        status, _ = send("POST", path, {**first, **wrong})
-        ask(status == 400, f"A client sends {json.dumps(wrong)[1:-1]}, and your API takes it. Which kind of value should that field have?")
+        for bad in wrong:
+            status, _ = send("POST", path, {**first, **bad})
+            ask(status == 400, f"A client sends {json.dumps(bad)[1:-1]}, and your API takes it. Which kind of value should that field have?")
         status, _ = send("PUT", one, {**first, **change})
-        ask(status == 200, f"PUT {one} answers {status}. How does a new version take the place of the old one?")
+        ask(status not in (404, 405), f"PUT {one} answers {status}. How does a new version take the place of the old one?")
+        ask(status in (200, 204), f"PUT {one} answers {status}. Which code says that the new version is in place?")
         status, _ = send("PUT", one, change)
         ask(status == 400, f"A client sends PUT with one field, and your API answers {status}. Does PUT need less than POST?")
         status, body = send("GET", path)
@@ -120,6 +123,8 @@ def a_collection_works(design: str, path: str, first: dict, change: dict, wrong:
             status, _ = call(server, method, to, first if method in ("POST", "PUT") else None)
             ask(method not in open_to_all or status != 401, f"Somebody without a key sends {method} {to}, and gets a 401. Who may do that?")
             ask(method in open_to_all or status in (401, 404, 405), f"Somebody without a key sends {method} {to}, and it works ({status}). Who may do that?")
+        extra = next((str(e) for e in server.design if not re.fullmatch(rf"(GET|POST) {path}|(GET|PUT|DELETE) {path}/\{{\w+\}}", str(e))), None)
+        ask(extra is None, f"{extra}: can a filter on another line do this, or did nobody ask for it?")
         status, _ = send("DELETE", one)
         ask(status == 204, f"DELETE {one} answers {status}. Which code says that it worked, and that there is nothing to show?")
 
@@ -158,6 +163,8 @@ def run_script(name: str, server, address: str = "127.0.0.1:8400", **env) -> lis
         words = (re.findall(r"^(?:curl: .*|.*(?:not found|syntax error|unexpected).*)$", done.stderr, re.M) or [""])[-1]
         pytest.fail(f"No request reached the server. The terminal says: {words[:90]} Which part of the command does it mean?"
                     if words else "No request reached the server. What does curl need after its own name?")
+    small = next((e["method"] for e in server.log if not e["method"].isupper()), None)
+    ask(small is None, f"The server got the method {small}, and it knows no such word. How does the lesson write it?")
     hosts = {address, address.replace("127.0.0.1", "localhost")}
     lost = next((e["headers"].get("Host", "") for e in server.log if e["headers"].get("Host", "") not in hosts), None)
     ask(lost is None, f"You asked {lost}. Which address does the window of the server show?")

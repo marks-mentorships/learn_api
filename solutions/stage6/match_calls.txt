@@ -1,6 +1,6 @@
 # Exercise: Which call is it?
 #
-# Task: after each arrow, write the call that does it: the method and the path, such as GET /listings/3
+# Task: after each arrow, write the call of the homestay API that does it. Method and path, such as GET /listings/3
 #
 # Check it:  press v in the course window
 

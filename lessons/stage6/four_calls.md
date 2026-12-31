@@ -73,7 +73,7 @@ curl -i -X PUT -H "Content-Type: application/json" \
 ```text
 HTTP/1.1 400 Bad Request
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 63
 
@@ -98,7 +98,7 @@ curl -i -X PUT -H "Content-Type: application/json" \
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 84
 
@@ -124,11 +124,11 @@ curl -i http://127.0.0.1:8400/bookings/20
 ```text
 HTTP/1.1 204 No Content
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -173,7 +173,7 @@ curl -i -X PATCH http://127.0.0.1:8400/bookings/21
 ```text
 HTTP/1.1 405 Method Not Allowed
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Allow: GET, PUT, DELETE
 Content-Type: application/json
 Content-Length: 74

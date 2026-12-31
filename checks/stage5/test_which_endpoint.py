@@ -1,8 +1,12 @@
-from checks.helpers import answers, one_by_one
+import re
+
+from checks.helpers import answers, ask, one_by_one
 
 
 def test_every_request_finds_its_endpoint():
-    found = {question: " ".join(answer.split()).rstrip(".") for question, answer in answers("stage5/which_endpoint.txt").items()}
+    found = {question: re.sub(r"( \d{3})?\.?$", "", " ".join(answer.split())) for question, answer in answers("stage5/which_endpoint.txt").items()}
+    bare = next((f"{question} -> {answer[:40]}" for question, answer in found.items() if answer.startswith("/")), None)
+    ask(bare is None, f"Your line: {bare}. One path can be in the list more than once. Which word makes the difference?")
     one_by_one(found, [
         ("GET /listings/{id}", "What does the list have instead of the number?"),
         ("GET /listings", "Is a query part of the endpoint, or only of this one request?"),

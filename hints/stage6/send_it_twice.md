@@ -4,7 +4,7 @@ What does the server hold after the first request? Now the same request comes ag
 
 ## Hint 2
 
-Let the server count for you: `curl -s http://127.0.0.1:8400/bookings | tail -1` shows the total. What is it at the start, after the first request, and after the second one?
+Let the server count for you: `curl -sS http://127.0.0.1:8400/bookings | tail -1` shows the total. What is it at the start, after the first request, and after the second one?
 
 ## Hint 3
 

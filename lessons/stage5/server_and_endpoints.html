@@ -41,7 +41,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -97,14 +97,14 @@ curl -i -X POST http://127.0.0.1:8400/payouts
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Content-Type: application/json
 Content-Length: 41
 
 {&quot;error&quot;: &quot;There is nothing at /hosts.&quot;}
 HTTP/1.1 405 Method Not Allowed
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:46:55 GMT
+Date: Thu, 31 Dec 2026 17:15:04 GMT
 Allow: GET
 Content-Type: application/json
 Content-Length: 56
@@ -112,7 +112,7 @@ Content-Length: 56
 {&quot;error&quot;: &quot;/payouts does not take POST. It takes GET.&quot;}
 </code></pre>
 <ul>
-<li><strong>404</strong>: no line of the list has this path.</li>
+<li><strong>404</strong>: no line of the list has this path. Or a line fits, and the thing itself is not there, like booking 58.</li>
 <li><strong>405</strong>: the path is in the list, but not with this method. The header <code>Allow</code> names the methods that work.</li>
 </ul>
 </details>
@@ -144,7 +144,7 @@ curl http://127.0.0.1:8401/listings/3
 ], &quot;total&quot;: 4, &quot;page&quot;: 1, &quot;next_page&quot;: null}
 {&quot;error&quot;: &quot;There is nothing at /listings/3.&quot;}
 </code></pre>
-<p>The listings are in its memory too. But your list has no line for them, so no client can get them. An API offers what its list says, and nothing else.</p>
+<p>The listings are in its memory too. But your list has no line for them, so no client can get them. An API offers what its list says, and nothing else. (The practice server has one extra: <code>/</code> shows its list.)</p>
 </details>
 <p>So this is what <strong>designing an API</strong> means: you decide what is in that list. The practice server does the work behind each line by itself. In a real project, an engineer like Tuan writes that part.</p>
 <h2>Common mistakes</h2>
