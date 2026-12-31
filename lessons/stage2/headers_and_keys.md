@@ -27,7 +27,7 @@ curl -v http://127.0.0.1:8400/listings/4
 > 
 < HTTP/1.1 200 OK
 < Server: practice-api
-< Date: Thu, 31 Dec 2026 17:15:04 GMT
+< Date: Thu, 31 Dec 2026 17:16:36 GMT
 < Content-Type: application/json
 < Content-Length: 95
 < 
@@ -60,7 +60,7 @@ curl -i -H "X-Homework: done" http://127.0.0.1:8400/listings/4
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Content-Type: application/json
 Content-Length: 95
 
@@ -106,7 +106,7 @@ curl -i http://127.0.0.1:8400/payouts
 ```text
 HTTP/1.1 401 Unauthorized
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 WWW-Authenticate: Bearer
 Content-Type: application/json
 Content-Length: 83
@@ -134,6 +134,8 @@ A bearer is somebody who carries something. The line says: "Whoever carries this
 
 Other APIs use a header with another name, such as `X-Api-Key: <your key>`. The documentation says which one.
 
+Send a key only to an address that starts with `https`. With `http`, everybody between you and the server can read it. The practice API uses `http`, but its requests never leave your computer.
+
 ## Where a key must not be
 
 > **Question:** You put a key in a file and push the file to GitHub. An hour later you delete the key. Is it secret again?
@@ -146,8 +148,6 @@ No. Git keeps the old version, and there are programs that search GitHub for key
 </details>
 
 The address is a bad place too. Servers write the addresses they get into their logs.
-
-Send a key only to an address that starts with `https`. With `http`, everybody between you and the server can read it. The practice API uses `http`, but its requests never leave your computer.
 
 So keep the key in a **variable** of your shell. Your file then holds only the name of the variable.
 

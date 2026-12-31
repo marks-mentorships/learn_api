@@ -40,7 +40,7 @@ curl -i http://127.0.0.1:8400/bookings/58
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -119,14 +119,14 @@ curl -i -X POST http://127.0.0.1:8400/payouts
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Content-Type: application/json
 Content-Length: 41
 
 {"error": "There is nothing at /hosts."}
 HTTP/1.1 405 Method Not Allowed
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Allow: GET
 Content-Type: application/json
 Content-Length: 56

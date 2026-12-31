@@ -80,7 +80,7 @@ A `\` at the end of a line means: the command goes on in the next line.
 ```text
 HTTP/1.1 415 Unsupported Media Type
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Content-Type: application/json
 Content-Length: 101
 
@@ -107,7 +107,7 @@ curl -i -H "Content-Type: application/json" \
 ```text
 HTTP/1.1 201 Created
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Location: /bookings/58
 Content-Type: application/json
 Content-Length: 83
@@ -155,7 +155,7 @@ curl -i -H "Content-Type: application/json" \
 ```text
 HTTP/1.1 400 Bad Request
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Content-Type: application/json
 Content-Length: 78
 

@@ -34,7 +34,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 &gt; 
 &lt; HTTP/1.1 200 OK
 &lt; Server: practice-api
-&lt; Date: Thu, 31 Dec 2026 17:15:04 GMT
+&lt; Date: Thu, 31 Dec 2026 17:16:36 GMT
 &lt; Content-Type: application/json
 &lt; Content-Length: 95
 &lt; 
@@ -56,7 +56,7 @@ details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}sum
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 Content-Type: application/json
 Content-Length: 95
 
@@ -85,7 +85,7 @@ Content-Length: 95
 <summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 401 Unauthorized
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:15:04 GMT
+Date: Thu, 31 Dec 2026 17:16:36 GMT
 WWW-Authenticate: Bearer
 Content-Type: application/json
 Content-Length: 83
@@ -102,6 +102,7 @@ Content-Length: 83
 <p>A bearer is somebody who carries something. The line says: &ldquo;Whoever carries this key may come in.&rdquo;</p>
 <p><img alt="A request without a key stops at the door of the payouts. A request with a key gets in" src="../../images/stage2/headers_and_keys/01_key_in_a_header.png" /></p>
 <p>Other APIs use a header with another name, such as <code>X-Api-Key: &lt;your key&gt;</code>. The documentation says which one.</p>
+<p>Send a key only to an address that starts with <code>https</code>. With <code>http</code>, everybody between you and the server can read it. The practice API uses <code>http</code>, but its requests never leave your computer.</p>
 <h2>Where a key must not be</h2>
 <blockquote>
 <p><strong>Question:</strong> You put a key in a file and push the file to GitHub. An hour later you delete the key. Is it secret again?</p>
@@ -111,7 +112,6 @@ Content-Length: 83
 <p>No. Git keeps the old version, and there are programs that search GitHub for keys all day. A key that was public for a minute is not a secret any more. Ask the owner for a new one, and have the old one switched off.</p>
 </details>
 <p>The address is a bad place too. Servers write the addresses they get into their logs.</p>
-<p>Send a key only to an address that starts with <code>https</code>. With <code>http</code>, everybody between you and the server can read it. The practice API uses <code>http</code>, but its requests never leave your computer.</p>
 <p>So keep the key in a <strong>variable</strong> of your shell. Your file then holds only the name of the variable.</p>
 <blockquote>
 <p><strong>Question:</strong> The last two lines below differ only in their quotes. What will each one print?</p>
