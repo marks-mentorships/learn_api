@@ -15,3 +15,6 @@ certificate.html
 workspace/
 
 drawings/node_modules
+
+# The endpoint list that a learner writes in Stage 5
+my_list.txt

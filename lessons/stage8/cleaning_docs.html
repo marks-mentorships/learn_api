@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Cleaning API, version 1</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>Cleaning API, version 1</h1>
+<p>This is the final. There is no lesson for it. You get what you would get at work: the documentation of the API.</p>
+<p>Start the API in its own tab with <code>api-learn serve cleaning</code>.</p>
+<h2>Base address</h2>
+<p><code>http://127.0.0.1:8402</code></p>
+<h2>Authentication</h2>
+<p>Every request needs your key in the header <code>X-Api-Key</code>. Your key is <code>cleaning-key</code>.</p>
+<h2>Cleaners</h2>
+<h3>GET /v1/cleaners</h3>
+<p>Returns the cleaners, 20 per page.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>city</code></td>
+<td>Only cleaners in this city</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td><code>yes</code>: only cleaners who can take an order. <code>no</code>: only those who cannot</td>
+</tr>
+<tr>
+<td><code>max_rate</code></td>
+<td>Only cleaners who cost at most this much</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>The number of the page</td>
+</tr>
+</tbody>
+</table>
+<p>Every cleaner has these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Kind</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>number</td>
+<td>The number of the cleaner</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>text</td>
+<td>The first name</td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td>text</td>
+<td>Where the cleaner works</td>
+</tr>
+<tr>
+<td><code>rate</code></td>
+<td>number</td>
+<td>The price of one hour, in VND</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td>text</td>
+<td><code>yes</code> or <code>no</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Orders</h2>
+<h3>POST /v1/orders</h3>
+<p>Orders a cleaning. The body is JSON, and all fields are required.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Kind</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cleaner_id</code></td>
+<td>number</td>
+<td>Who comes</td>
+</tr>
+<tr>
+<td><code>listing_id</code></td>
+<td>number</td>
+<td>Where to clean</td>
+</tr>
+<tr>
+<td><code>day</code></td>
+<td>date, such as <code>2027-07-01</code></td>
+<td>When</td>
+</tr>
+<tr>
+<td><code>hours</code></td>
+<td>number</td>
+<td>For how long</td>
+</tr>
+</tbody>
+</table>
+<p>Returns 201 and the order, with its <code>id</code>.</p>
+<h3>GET /v1/orders/{id}</h3>
+<p>Returns one order.</p>
+<h3>DELETE /v1/orders/{id}</h3>
+<p>Cancels an order. Returns 204.</p>
+<h2>Errors</h2>
+<p>The body of an error holds one sentence in the field <code>error</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>A field is missing, or its value does not fit</td>
+</tr>
+<tr>
+<td>401</td>
+<td>The key is missing or wrong</td>
+</tr>
+<tr>
+<td>404</td>
+<td>There is no such order</td>
+</tr>
+<tr>
+<td>415</td>
+<td>The body is not marked as JSON</td>
+</tr>
+</tbody>
+</table>
+<p>Go back to the course window, and do the exercise.</p>
+</body>
+</html>

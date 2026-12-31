@@ -1,0 +1,141 @@
+topic: stage8
+questions:
+  - id: stage8_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "A friend says: \"Their API is broken. I get a 401.\" What do you answer?"
+    options:
+      a: "\"It works. It wants to know who you are\""
+      b: "\"It is broken. Wait for an hour or two\""
+      c: "\"It works. The thing you want does not exist\""
+      d: "\"It is broken. Tell the owner of the server\""
+    answer: a
+    explanation: |
+      A server that answers is not down. 401 means that the key is missing or wrong.
+    related_item: status_codes
+
+  - id: stage8_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An app sends `GET https://api.shop.example/orders/77?lang=en`. How does the documentation most likely name this endpoint?"
+    options:
+      a: "`GET /orders/77`"
+      b: "`GET /orders/{id}`"
+      c: "`GET /orders/{id}?lang=en`"
+      d: "`GET https://api.shop.example`"
+    answer: b
+    explanation: |
+      Take the host and the query away, and put a name in the place of the number. What is left is the method and the path of the endpoint.
+    related_item: server_and_endpoints
+
+  - id: stage8_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An adds up all prices from one answer. Its last line says `\"next_page\": 2`. What does Linh get?"
+    options:
+      a: "A sum that is too high"
+      b: "The right sum"
+      c: "A sum that is too low"
+      d: "No sum, but an error"
+    answer: c
+    explanation: |
+      There is a second page, and its prices are missing. Nothing looks wrong, and that makes this mistake dangerous.
+    related_item: every_booking
+
+  - id: stage8_04
+    difficulty: medium
+    type: multiple_choice
+    prompt: "A company puts its secret API key into its phone app. Everybody can download the app. What is the problem?"
+    options:
+      a: "The app gets slower with every new user"
+      b: "People can take the key out, and use it"
+      c: "The key works in only one country"
+      d: "Two phones cannot use a key at the same time"
+    answer: b
+    explanation: |
+      Whoever carries the key may come in. What you give to every phone is not a secret.
+    related_item: headers_and_keys
+
+  - id: stage8_05
+    difficulty: hard
+    type: multiple_choice
+    prompt: "The server says: `The body is not valid JSON. Look at line 4.` Line 4 looks fine. Where do you look next?"
+    options:
+      a: "At the end of line 3"
+      b: "At the headers of the request"
+      c: "At the port in the address"
+      d: "At the last line of the body"
+    answer: a
+    explanation: |
+      The server stops where it cannot go on. A comma that is missing at the end of line 3 makes line 4 a surprise.
+    related_item: fix_json
+
+  - id: stage8_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "A request works in Postman. Your curl command with the same body gets a 415. What did Postman do that you forgot?"
+    options:
+      a: "It sent the request two times"
+      b: "It signed you in with an account"
+      c: "It asked another port of the server"
+      d: "It added the header `Content-Type`"
+    answer: d
+    explanation: |
+      Postman writes this header when you choose JSON. With curl you write it yourself, with `-H`.
+    related_item: postman_tour
+
+  - id: stage8_07
+    difficulty: easy
+    type: multiple_choice
+    prompt: "Two servers run on your laptop. How does a request find the right one?"
+    options:
+      a: "By the path"
+      b: "By the method"
+      c: "By the port"
+      d: "By the key"
+    answer: c
+    explanation: |
+      The host brings the request to your laptop. The port brings it to one of the programs there. Only then does somebody read the path.
+    related_item: server_and_endpoints
+
+  - id: stage8_08
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An app has to change a booking over a bad network. Why is `PUT` better for this than `POST`?"
+    options:
+      a: "You can send it again without harm"
+      b: "It is faster when the network is slow"
+      c: "It does not need a body at all"
+      d: "The server asks the guest before it changes anything"
+    answer: a
+    explanation: |
+      `PUT` is idempotent. When no answer comes, the app sends it again, and the booking is the same after one call or after three.
+    related_item: four_calls
+
+  - id: stage8_09
+    difficulty: medium
+    type: multiple_choice
+    prompt: "A colleague wants the endpoint `GET /getTodaysPickupsForDrivers`. What do you offer?"
+    options:
+      a: "`POST /pickups/search`"
+      b: "`GET /pickups/today/drivers`"
+      c: "`GET /todaysPickupsForDrivers`"
+      d: "`GET /pickups?day=2027-07-14`"
+    answer: d
+    explanation: |
+      The thing is a pickup, the method is the action, and the day is a filter. The endpoint `GET /pickups` can do it, for this day and for every other one.
+    related_item: design_rules
+
+  - id: stage8_10
+    difficulty: hard
+    type: multiple_choice
+    prompt: "Linh writes: \"Guests should be able to cancel a cleaning.\" Which line does your list need, and what does the app see when it works?"
+    options:
+      a: "`GET /cleanings/{id}/cancel`, and a 200"
+      b: "`DELETE /cleanings/{id}`, and a 204"
+      c: "`POST /cancelCleaning`, and a 201"
+      d: "`DELETE /cleanings`, and a 404"
+    answer: b
+    explanation: |
+      Cancel means take away, so the method is `DELETE`. It is about one cleaning, so the path holds its id. Nothing is left to show: 204.
+    related_item: design_rules

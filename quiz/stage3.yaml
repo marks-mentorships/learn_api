@@ -1,0 +1,85 @@
+topic: stage3
+questions:
+  - id: stage3_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "A body must say that Mai has paid. Which line is valid JSON?"
+    options:
+      a: "`\"paid\": True`"
+      b: "`\"paid\": true`"
+      c: "`paid: true`"
+      d: "`\"paid\": 'true'`"
+    answer: b
+    explanation: |
+      The name stands in double quotes. `true` has small letters and no quotes. With quotes it would be text.
+    related_item: json_body
+
+  - id: stage3_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An sends correct JSON with `-d` and gets a 415. What is missing?"
+    options:
+      a: "The method, with `-X POST`"
+      b: "The length of the body"
+      c: "A comma at the very end"
+      d: "The header with the format"
+    answer: d
+    explanation: |
+      415 is about the format. Without `-H "Content-Type: application/json"`, curl says that the body is an old web form. `-d` makes it a `POST` by itself.
+    related_item: create_booking
+
+  - id: stage3_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "You send `\"id\": 900` together with the other fields of a new booking. The booking gets the number 58. Why?"
+    options:
+      a: "900 is too high, because there are only 57 bookings"
+      b: "The server picks the ids, and not the client"
+      c: "The server reads only the last field of a body"
+      d: "The id has to stand in the header `Location`"
+    answer: b
+    explanation: |
+      Only the server knows which number is free. It ignores yours, and tells you the real one in the body and in `Location`.
+    related_item: json_body
+
+  - id: stage3_04
+    difficulty: hard
+    type: multiple_choice
+    prompt: "The server says: `nights must be a number. You sent \"3\".` What do you change?"
+    options:
+      a: "You write the number as a word: `\"three\"`"
+      b: "You move the field to the end of the body"
+      c: "You take the quotes away from the 3"
+      d: "You send the field twice, once with quotes and once without"
+    answer: c
+    explanation: |
+      `"3"` is text, and `3` is a number. The message shows the quotes that you sent. That is the mistake.
+    related_item: read_error
+
+  - id: stage3_05
+    difficulty: medium
+    type: multiple_choice
+    prompt: "A colleague sends you a curl command that works. It holds `-H \"X-Api-Key: 7f3a99\"`. What do you say first?"
+    options:
+      a: "\"You need a new key now, because I can read it\""
+      b: "\"The word `Bearer` is missing in front of your key\""
+      c: "\"Put single quotes around the header, please\""
+      d: "\"The key belongs into the address, after a `?`\""
+    answer: a
+    explanation: |
+      A key in a message is not a secret any more. Send commands with the name of a variable, such as `$SHOP_KEY`.
+    related_item: headers_and_keys
+
+  - id: stage3_06
+    difficulty: hard
+    type: multiple_choice
+    prompt: "There are 57 bookings, 20 per page. You ask the practice API for `/bookings?page=4`. What do you get?"
+    options:
+      a: "The last 20 bookings again"
+      b: "A 404, because there is no such page"
+      c: "An empty list, with a 200"
+      d: "The first page, because 4 is too high"
+    answer: c
+    explanation: |
+      The collection exists, so the path is fine. Page 4 holds no rows, and an empty list says that. Pages 1 to 3 hold all 57.
+    related_item: every_booking

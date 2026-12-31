@@ -1,14 +1,16 @@
 # Exercise: Design the reviews API
 #
-# Linh writes: "Guests should write reviews: which listing, how many stars, and a text. Everybody can read
-# them, all of them or only those of one listing. A guest can correct a review, or take it back."
+# Linh writes: "Guests should write reviews: which listing, how many stars, and a text. A guest can correct a
+# review, or take it back. For all three a guest needs a key. Everybody can read the reviews: all of them,
+# only those of one listing, or a single one."
 #
 # Before you start: count the things a client wants to do. Does each one need its own endpoint?
 #
 # Task: design the endpoints of the collection reviews. One line per endpoint: method, path, status code.
-# Where the client sends a body, add its fields: listing_id:number  stars:number  text:text
+# Where a key is needed, add the word key. Where the client sends a body, add its fields:
+# listing_id:number  stars:number  text:text
 #
-# Try it:    api-learn serve exercises/stage7/reviews_api.txt     (port 8401)
+# Try it:    api-learn serve exercises/stage7/reviews_api.txt     (port 8401, its key is practice-key)
 # Check it:  press v in the course window
 
-# method  path             status  body
+# method  path             status  key  body

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>GET, POST, PUT and DELETE</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>GET, POST, PUT and DELETE</h1>
+<h2>From memory</h2>
+<blockquote>
+<p><strong>Question:</strong> Two endpoints of an API have exactly the same path. What makes them two?</p>
+</blockquote>
+<p>This page is about that part.</p>
+<h2>The life of a booking</h2>
+<blockquote>
+<p><strong>Question:</strong> Think of a booking, from the first day to the last. What can happen to it? Write down everything you can think of, and then put together what is the same kind of thing.</p>
+</blockquote>
+<p>Most lists end with four kinds. Somebody makes the booking, looks at it, changes it, or cancels it. An API has one method for each:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Answer when it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Reads</td>
+<td><code>GET /bookings/20</code></td>
+<td>200, with the booking</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Makes a new one</td>
+<td><code>POST /bookings</code></td>
+<td>201, with the new booking</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Puts a new version in the place of the old one</td>
+<td><code>PUT /bookings/20</code></td>
+<td>200, with the new version</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Takes it away</td>
+<td><code>DELETE /bookings/20</code></td>
+<td>204, with no body</td>
+</tr>
+</tbody>
+</table>
+<p>People also call them <strong>CRUD</strong>: create, read, update, delete.</p>
+<p><img alt="Four calls to one server: POST makes booking 58, GET reads booking 20, PUT replaces it, DELETE takes it away" src="../../images/stage6/four_calls/01_four_calls.png" /></p>
+<blockquote>
+<p><strong>Question:</strong> Three of the examples have a number in the path. <code>POST</code> has none. Why?</p>
+</blockquote>
+<p>A new booking has no number yet. You send it to the whole collection, and the server picks the number.</p>
+<h2>PUT replaces</h2>
+<p>Booking 20 belongs to Long:</p>
+<pre><code class="language-bash">curl http://127.0.0.1:8400/bookings/20
+</code></pre>
+<pre><code class="language-text">{&quot;id&quot;: 20, &quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Long&quot;, &quot;check_in&quot;: &quot;2027-06-25&quot;, &quot;nights&quot;: 1}
+</code></pre>
+<p>Long wants to stay for two nights, and not for one.</p>
+<blockquote>
+<p><strong>Question:</strong> Only <code>nights</code> changes. Is it enough to send <code>{"nights": 2}</code>?</p>
+</blockquote>
+<pre><code class="language-bash">curl -i -X PUT -H &quot;Content-Type: application/json&quot; -d '{&quot;nights&quot;: 2}' http://127.0.0.1:8400/bookings/20
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 400 Bad Request
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+Content-Type: application/json
+Content-Length: 63
+
+{&quot;error&quot;: &quot;Missing in the body: listing_id, guest, check_in.&quot;}
+</code></pre>
+<p><code>PUT</code> means: &ldquo;Forget the old version. Here is the new one.&rdquo; A booking without a guest is no booking, so the server refuses it. Send all fields, also those that stay the same:</p>
+<pre><code class="language-bash">curl -i -X PUT -H &quot;Content-Type: application/json&quot; -d '{&quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Long&quot;, &quot;check_in&quot;: &quot;2027-06-25&quot;, &quot;nights&quot;: 2}' http://127.0.0.1:8400/bookings/20
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 200 OK
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+Content-Type: application/json
+Content-Length: 84
+
+{&quot;id&quot;: 20, &quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Long&quot;, &quot;check_in&quot;: &quot;2027-06-25&quot;, &quot;nights&quot;: 2}
+</code></pre>
+<p>You need <code>-X PUT</code> here. Without it, curl sends a <code>POST</code>, because there is a <code>-d</code>.</p>
+<h2>DELETE takes away</h2>
+<blockquote>
+<p><strong>Question:</strong> You delete booking 20, and then you ask for it. Which two status codes do you expect?</p>
+</blockquote>
+<pre><code class="language-bash">curl -i -X DELETE http://127.0.0.1:8400/bookings/20
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 204 No Content
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+</code></pre>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8400/bookings/20
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 404 Not Found
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+Content-Type: application/json
+Content-Length: 41
+
+{&quot;error&quot;: &quot;There is no 20 in bookings.&quot;}
+</code></pre>
+<p>The first answer has no body. There is nothing left to show, and the code 204 says so.</p>
+<h2>When no answer comes</h2>
+<blockquote>
+<p><strong>Question:</strong> You send a request, and the network breaks. No answer comes. Did the server get your request?</p>
+</blockquote>
+<p>You cannot know. Maybe the request got lost on its way. Maybe the server did everything, and only the answer got lost.</p>
+<p>So the useful question is another one: does it hurt to send it again? Documentation has two words for this:</p>
+<ul>
+<li>A call is <strong>safe</strong> when it changes nothing on the server.</li>
+<li>A call is <strong>idempotent</strong> when sending it twice leaves the server as if you had sent it once.</li>
+</ul>
+<p>Which of the four are safe? Which are idempotent? The exercise &ldquo;What if you send it twice?&rdquo; lets you find out.</p>
+<h2>A fifth one</h2>
+<p>Many APIs also have <strong>PATCH</strong>. It changes only the fields that you send, so <code>{"nights": 2}</code> is enough. The practice API does not have it.</p>
+<blockquote>
+<p><strong>Question:</strong> You send a <code>PATCH</code> anyway. What will the server say?</p>
+</blockquote>
+<pre><code class="language-bash">curl -i -X PATCH http://127.0.0.1:8400/bookings/21
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 405 Method Not Allowed
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+Allow: GET, PUT, DELETE
+Content-Type: application/json
+Content-Length: 74
+
+{&quot;error&quot;: &quot;/bookings/21 does not take PATCH. It takes GET, PUT, DELETE.&quot;}
+</code></pre>
+<h2>When somebody says &ldquo;types of API&rdquo;</h2>
+<p>Four methods are one way to understand &ldquo;the four types&rdquo;. Sometimes people mean four ways to build an API:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>The idea</th>
+<th>Where you meet it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>REST</strong></td>
+<td>Things have paths, and the method says what to do. This course</td>
+<td>Most web APIs</td>
+</tr>
+<tr>
+<td><strong>GraphQL</strong></td>
+<td>One path for everything. The client writes down which fields it wants</td>
+<td>Apps with many different screens</td>
+</tr>
+<tr>
+<td><strong>gRPC</strong></td>
+<td>One program calls a function in another one. People cannot read the messages</td>
+<td>Between the servers of one company</td>
+</tr>
+<tr>
+<td><strong>SOAP</strong></td>
+<td>Long messages in XML, with strict rules</td>
+<td>Older systems, such as banks</td>
+</tr>
+</tbody>
+</table>
+<p>Not sure which of the two somebody means? Ask.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>You send <code>PUT</code> with one field. This API says no. Some others say 200, and empty the rest.</li>
+<li>You use <code>POST</code> to change a booking. Now there are two.</li>
+<li>You build a <code>GET</code> that changes something. Stage 7 shows what can happen then.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>

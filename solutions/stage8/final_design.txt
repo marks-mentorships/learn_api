@@ -10,7 +10,7 @@
 
 # method  path             status
 GET       /pickups         200     key
-GET       /pickups/{id}    200
+GET       /pickups/{id}    200     key
 POST      /pickups         201     booking_id:number  flight:text  day:date  people:number
-PUT       /pickups/{id}    200     booking_id:number  flight:text  day:date  people:number
-DELETE    /pickups/{id}    204
+PUT       /pickups/{id}    200     key  booking_id:number  flight:text  day:date  people:number
+DELETE    /pickups/{id}    204     key

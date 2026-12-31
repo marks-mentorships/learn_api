@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The same request, with buttons</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>The same request, with buttons</h1>
+<h2>From memory</h2>
+<blockquote>
+<p><strong>Question:</strong> A request has a method, an address, headers, and sometimes a body. How do you give each of them to curl?</p>
+</blockquote>
+<p>Write four short lines. A table on this page lets you check them.</p>
+<h2>Why another program?</h2>
+<blockquote>
+<p><strong>Question:</strong> curl can send every request in this course. Why would anybody want a window with buttons?</p>
+</blockquote>
+<p>You see the whole request at once. A long answer is easy to read. And the program remembers what you sent yesterday.</p>
+<p><strong>Postman</strong> is the best known program of this kind. It is a client, just like curl and your browser. The API does not change, and the requests do not change either.</p>
+<h2>Install it</h2>
+<p>Download it from <a href="https://www.postman.com/downloads/">postman.com/downloads</a>.</p>
+<p><strong>Mac:</strong> open the file, and move Postman to your applications.</p>
+<p><strong>WSL:</strong> take the version for Windows, and install it in Windows, not in Ubuntu.</p>
+<p>Then start it. Postman asks you to sign in. You do not need an account for this course. Choose the lightweight API client, which works without one.</p>
+<p>Postman changes its window from time to time. If a button is not where this page says, look for its name.</p>
+<h2>Find your way</h2>
+<blockquote>
+<p><strong>Question:</strong> Here is a request in Postman. Where did <code>-d</code> go? And where did <code>-H</code> go?</p>
+</blockquote>
+<p><img alt="A sketch of the Postman window with a POST request: method, address, Send, the tabs Params, Headers and Body, and the answer below" src="../../images/stage4/postman_tour/01_postman_and_curl.png" /></p>
+<table>
+<thead>
+<tr>
+<th>In curl</th>
+<th>In Postman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing for <code>GET</code>, and <code>-d</code> for <code>POST</code></td>
+<td>The list to the left of the address. It says <code>GET</code> at first</td>
+</tr>
+<tr>
+<td>the address</td>
+<td>The box next to it</td>
+</tr>
+<tr>
+<td><code>?city=Hue</code></td>
+<td>The tab <strong>Params</strong>, one row per filter</td>
+</tr>
+<tr>
+<td><code>-H</code></td>
+<td>The tab <strong>Headers</strong>, one row per header</td>
+</tr>
+<tr>
+<td><code>-d</code></td>
+<td>The tab <strong>Body</strong>: choose <strong>raw</strong>, and then <strong>JSON</strong></td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>The button <strong>Send</strong></td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>Always there: the code stands next to the answer, and its headers have a tab</td>
+</tr>
+</tbody>
+</table>
+<h2>Send your first request</h2>
+<p>Is <code>api-learn serve</code> still running? Then do this:</p>
+<ol>
+<li>Press <strong>New</strong> in the sidebar, and choose <strong>HTTP</strong>.</li>
+<li>Leave the method on <code>GET</code>. Type the address <code>http://127.0.0.1:8400/listings/6</code>.</li>
+<li>Before you press <strong>Send</strong>: what will Postman show, and what will the server&rsquo;s tab print?</li>
+<li>Press <strong>Send</strong>.</li>
+</ol>
+<p>The answer is the one that curl gets. The server&rsquo;s tab prints the same line as always: <code>GET /listings/6  -&gt;  200</code>. The server sees no buttons. It sees a request.</p>
+<p><strong>WSL:</strong> Postman runs in Windows, and the server runs in Ubuntu. If Postman cannot connect, type <code>localhost</code> in the place of <code>127.0.0.1</code>.</p>
+<h2>What Postman writes for you</h2>
+<blockquote>
+<p><strong>Question:</strong> With curl, a JSON body without the right header got a 415. In Postman you choose <strong>JSON</strong> from a list. What do you think happens to the header?</p>
+</blockquote>
+<p>Postman writes it. To see all the headers it adds, open the tab <strong>Headers</strong> and press <strong>hidden</strong> at the top.</p>
+<p>That is comfortable. It also means that a request can hold lines you never saw. When an answer surprises you, look there first.</p>
+<h2>From Postman to curl</h2>
+<p>The button <strong>Code</strong> in the right sidebar turns your request into a command. Choose <strong>cURL</strong>, and copy it.</p>
+<blockquote>
+<p><strong>Question:</strong> You get an error, and Tuan wants to see it too. Do you send a screenshot of Postman, or the curl command?</p>
+</blockquote>
+<p>The command. Tuan can run it, change it, and get the same error. Take your key out before you send it.</p>
+<h2>Which one, and when?</h2>
+<ul>
+<li>Use <strong>Postman</strong> to get to know a new API, to read long answers, and to try ten small changes.</li>
+<li>Use <strong>curl</strong> in a script, in a message to a colleague, and on a computer without a screen.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>The server does not run, and Postman says that it could not send the request. Start <code>api-learn serve</code>.</li>
+<li>The body is set to <strong>Text</strong>, and not to <strong>JSON</strong>. You get a 415.</li>
+<li>You share a screenshot, and your key is in the tab <strong>Headers</strong>.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>

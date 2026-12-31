@@ -1,0 +1,99 @@
+topic: stage6
+questions:
+  - id: stage6_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "A guest writes: \"Please cancel my booking 31.\" Which call does the app send?"
+    options:
+      a: "`GET /bookings/31/cancel`"
+      b: "`DELETE /bookings`"
+      c: "`DELETE /bookings/31`"
+      d: "`PUT /bookings/31`"
+    answer: c
+    explanation: |
+      The method says what to do, and the path says with what. Without the number, the call would be about all bookings.
+    related_item: match_calls
+
+  - id: stage6_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "The app sends `POST /bookings`. No answer comes, so it sends the same request again. What can happen?"
+    options:
+      a: "The guest has two bookings"
+      b: "The server notices it, and makes only one"
+      c: "The two requests cancel each other"
+      d: "The second one gets a 404"
+    answer: a
+    explanation: |
+      Every `POST` makes a new booking. The server cannot see that you meant the same one. `POST` is not idempotent.
+    related_item: send_it_twice
+
+  - id: stage6_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "The app sends `PUT /bookings/31` twice, with the same body. What is different after the second one?"
+    options:
+      a: "The guest stays twice as many nights"
+      b: "There is a second booking 31"
+      c: "The booking has a new number"
+      d: "Nothing"
+    answer: d
+    explanation: |
+      The second request puts the same version in the same place. That is why `PUT` is idempotent, and an app may send it again.
+    related_item: send_it_twice
+
+  - id: stage6_04
+    difficulty: hard
+    type: multiple_choice
+    prompt: "The second `DELETE /bookings/31` gets a 404. Linh says: \"So DELETE is not idempotent.\" What do you say?"
+    options:
+      a: "Linh is right, because the second code is not the first one"
+      b: "Linh is wrong, because the server ends up the same"
+      c: "Linh is right, because a 404 means that something broke"
+      d: "Linh is wrong, because nobody ever sends a DELETE twice"
+    answer: b
+    explanation: |
+      The word is about the server, and not about the answer. After one call or after two, booking 31 is gone, and nothing else has changed.
+    related_item: four_calls
+
+  - id: stage6_05
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An API has `PUT` and `PATCH`. You want to change the phone number of a guest, and you do not know the other fields. What do you send?"
+    options:
+      a: "`PATCH` with the phone number"
+      b: "`PUT` with the phone number"
+      c: "`POST` with the phone number"
+      d: "`DELETE`, and after it a `POST`"
+    answer: a
+    explanation: |
+      `PATCH` changes only the fields you send. `PUT` would replace the whole guest, and you would lose what you do not know.
+    related_item: four_calls
+
+  - id: stage6_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "`DELETE /listings/3` gets a 405. What does it tell you?"
+    options:
+      a: "Listing 3 does not exist any more"
+      b: "You need another key to do this"
+      c: "The path is there, but not with this method"
+      d: "The server has a problem with its own data today"
+    answer: c
+    explanation: |
+      404 is about the path, and 405 is about the method. The header `Allow` names the methods that work there.
+    related_item: which_endpoint
+
+  - id: stage6_07
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Which of these lines may stand in a file that you push to GitHub?"
+    options:
+      a: "`export SHOP_KEY=9c1b44`"
+      b: "`-H \"X-Api-Key: $SHOP_KEY\"`"
+      c: "`-H \"X-Api-Key: 9c1b44\"`"
+      d: "`http://shop.example/orders?key=9c1b44`"
+    answer: b
+    explanation: |
+      It holds only the name of the variable. The other three show the key to everybody who can read the file.
+    related_item: send_key

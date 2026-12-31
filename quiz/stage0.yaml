@@ -1,0 +1,85 @@
+topic: stage0
+questions:
+  - id: stage0_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "An types `curl http://127.0.0.1:8400/listings/7` in the third tab. Who is the client?"
+    options:
+      a: "The program in the second tab"
+      b: "curl"
+      c: "Listing 7"
+      d: "The computer at 127.0.0.1"
+    answer: b
+    explanation: |
+      The client is the program that asks. Here that is curl. The program in the second tab waits and answers, so it is the server. Both run on the same computer.
+    related_item: request_and_answer
+
+  - id: stage0_02
+    difficulty: easy
+    type: multiple_choice
+    prompt: "curl prints `Failed to connect` and no status code. What do you know now?"
+    options:
+      a: "Nobody answered at this address and port"
+      b: "The server looked for the listing and found none"
+      c: "The server wants to know who you are first"
+      d: "The request was fine, but the server broke on it"
+    answer: a
+    explanation: |
+      A status code always comes from a server. Without one, no server answered. The line comes from curl itself. The practice API is probably not running, or the port is wrong.
+    related_item: status_codes
+
+  - id: stage0_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An gets a 503 from an API. The request worked yesterday, and An changed nothing. What should An do?"
+    options:
+      a: "Look for the typing mistake in the address"
+      b: "Ask for a key, because the old one is wrong"
+      c: "Send the same request again in a few minutes"
+      d: "Use another client, because curl is too simple"
+    answer: c
+    explanation: |
+      The code starts with 5, so the problem is on the server's side. The request is fine. Waiting helps here, and changing the request does not.
+    related_item: status_codes
+
+  - id: stage0_04
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An asks for `/listing/12` and gets a 404. Linh says: \"So listing 12 was deleted.\" What is wrong with that?"
+    options:
+      a: "A deleted listing always gives a 200 with an empty body"
+      b: "A 404 only says that this address holds nothing"
+      c: "A 404 means that the whole server is down"
+      d: "A listing cannot be deleted while guests are in it"
+    answer: b
+    explanation: |
+      A 404 says: there is nothing at this address. It does not say why. Here the path is misspelled: the API says `listings`, not `listing`. Check your own request before you blame the data.
+    related_item: status_codes
+
+  - id: stage0_05
+    difficulty: medium
+    type: multiple_choice
+    prompt: "The phone app and An's curl command send the same request for listing 3. Who gets which answer?"
+    options:
+      a: "The app gets a page with pictures, and curl gets plain data"
+      b: "Only the app gets an answer, because it belongs to the company"
+      c: "curl gets an error, because it is not a real client"
+      d: "Both get the same data"
+    answer: d
+    explanation: |
+      A server answers the request. It does not care which program sent it. The app turns the data into a nice screen by itself, after the answer has arrived.
+    related_item: request_and_answer
+
+  - id: stage0_06
+    difficulty: hard
+    type: multiple_choice
+    prompt: "You see only this: `{\"error\": \"There is no 40 in bookings.\"}`. You want to know if the server calls this a client mistake. What do you do?"
+    options:
+      a: "Send the request again with `-i` and read the first line"
+      b: "Stop the server, start it again, and send the same request"
+      c: "Open the same address in the browser and look for a red text"
+      d: "Nothing, because a body never comes with a status code"
+    answer: a
+    explanation: |
+      Every answer has a status code, but curl shows only the body unless you ask for more. With `-i` you see the first line. A code from 400 to 499 means that the request is wrong.
+    related_item: request_and_answer

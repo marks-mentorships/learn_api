@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Design before you build</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>Design before you build</h1>
+<h2>From memory</h2>
+<blockquote>
+<p><strong>Question:</strong> The network broke, and you do not know if your request arrived. With one of the four calls, sending it again can do harm. With which one, and what harm?</p>
+</blockquote>
+<p>If you are not sure, open your answers in <code>exercises/stage6/send_it_twice.txt</code>.</p>
+<h2>Two designs</h2>
+<p>Two engineers design an API for the guests of a hotel. These are the first two lines of each list:</p>
+<pre><code>Design A                       Design B
+GET   /getAllGuests            GET   /guests
+GET   /guestDetails?id=7       GET   /guests/{id}
+</code></pre>
+<blockquote>
+<p><strong>Question:</strong> Guest 7 must be deleted. Write down the line you expect, once for design A and once for design B.</p>
+</blockquote>
+<p>Done? Here are the next two lines:</p>
+<pre><code>Design A                       Design B
+POST  /guest/new               POST    /guests
+GET   /removeGuest/7           DELETE  /guests/{id}
+</code></pre>
+<p>You guessed design B. Nobody guesses design A. That is the test for a good design: <strong>somebody who has never seen it can guess the next line.</strong></p>
+<p><img alt="A stranger reads two lines of each design. For design B the guess is right, for design A it is not" src="../../images/stage7/design_rules/01_guess_the_next_line.png" /></p>
+<blockquote>
+<p><strong>Question:</strong> What does design B do differently? Find three things before you read on.</p>
+</blockquote>
+<h2>The rules behind it</h2>
+<ol>
+<li>A path names a thing, and never an action. The method is the action.</li>
+<li>A collection has a name in the plural, and it is the same name everywhere: <code>/guests</code>, <code>/guests/{id}</code>.</li>
+<li>The id of one thing goes into the path. A filter goes into the query, and needs no endpoint of its own.</li>
+<li><code>GET</code> never changes anything.</li>
+</ol>
+<blockquote>
+<p><strong>Question:</strong> <code>GET /removeGuest/7</code> does its job. Why is it dangerous all the same?</p>
+</blockquote>
+<p>Browsers, chat programs and search engines open links on their own, to show a preview or to fill an index. They use <code>GET</code>, because <code>GET</code> is safe. Somebody pastes the link into a chat, the chat loads a preview, and guest 7 is gone.</p>
+<h2>Say what happened</h2>
+<p>A client looks at the status code first. When it works, the code depends on the call: 200 for reading and replacing, 201 for something new, 204 when nothing is left to show.</p>
+<p>When it does not work, ask yourself three questions, in this order:</p>
+<ol>
+<li>Do I know who is asking, and may they do this?</li>
+<li>Is the request right: its path, its method, its body?</li>
+<li>Is everything fine on my own side?</li>
+</ol>
+<p>You know a code for each case. The table is in the lesson &ldquo;The number in the answer&rdquo;.</p>
+<blockquote>
+<p><strong>Question:</strong> These are two answers to the same mistake. Which one would you like to get?</p>
+</blockquote>
+<pre><code>{&quot;error&quot;: &quot;Bad request&quot;}
+{&quot;error&quot;: &quot;nights must be a number. You sent \&quot;4\&quot;.&quot;}
+</code></pre>
+<p>The second one. It names the field, the rule, and what you sent. You can repair your request without asking anybody.</p>
+<h2>Who may do this?</h2>
+<p>In the list of an API, the word <code>key</code> means that an endpoint needs a key. Go through the list line by line and ask: may everybody do this?</p>
+<blockquote>
+<p><strong>Question:</strong> Open <code>practice/homestay.txt</code> once more. Anybody can read all bookings, with the names of the guests. Would you build it like that?</p>
+</blockquote>
+<p>You would not. A real API needs a key for every line with <code>/bookings</code>. The practice API leaves them open, so that you could start without a key.</p>
+<p>A key only says who is asking. The server still has to check what this person may do. A guest with a good key may change their own booking, but not the booking of somebody else. That is a 403.</p>
+<h2>From a message to a list</h2>
+<p>Linh writes: &ldquo;Owners want to add photos to a listing. Every guest can look at them. When a photo is bad, the owner takes it away.&rdquo;</p>
+<blockquote>
+<p><strong>Question:</strong> Mark the things in this message, and then what people do with them. How many endpoints do you need?</p>
+</blockquote>
+<ol>
+<li>The things become collections. Here it is one: <code>photos</code>. The listings have their endpoints already.</li>
+<li>What people do becomes a call. Add is <code>POST</code>, look at is <code>GET</code>, take away is <code>DELETE</code>.</li>
+<li>&ldquo;Of a listing&rdquo; is a filter: <code>/photos?listing_id=3</code>. So a photo needs the field <code>listing_id</code>.</li>
+<li>Everybody looks. Only owners add and take away, so these two lines need a key.</li>
+</ol>
+<pre><code># method  path            status  key, and the fields of the body
+GET       /photos         200
+POST      /photos         201     key  listing_id:number  url:text
+DELETE    /photos/{id}    204     key
+</code></pre>
+<p>Each field has a kind: <code>number</code>, <code>text</code> or <code>date</code>. The practice server refuses a body that does not fit.</p>
+<p>There is no <code>PUT</code>, because nobody asked to change a photo. Leave out what nobody asked for. You can add an endpoint later. You cannot take one away without breaking somebody&rsquo;s program.</p>
+<h2>When the API changes</h2>
+<blockquote>
+<p><strong>Question:</strong> A hundred programs use your API. You add a field <code>phone</code> to a guest. A week later you rename <code>guest</code> to <code>guest_name</code>. Which of the two changes hurts?</p>
+</blockquote>
+<p>The second one. Clients ignore a new field. But a hundred programs look for <code>guest</code>, and stop at the same moment.</p>
+<p>When you must change something like that, offer a new version next to the old one. That is why many paths begin with <code>/v1/</code>.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>An action in the path: <code>/createBooking</code>, <code>/bookings/12/cancel</code>.</li>
+<li>One endpoint per filter: <code>/listingsInHue</code>.</li>
+<li>The code 200 for everything, with an error in the body. A client that checks only the code thinks that it worked.</li>
+<li>Endpoints for things that somebody may need one day.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>

@@ -1,0 +1,85 @@
+topic: stage5
+questions:
+  - id: stage5_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "An API has the lines `GET /rooms`, `POST /rooms` and `GET /rooms/{id}`. How many endpoints does it have?"
+    options:
+      a: "One"
+      b: "Two"
+      c: "Three"
+      d: "As many as it has rooms"
+    answer: c
+    explanation: |
+      An endpoint is a method and a path. Three lines, three endpoints. `{id}` stands for every room, so the number of rooms does not matter.
+    related_item: which_endpoint
+
+  - id: stage5_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "`GET /listings/5` and `GET /listings/11` both work. How many lines of the list do they need?"
+    options:
+      a: "One: `GET /listings/{id}`"
+      b: "Two: one for each number"
+      c: "Twelve: one for each listing"
+      d: "None: the server looks into its data"
+    answer: a
+    explanation: |
+      `{id}` is a gap that any value fits into. The server finds the line first, and then the listing.
+    related_item: server_and_endpoints
+
+  - id: stage5_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "You add `GET /cleaners 200` to your list and save it. The request still gets a 404, and the line is right. What did you forget?"
+    options:
+      a: "To write the cleaners into the list too"
+      b: "To send a key together with the request"
+      c: "To choose a new port for the new line"
+      d: "To start the server again"
+    answer: d
+    explanation: |
+      The server reads its list once, when it starts. Until then it works with the old one.
+    related_item: add_endpoint
+
+  - id: stage5_04
+    difficulty: hard
+    type: multiple_choice
+    prompt: "Linh asks: \"Why can our partner not read our database directly? We would not need an API.\" What is your best answer?"
+    options:
+      a: "\"A database cannot send data over a network\""
+      b: "\"The partner would have to learn Python first\""
+      c: "\"The server can check each request before it answers\""
+      d: "\"A database has no tables that a partner could understand\""
+    answer: c
+    explanation: |
+      The server stands in front of the data. It looks at who is asking and what they want, and it shows only what the list offers.
+    related_item: server_and_endpoints
+
+  - id: stage5_05
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Your `POST` worked. Which header of the answer tells you where the new booking lives?"
+    options:
+      a: "`Content-Length`"
+      b: "`Location`"
+      c: "`Server`"
+      d: "`Date`"
+    answer: b
+    explanation: |
+      `Location: /bookings/58` is the path of the new booking. You can ask for it at once.
+    related_item: create_booking
+
+  - id: stage5_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "`http://127.0.0.1:8401/bookings` works. `http://127.0.0.1:8400/bookings` fails to connect. What do you know?"
+    options:
+      a: "A server waits at 8401, and none at 8400"
+      b: "The bookings moved to another computer"
+      c: "8400 is the usual port, so nobody may use it"
+      d: "The path is wrong in the second address"
+    answer: a
+    explanation: |
+      The host is the same, so it is the same computer. Only the door is different, and nobody waits behind the second one.
+    related_item: label_address

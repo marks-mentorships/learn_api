@@ -89,26 +89,38 @@ def call(server, method: str, path: str, body: dict | None = None, key: str = ""
     return status, json.loads(raw) if raw.strip() else None
 
 
-def a_collection_works(design: str, path: str, first: dict, change: dict, wrong: dict) -> None:
-    """A client without a key writes, reads, replaces and deletes one item, and bodies with a gap or a wrong kind are refused."""
+def a_collection_works(design: str, path: str, first: dict, change: dict, wrong: dict, open_to_all: set[str]) -> None:
+    """A client with a key can write, read, replace and delete one item, and a wrong body is refused.
+
+    Without a key, only the methods in `open_to_all` work. A key where none is needed does no harm, so that comes last.
+    """
     with practice_api(design) as server:
-        status, made = call(server, "POST", path, first)
+        def send(method: str, to: str, body: dict | None = None):
+            return call(server, method, to, body, key=server.key)
+
+        status, made = send("POST", path, first)
         ask(status not in (404, 405), f"A client sends POST {path}, and your API answers {status}. How does something new get into a collection?")
         ask(status != 400, f"A client sends a good body to POST {path}. Your API says: {(made or {}).get('error')} Which word in your list asks for that?")
         ask(status == 201, f"POST {path} answers {status}. Which code says that something new exists now?")
         one = f"{path}/{made['id']}"
-        status, body = call(server, "GET", one)
-        ask(status == 200 and body["id"] == made["id"], f"A client without a key sends GET {one} and gets {status}. How does it read a single one?")
+        status, body = send("GET", one)
+        ask(status == 200 and body["id"] == made["id"], f"GET {one} answers {status}. How does a client read a single one?")
         for name in first:
-            status, _ = call(server, "POST", path, {k: v for k, v in first.items() if k != name})
+            status, _ = send("POST", path, {k: v for k, v in first.items() if k != name})
             ask(status == 400, f"A client forgets {name}, and your API answers {status}. How does your list say which fields the body needs?")
-        status, _ = call(server, "POST", path, {**first, **wrong})
+        status, _ = send("POST", path, {**first, **wrong})
         ask(status == 400, f"A client sends {json.dumps(wrong)[1:-1]}, and your API takes it. Which kind of value should that field have?")
-        status, _ = call(server, "PUT", one, {**first, **change})
+        status, _ = send("PUT", one, {**first, **change})
         ask(status == 200, f"PUT {one} answers {status}. How does a new version take the place of the old one?")
-        status, _ = call(server, "PUT", one, change)
+        status, _ = send("PUT", one, change)
         ask(status == 400, f"A client sends PUT with one field, and your API answers {status}. Does PUT need less than POST?")
-        status, _ = call(server, "DELETE", one)
+        status, body = send("GET", path)
+        ask(status == 200 and "total" in body, f"GET {path} answers {status}. How does a client read all of them?")
+        for method, to in (("GET", path), ("GET", one), ("POST", path), ("PUT", one), ("DELETE", one)):
+            status, _ = call(server, method, to, first if method in ("POST", "PUT") else None)
+            ask(method not in open_to_all or status != 401, f"Somebody without a key sends {method} {to}, and gets a 401. Who may do that?")
+            ask(method in open_to_all or status in (401, 404, 405), f"Somebody without a key sends {method} {to}, and it works ({status}). Who may do that?")
+        status, _ = send("DELETE", one)
         ask(status == 204, f"DELETE {one} answers {status}. Which code says that it worked, and that there is nothing to show?")
 
 

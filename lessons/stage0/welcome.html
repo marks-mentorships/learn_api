@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>This course asks first</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>This course asks first</h1>
+<p>Most courses explain, and then they ask. This one turns it around. You get a question, you guess, you try it, and then you read why.</p>
+<blockquote>
+<p><strong>Question:</strong> How can a wrong guess help you more than reading the right answer?</p>
+</blockquote>
+<p>Think for ten seconds. Then read on.</p>
+<h2>Why you guess</h2>
+<p>A guess shows what you believe. When the computer answers something else, you notice it, and you remember the reason. When it answers what you expected, you know that you can trust the idea.</p>
+<p>A reader who gets the answer first sees neither of the two. So the most useful sentence in this course is: &ldquo;I expected something else.&rdquo;</p>
+<p><img alt="An guesses that there are 50 listings, asks the server, gets a total of 12, and wonders why" src="../../images/stage0/welcome/01_guess_try_compare.png" /></p>
+<h2>How a lesson works</h2>
+<ol>
+<li><strong>Guess.</strong> A question stands in a box. Answer it in your head, or on paper.</li>
+<li><strong>Try.</strong> Run the command below the box.</li>
+<li><strong>Compare.</strong> The next part of the page shows what came back, and why.</li>
+</ol>
+<h2>How an exercise works</h2>
+<p>Open the exercise file in your editor. Read the task at the top, write your answer, and save. Then press <code>v</code> in the course window.</p>
+<ul>
+<li>When something is wrong, the check asks you a question. It is smaller than the first one. Answer it, and try again.</li>
+<li><code>h</code> shows three hints. The first two are questions too. The third one solves a similar case. Read one at a time.</li>
+<li><code>s</code> skips an exercise. You can come back later.</li>
+</ul>
+<h2>Three tabs</h2>
+<p>You need three tabs in your terminal.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What runs there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The course: <code>api-learn</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>The practice API: <code>api-learn serve</code>. You start it in the next lesson</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Your own commands</td>
+</tr>
+</tbody>
+</table>
+<p>This is how you open a new tab:</p>
+<p><strong>Mac:</strong> press <strong>Cmd + T</strong>.</p>
+<p><strong>WSL:</strong> press <strong>Ctrl + Shift + D</strong> in Windows Terminal.</p>
+<p>Every new tab starts without the course. Type these two lines in it first:</p>
+<pre><code class="language-bash">cd ~/learn_api
+source .venv/bin/activate
+</code></pre>
+<h2>Who is who</h2>
+<p>You work for a small homestay company. It has 12 places to sleep in five cities.</p>
+<ul>
+<li><strong>An</strong> is the analyst. You do An&rsquo;s work.</li>
+<li><strong>Tuan</strong> is the engineer. Tuan builds the booking app and its API.</li>
+<li><strong>Linh</strong> is the founder. Linh asks the questions.</li>
+</ul>
+<p>Everything runs on your own computer. Nothing you send here leaves it, and nothing you break is real.</p>
+<h2>Where you stand</h2>
+<p>The next item is a test with five questions. Nobody has explained anything yet. That is the point: your answers show where you should start.</p>
+<p>The course keeps a <strong>skill map</strong>, from 0 to 5 for every skill. See it with this command:</p>
+<pre><code class="language-bash">api-learn map
+</code></pre>
+<pre><code>Skill map: APIs                         overall  ░░░░░░░░░░  0%
+--------------------------------------------------------------------
+Requests and answers        ░░░░░░░░░░  0/5  &lt;- you are here
+The address                 ░░░░░░░░░░  0/5
+Headers and keys            ░░░░░░░░░░  0/5
+The body                    ░░░░░░░░░░  0/5
+Postman                     ░░░░░░░░░░  0/5
+Servers and endpoints       ░░░░░░░░░░  0/5
+The four calls              ░░░░░░░░░░  0/5
+Design an API               ░░░░░░░░░░  0/5
+--------------------------------------------------------------------
+A stage gives up to 4. The fifth point comes from the final, with no lesson next to it.
+</code></pre>
+<p>The first five skills are about using an API. The last three are about designing one.</p>
+<h2>A live tutor, if you want one</h2>
+<p>Do you use Claude Code? Start it in this folder and type <code>/api-tutor</code>. It asks you one question at a time, waits for your answer, and looks at what your practice API received. You do not need it for the course.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>You read the answer before you guess. Then the page is only a text, and you forget it by Friday.</li>
+<li>You read all three hints at once. Stop after the first one, and try again.</li>
+<li>You type <code>api-learn</code> in a new tab and see <code>command not found</code>. Type the two lines from &ldquo;Three tabs&rdquo; first.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>

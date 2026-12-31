@@ -42,7 +42,7 @@ WRONG = {
                      (f"""curl {JSON} '{{"listing_id": 3, "guest": "Hoa", "check_in": "2027-07-21", "nights": 3}}' {API}/bookings""", "one booking more"),
                      (f"curl -X DELETE {API}/bookings/12", "Booking 12 is gone")],
     "fix_design": [("GET /listings 200\nPOST /bookings/{id}/cancel 200", "the path holds an action"), ("GET /listings?city=Hue 200", "the path holds a ?")],
-    "reviews_api": [("POST /reviews 201", "How does it read a single one"),
+    "reviews_api": [("POST /reviews 201", "How does a client read a single one"),
                     ("POST /reviews 201 listing_id:number stars:text text:text", "stars must be text. You sent 5."),
                     ("GET /reviews 200\nGET /reviews/{id} 200\nPOST /reviews 201", "How does your list say which fields")],
 }

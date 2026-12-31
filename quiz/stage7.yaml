@@ -1,0 +1,99 @@
+topic: stage7
+questions:
+  - id: stage7_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "Which path fits the rules best?"
+    options:
+      a: "`/rooms/{id}`"
+      b: "`/getRoom/{id}`"
+      c: "`/room-details`"
+      d: "`/rooms/{id}/show`"
+    answer: a
+    explanation: |
+      A path names a thing: one room of the collection `rooms`. "Get" and "show" are actions, and the method says them already.
+    related_item: fix_design
+
+  - id: stage7_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Your API has `GET /bookings`. Now Linh wants all bookings of one guest. What do you add?"
+    options:
+      a: "`GET /bookingsByGuest/{name}`"
+      b: "Nothing: `/bookings?guest=Mai` does it"
+      c: "`GET /guests/{name}/allBookings`"
+      d: "`POST /bookings/search`, with the name in the body"
+    answer: b
+    explanation: |
+      A filter belongs into the query. The endpoint stays the same, and there is nothing new to build or to explain.
+    related_item: design_rules
+
+  - id: stage7_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Your API answers 200 with the body `{\"error\": \"No such booking\"}`. Who gets into trouble?"
+    options:
+      a: "Nobody, because everybody understands the text"
+      b: "The server, because it had to send a body"
+      c: "Clients that check only the status code"
+      d: "People who open the address in a browser"
+    answer: c
+    explanation: |
+      For them, 200 means that it worked. They go on with a booking that does not exist. Send a 404, and keep the sentence in the body.
+    related_item: plan_errors
+
+  - id: stage7_04
+    difficulty: hard
+    type: multiple_choice
+    prompt: "A guest with a good key tries to delete the booking of another guest. Which code fits?"
+    options:
+      a: "401"
+      b: "403"
+      c: "404"
+      d: "405"
+    answer: b
+    explanation: |
+      The server knows who is asking, so it is not a 401. The path and the method are fine. But this guest may not do it: 403.
+    related_item: plan_errors
+
+  - id: stage7_05
+    difficulty: hard
+    type: multiple_choice
+    prompt: "Other companies use your API. You want to rename the field `price` to `price_per_night`. What is safest?"
+    options:
+      a: "Rename it at night, when nobody uses the API"
+      b: "Rename it, and tell everybody in an email"
+      c: "Send a 500 when a client asks for the old name"
+      d: "Keep `price`, and add the new field next to it"
+    answer: d
+    explanation: |
+      A new field hurts nobody. A missing one breaks every program that reads it. The old name can go when you offer a new version, such as `/v2/`.
+    related_item: design_rules
+
+  - id: stage7_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "A search engine opens every link it finds. Which of these calls can it send without any harm?"
+    options:
+      a: "`POST /reviews`"
+      b: "`DELETE /reviews/4`"
+      c: "`PUT /reviews/4`"
+      d: "`GET /reviews/4`"
+    answer: d
+    explanation: |
+      `GET` is safe: it only reads. That is true as long as the people who design the API keep to the rule.
+    related_item: four_calls
+
+  - id: stage7_07
+    difficulty: medium
+    type: multiple_choice
+    prompt: "A client sends `{\"stars\": \"5\"}`, and your list says `stars:number`. What should your API answer?"
+    options:
+      a: "201, because everybody can see the 5"
+      b: "400, and a sentence that names the field"
+      c: "500, because the server cannot store it"
+      d: "404, because no review has this number of stars"
+    answer: b
+    explanation: |
+      The client made the mistake, so the code starts with 4. The sentence tells the client what to repair, without a call to you.
+    related_item: read_error

@@ -1,0 +1,85 @@
+topic: stage2
+questions:
+  - id: stage2_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "In the output of `curl -v` you see `< Content-Type: application/json`. Who wrote this line?"
+    options:
+      a: "curl"
+      b: "You did"
+      c: "The server"
+      d: "Your shell"
+    answer: c
+    explanation: |
+      A `<` marks a line that came back. The server describes its own answer with it.
+    related_item: find_header
+
+  - id: stage2_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "The server's log shows `Authorization: Bearer $HOMESTAY_KEY`. What went wrong?"
+    options:
+      a: "The variable was empty when the command ran"
+      b: "Single quotes kept the shell from filling it in"
+      c: "The server cannot read keys that curl sends to it"
+      d: "The word `Bearer` must not stand in this header"
+    answer: b
+    explanation: |
+      In single quotes, the shell changes nothing. The server got the name of the variable. Use double quotes around this header.
+    related_item: send_key
+
+  - id: stage2_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An's command with `$HOMESTAY_KEY` worked yesterday. Today An opens a new tab, sends it again, and gets a 401. What is the likely reason?"
+    options:
+      a: "A key works for only one day, and then it ends"
+      b: "The server forgets all clients during the night"
+      c: "The option `-H` works only once in each tab"
+      d: "The variable does not exist in the new tab"
+    answer: d
+    explanation: |
+      `export` sets a variable for one tab. In a new tab it is empty until you set it again, so the server gets `Bearer` with nothing behind it.
+    related_item: headers_and_keys
+
+  - id: stage2_04
+    difficulty: hard
+    type: multiple_choice
+    prompt: "A key was in a public GitHub repository for ten minutes. What do you do?"
+    options:
+      a: "Delete the line and push once more"
+      b: "Make the repository private at once"
+      c: "Get a new key, and have the old one switched off"
+      d: "Nothing, because ten minutes are too short for a thief"
+    answer: c
+    explanation: |
+      Git keeps the old version, and programs look for keys all day. Only one thing helps: the old key must stop working.
+    related_item: headers_and_keys
+
+  - id: stage2_05
+    difficulty: medium
+    type: multiple_choice
+    prompt: "`curl http://127.0.0.1:8400/listings?city=Hue&max_price=800000` has no quotes. What does bash on Ubuntu send?"
+    options:
+      a: "Only the part before the `&`"
+      b: "The whole address, as you typed it"
+      c: "Nothing, because a `?` is not allowed"
+      d: "Two requests, one for each of the filters"
+    answer: a
+    explanation: |
+      bash reads `&` as "run this in the background". The second filter never reaches curl, and no error tells you so.
+    related_item: address_parts
+
+  - id: stage2_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Your key is correct, and the API answers 403. What does it tell you?"
+    options:
+      a: "It knows you, but you may not do this"
+      b: "Your key is missing from the header"
+      c: "The path does not exist on this server"
+      d: "The server is being repaired right now"
+    answer: a
+    explanation: |
+      With 401 the server asks who you are. With 403 it knows, and still says no. Another key may help. The same request again does not.
+    related_item: status_codes

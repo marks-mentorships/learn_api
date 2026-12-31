@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What is on the other side?</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>What is on the other side?</h1>
+<h2>From memory</h2>
+<blockquote>
+<p><strong>Question:</strong> Once curl said <code>Failed to connect</code>. Once you got a 404. In which of the two cases did your request reach a server?</p>
+</blockquote>
+<p>This page starts with the other case.</p>
+<h2>A program that waits</h2>
+<blockquote>
+<p><strong>Question:</strong> <code>api-learn serve</code> has been running in the second tab all the time. What is it doing right now, while you read this?</p>
+</blockquote>
+<p>Nothing. It waits. That is what a <strong>server</strong> is: a program that waits at a port for requests, and answers each one.</p>
+<p>It is not a special kind of computer. Your laptop is running a server right now. People also call the computer &ldquo;the server&rdquo;, when its only job is to run such programs.</p>
+<p>Stop it with <strong>Ctrl + C</strong>, and ask for listing 3:</p>
+<pre><code>curl: (7) Failed to connect to 127.0.0.1 port 8400 after 0 ms: Couldn't connect to server
+</code></pre>
+<p>Nobody waits at door 8400 now. So nobody is there to say 404.</p>
+<blockquote>
+<p><strong>Question:</strong> In Stage 3 you made booking 58. You start the server again. Is the booking still there?</p>
+</blockquote>
+<p>Start it, and look:</p>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8400/bookings/58
+</code></pre>
+<h2>What came back</h2>
+<pre><code class="language-text">HTTP/1.1 404 Not Found
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+Content-Type: application/json
+Content-Length: 41
+
+{&quot;error&quot;: &quot;There is no 58 in bookings.&quot;}
+</code></pre>
+<p>It is gone. The practice API keeps its data in memory, and a restart brings the first data back. You can break things and start again.</p>
+<p>A real API keeps its data in a <strong>database</strong>, which is another program. Only the server talks to the database. A client never does. So the server can check every request before anything is read or changed.</p>
+<h2>How the server finds the answer</h2>
+<blockquote>
+<p><strong>Question:</strong> <code>GET /listings/3</code> works, and <code>GET /hotels/3</code> does not. How does the server know the difference?</p>
+</blockquote>
+<p>It has a list. The list of the practice API is a text file:</p>
+<pre><code class="language-bash">cat practice/homestay.txt
+</code></pre>
+<pre><code class="language-text"># The endpoints of the homestay API. One line is one endpoint.
+#
+# method  path             status  key, or the fields of the body
+GET       /listings        200
+GET       /listings/{id}   200
+GET       /bookings        200
+GET       /bookings/{id}   200
+POST      /bookings        201     listing_id:number  guest:text  check_in:date  nights:number
+PUT       /bookings/{id}   200     listing_id:number  guest:text  check_in:date  nights:number
+DELETE    /bookings/{id}   204
+GET       /payouts         200     key
+GET       /report          500     # broken on purpose
+</code></pre>
+<p>One line is one <strong>endpoint</strong>: a method and a path that the server answers. The number is the status code when all goes well. The rest of the line says what the request needs: a key, or fields in the body.</p>
+<p><code>{id}</code> is a gap. Any value fits into it, so one line answers <code>/bookings/8</code>, <code>/bookings/9</code> and all the others.</p>
+<p><img alt="The request GET /bookings/8 arrives, one line of the list fits, the server reads the booking and answers 200" src="../../images/stage5/server_and_endpoints/01_request_meets_list.png" /></p>
+<blockquote>
+<p><strong>Question:</strong> How many endpoints of this API begin with <code>/bookings</code>? Two, or five?</p>
+</blockquote>
+<p>Five. <code>GET /bookings</code> and <code>POST /bookings</code> have the same path, but they do two different things. The method belongs to the endpoint.</p>
+<h2>Two ways to miss</h2>
+<blockquote>
+<p><strong>Question:</strong> <code>/hosts</code> is not in the list. <code>/payouts</code> is, but only with <code>GET</code>. You send <code>GET /hosts</code>, and then <code>POST /payouts</code>. Will you get the same code twice?</p>
+</blockquote>
+<p>The option <code>-X</code> sets the method.</p>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8400/hosts
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 404 Not Found
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+Content-Type: application/json
+Content-Length: 41
+
+{&quot;error&quot;: &quot;There is nothing at /hosts.&quot;}
+</code></pre>
+<pre><code class="language-bash">curl -i -X POST http://127.0.0.1:8400/payouts
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 405 Method Not Allowed
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:26:51 GMT
+Allow: GET
+Content-Type: application/json
+Content-Length: 56
+
+{&quot;error&quot;: &quot;/payouts does not take POST. It takes GET.&quot;}
+</code></pre>
+<ul>
+<li><strong>404</strong>: no line of the list has this path.</li>
+<li><strong>405</strong>: the path is in the list, but not with this method. The header <code>Allow</code> names the methods that work.</li>
+</ul>
+<h2>An API of your own</h2>
+<blockquote>
+<p><strong>Question:</strong> The practice server reads its list from a text file. How many lines do you need for an API of your own?</p>
+</blockquote>
+<p>One. Make a file with the name <code>my_list.txt</code> in the course folder, and write this line into it:</p>
+<pre><code>GET /bookings 200
+</code></pre>
+<p>Open one more tab, and start a second server with your list:</p>
+<pre><code class="language-bash">api-learn serve my_list.txt
+</code></pre>
+<pre><code>The design API listens at http://127.0.0.1:8401
+Every request shows up here. Stop the server with Ctrl + C.
+</code></pre>
+<p>It has the same data as the first one, but it waits at port 8401. Ask it for the bookings of Quan, and then for a listing:</p>
+<pre><code class="language-bash">curl 'http://127.0.0.1:8401/bookings?guest=Quan'
+</code></pre>
+<pre><code class="language-text">{&quot;data&quot;: [
+  {&quot;id&quot;: 3, &quot;listing_id&quot;: 2, &quot;guest&quot;: &quot;Quan&quot;, &quot;check_in&quot;: &quot;2027-08-29&quot;, &quot;nights&quot;: 5},
+  {&quot;id&quot;: 32, &quot;listing_id&quot;: 8, &quot;guest&quot;: &quot;Quan&quot;, &quot;check_in&quot;: &quot;2027-06-29&quot;, &quot;nights&quot;: 2},
+  {&quot;id&quot;: 48, &quot;listing_id&quot;: 11, &quot;guest&quot;: &quot;Quan&quot;, &quot;check_in&quot;: &quot;2027-08-11&quot;, &quot;nights&quot;: 5},
+  {&quot;id&quot;: 49, &quot;listing_id&quot;: 11, &quot;guest&quot;: &quot;Quan&quot;, &quot;check_in&quot;: &quot;2027-07-05&quot;, &quot;nights&quot;: 3}
+], &quot;total&quot;: 4, &quot;page&quot;: 1, &quot;next_page&quot;: null}
+</code></pre>
+<pre><code class="language-bash">curl http://127.0.0.1:8401/listings/3
+</code></pre>
+<pre><code class="language-text">{&quot;error&quot;: &quot;There is nothing at /listings/3.&quot;}
+</code></pre>
+<p>The listings are in its memory. But your list has no line for them, so no client can get them. An API offers what its list says, and nothing else.</p>
+<p>So this is what <strong>designing an API</strong> means: you decide what stands in that list. The practice server does the work behind each line by itself. In a real project, an engineer like Tuan writes that part.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>You change the list, and nothing happens. The server reads it only once, at the start. Stop it, and start it again.</li>
+<li>You call <code>/listings/3?lang=vi</code> an endpoint. That is one request. The endpoint behind it is <code>GET /listings/{id}</code>.</li>
+<li>You take the server and the database for the same thing.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>

@@ -1,0 +1,85 @@
+topic: stage1
+questions:
+  - id: stage1_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "An address starts with `https://` and has no port. At which door does the request arrive?"
+    options:
+      a: "443"
+      b: "80"
+      c: "8400"
+      d: "At none, so it fails"
+    answer: a
+    explanation: |
+      Every request needs a port. When nobody writes one, the client uses the usual one: 443 for `https` and 80 for `http`.
+    related_item: address_parts
+
+  - id: stage1_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An wants the listings in Hue with space for six guests. Which path and query are right?"
+    options:
+      a: "`/listings/Hue/6`"
+      b: "`/listings?city=Hue?min_guests=6`"
+      c: "`/listings?city=Hue&min_guests=6`"
+      d: "`/listings&city=Hue&min_guests=6`"
+    answer: c
+    explanation: |
+      One `?` starts the query. A `&` stands between two filters. The path stays `/listings`, because the collection is the same.
+    related_item: filter_listings
+
+  - id: stage1_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "An asks for `/listings?ctiy=Hue` and gets a 200 with 12 listings. What happened?"
+    options:
+      a: "All 12 listings of the company are in Hue"
+      b: "The server does not know `ctiy`, and ignored it"
+      c: "The server corrected the mistake and used the right field"
+      d: "The query came too late, after the answer had left"
+    answer: b
+    explanation: |
+      A 200 says that the request worked. It does not say that the filter worked. Count what comes back, and look at the cities in the rows.
+    related_item: address_parts
+
+  - id: stage1_04
+    difficulty: hard
+    type: multiple_choice
+    prompt: "Linh asks how many bookings start in July. An counts the rows in one answer: exactly 20. Why is An not done yet?"
+    options:
+      a: "July has 31 days, so there must be 31 rows"
+      b: "The server sends every row twice, to be safe"
+      c: "A count needs the option `-i` to be correct"
+      d: "20 is the page size, so there may be more"
+    answer: d
+    explanation: |
+      A full page is a warning. Look at `total` and `next_page` before you trust a count.
+    related_item: every_booking
+
+  - id: stage1_05
+    difficulty: medium
+    type: multiple_choice
+    prompt: "The path is right, but the port is wrong, and no program waits there. What does An see?"
+    options:
+      a: "A 404, because the port does not exist"
+      b: "An error from curl, and no status code"
+      c: "A 500, because the server is confused"
+      d: "A 200, with a list that holds nothing"
+    answer: b
+    explanation: |
+      A status code always comes from a server. Nobody waits at this port, so only curl can tell you what happened.
+    related_item: status_codes
+
+  - id: stage1_06
+    difficulty: easy
+    type: multiple_choice
+    prompt: "You typed `curl http://127.0.0.1:8400/listings/3`. You also want to see the headers of the answer. What do you add?"
+    options:
+      a: "`-i`"
+      b: "`-s`"
+      c: "`?headers=yes`"
+      d: "`| tail -1`"
+    answer: a
+    explanation: |
+      `-i` includes the first line and the headers. The query cannot do this: it talks to the server about the listings, and not to curl.
+    related_item: request_and_answer

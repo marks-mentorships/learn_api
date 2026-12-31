@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What is a request?</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>What is a request?</h1>
+<blockquote>
+<p><strong>Question:</strong> You open a website. A second ago, that page was not on your computer. What did your browser have to do to get it?</p>
+</blockquote>
+<p>Say it in one sentence, in your own words. Then read on.</p>
+<h2>One asks, one answers</h2>
+<p>Your browser sent a short message to another computer: &ldquo;Give me this page.&rdquo; That message is a <strong>request</strong>. The other computer sent something back: the page. That is the <strong>answer</strong>. Documentation often calls it the <strong>response</strong>.</p>
+<ul>
+<li>The program that asks is the <strong>client</strong>. Here it is your browser.</li>
+<li>The program that waits for requests and answers them is the <strong>server</strong>.</li>
+</ul>
+<p>The client always speaks first. The server only answers.</p>
+<h2>A door for programs</h2>
+<blockquote>
+<p><strong>Question:</strong> Linh wants the price of a listing in a spreadsheet, every morning. Why is the web page a bad place to get it from?</p>
+</blockquote>
+<p>A web page is made for people. The price is in it, but so are pictures, buttons and colours. Next month the page looks different, and the program that read it breaks.</p>
+<p>So the company opens a second door, for programs. You send a request to it, and only the data comes back. That door is an <strong>API</strong> (application programming interface): the set of requests that a server answers, for programs.</p>
+<p>The app on your phone uses one. So does the weather on your watch, and the shop that asks your bank for the money.</p>
+<h2>Start the practice API</h2>
+<p>Open the second tab, and start the API of the homestay:</p>
+<pre><code class="language-bash">api-learn serve
+</code></pre>
+<pre><code>The homestay API listens at http://127.0.0.1:8400
+Every request shows up here. Stop the server with Ctrl + C.
+</code></pre>
+<p>The tab is busy now. That is right: the server waits for requests. Leave it open.</p>
+<h2>Send a request</h2>
+<p><strong>curl</strong> is a small program that sends one request and prints the answer. It has no window and no buttons. Your computer has it already.</p>
+<blockquote>
+<p><strong>Question:</strong> The address below ends with <code>/listings/3</code>. What do you expect back: a web page, a number, or something else?</p>
+</blockquote>
+<p>Type this in the third tab:</p>
+<pre><code class="language-bash">curl http://127.0.0.1:8400/listings/3
+</code></pre>
+<h2>What came back</h2>
+<pre><code class="language-text">{&quot;id&quot;: 3, &quot;name&quot;: &quot;Lantern Room 3&quot;, &quot;city&quot;: &quot;Da Nang&quot;, &quot;type&quot;: &quot;room&quot;, &quot;price&quot;: 650000, &quot;guests&quot;: 2}
+</code></pre>
+<p>Only data: the facts about one listing, each with its name. This format is called JSON. You will write it yourself in Stage 3.</p>
+<p>Now look at what you typed.</p>
+<ul>
+<li><code>curl</code> is the client.</li>
+<li><code>http://127.0.0.1:8400</code> is the server. <code>127.0.0.1</code> always means &ldquo;this computer&rdquo;.</li>
+<li><code>/listings/3</code> is the thing you want: listing number 3.</li>
+</ul>
+<p>Look at the second tab too. The server saw you:</p>
+<pre><code>GET /listings/3  -&gt;  200
+</code></pre>
+<blockquote>
+<p><strong>Question:</strong> You never typed <code>GET</code> or <code>200</code>. Who did?</p>
+</blockquote>
+<h2>What curl did not show you</h2>
+<p>Ask curl for the whole answer. The option <code>-i</code> means &ldquo;include the first lines&rdquo;:</p>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8400/listings/3
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 200 OK
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:20:57 GMT
+Content-Type: application/json
+Content-Length: 101
+
+{&quot;id&quot;: 3, &quot;name&quot;: &quot;Lantern Room 3&quot;, &quot;city&quot;: &quot;Da Nang&quot;, &quot;type&quot;: &quot;room&quot;, &quot;price&quot;: 650000, &quot;guests&quot;: 2}
+</code></pre>
+<p>The answer has three parts:</p>
+<ol>
+<li>The first line holds the <strong>status code</strong>. <code>200</code> is the server&rsquo;s word for &ldquo;it worked&rdquo;. The next lesson is about this number.</li>
+<li>The lines below it are the <strong>headers</strong>: a name, a colon, a value. They describe the answer. Stage 2 is about them.</li>
+<li>An empty line, and then the <strong>body</strong>: the data itself.</li>
+</ol>
+<p>A request has the same three parts. Its first line says what you want: <code>GET /listings/3</code>. The word <strong>GET</strong> is the <strong>method</strong>. It means &ldquo;give me&rdquo;, and curl uses it when you do not say anything else.</p>
+<p><img alt="curl sends GET /listings/3 to the server. The server sends back 200, some headers and the data of listing 3" src="../../images/stage0/request_and_answer/01_request_and_answer.png" /></p>
+<h2>Is your browser a client too?</h2>
+<blockquote>
+<p><strong>Question:</strong> You open <code>http://127.0.0.1:8400/listings/3</code> in your browser. What will you see? And what will the second tab show?</p>
+</blockquote>
+<p>Try it, and look at both.</p>
+<p>You see the same data, and the server prints the same line as before. The server does not know if a person, a phone or a script asked. The same request gets the same answer.</p>
+<p>There may be a second line: <code>GET /favicon.ico  -&gt;  404</code>. Browsers ask for a small picture for the tab, even when nobody told them to. This API has none.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><code>curl: (7) Failed to connect</code> means that nobody listens at that address. Is <code>api-learn serve</code> running in its own tab?</li>
+<li>You type curl in the second tab, and nothing happens. That tab belongs to the server. Use the third one.</li>
+<li>You look for &ldquo;the API&rdquo; as a program to install. An API is not a program. It is the list of requests that a server answers.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>

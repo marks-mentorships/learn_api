@@ -1,0 +1,85 @@
+topic: stage4
+questions:
+  - id: stage4_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "In Postman you type `?city=Hue` at the end of the address. What happens in the tab Params?"
+    options:
+      a: "A row shows up: `city` with `Hue`"
+      b: "Nothing, until you press Send"
+      c: "An error shows up, because you must use the tab"
+      d: "The row shows up in the tab Headers"
+    answer: a
+    explanation: |
+      The address and the tab Params are two views of the same query. Change one, and the other one follows.
+    related_item: postman_get
+
+  - id: stage4_02
+    difficulty: medium
+    type: multiple_choice
+    prompt: "The same `GET` goes out once from curl and once from Postman. What is different for the server?"
+    options:
+      a: "The path and the query"
+      b: "Some of the headers"
+      c: "The method of the call"
+      d: "The body and its size"
+    answer: b
+    explanation: |
+      A server sees requests, and not programs. Both ask for the same thing. But each client writes its own headers, such as `User-Agent`.
+    related_item: postman_tour
+
+  - id: stage4_03
+    difficulty: medium
+    type: multiple_choice
+    prompt: "You send a JSON body from Postman and get a 415. Where do you look first?"
+    options:
+      a: "At the method to the left of the address"
+      b: "At the rows in the tab Params"
+      c: "At the port in the address"
+      d: "At the format chosen in the tab Body"
+    answer: d
+    explanation: |
+      Postman writes `Content-Type` for you, and it takes the value from that choice. With Text, the server gets a body that is not marked as JSON.
+    related_item: postman_post
+
+  - id: stage4_04
+    difficulty: medium
+    type: multiple_choice
+    prompt: "A script has to ask an API for new bookings every night. Which client fits?"
+    options:
+      a: "Postman, because it remembers every request"
+      b: "The browser, because it is open all day"
+      c: "curl, because a script can run it"
+      d: "None, because a script cannot send requests"
+    answer: c
+    explanation: |
+      A script runs commands, and curl is a command. Buttons need a person who presses them.
+    related_item: postman_tour
+
+  - id: stage4_05
+    difficulty: medium
+    type: multiple_choice
+    prompt: "`{\"listing_id\": 9, \"guest\": \"Lan\" \"nights\": 5}` comes back with a 400. What is wrong?"
+    options:
+      a: "A comma is missing after `\"Lan\"`"
+      b: "The `9` needs quotes around it"
+      c: "The names must not have any quotes"
+      d: "JSON needs a line of its own for every field"
+    answer: a
+    explanation: |
+      A comma stands between two pairs. Without it, the server cannot read any part of the body. Line breaks do not matter in JSON.
+    related_item: fix_json
+
+  - id: stage4_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Postman shows the status 500. Linh asks: \"Did you type something wrong?\" What do you answer?"
+    options:
+      a: "\"Yes, there is a mistake in the address\""
+      b: "\"Yes, the body is not valid JSON\""
+      c: "\"No, the server failed on its own side\""
+      d: "\"No, a 500 means that all went well\""
+    answer: c
+    explanation: |
+      The first digit is a 5, so it is the owner's turn. Tell them what you sent and when.
+    related_item: predict_status

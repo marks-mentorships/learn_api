@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The number in the answer</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>The number in the answer</h1>
+<p>Linh sends a request for listing 99 and writes to Tuan: &ldquo;The API is down! I get a 404.&rdquo;</p>
+<blockquote>
+<p><strong>Question:</strong> Is the API down?</p>
+</blockquote>
+<p>Send the same request, and look at the server&rsquo;s tab too:</p>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8400/listings/99
+</code></pre>
+<h2>What came back</h2>
+<pre><code class="language-text">HTTP/1.1 404 Not Found
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:20:57 GMT
+Content-Type: application/json
+Content-Length: 41
+
+{&quot;error&quot;: &quot;There is no 99 in listings.&quot;}
+</code></pre>
+<p>A server that is down says nothing at all. This one answered at once. It understood the request, looked for listing 99, and found none. The API works. The address is wrong.</p>
+<p>Now see what &ldquo;down&rdquo; looks like. Stop the server in its tab with <strong>Ctrl + C</strong>, and send the request again:</p>
+<pre><code>curl: (7) Failed to connect to 127.0.0.1 port 8400 after 0 ms: Couldn't connect to server
+</code></pre>
+<p>There is no status code, because nobody answered. This line comes from curl itself. Its last words can differ on your computer. Start the server again with <code>api-learn serve</code>.</p>
+<h2>The first digit</h2>
+<blockquote>
+<p><strong>Question:</strong> You get an answer with an error. What do you want to know first?</p>
+</blockquote>
+<p>Most people say: &ldquo;Is it my mistake, or theirs?&rdquo; The first digit tells you.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What happened</th>
+<th>Whose turn is it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2xx</strong></td>
+<td>It worked</td>
+<td>Nobody&rsquo;s. You are done</td>
+</tr>
+<tr>
+<td><strong>4xx</strong></td>
+<td>The request is wrong</td>
+<td>Yours. Change the request</td>
+</tr>
+<tr>
+<td><strong>5xx</strong></td>
+<td>The server failed</td>
+<td>The owner&rsquo;s. Wait, or tell them</td>
+</tr>
+</tbody>
+</table>
+<p>There is also <strong>3xx</strong>: &ldquo;look at this other address&rdquo;. A browser goes there by itself. curl does it when you add <code>-L</code>.</p>
+<p><img alt="Three answers: 200 means done, 404 means change your request, 500 means the server must be repaired" src="../../images/stage0/status_codes/01_whose_turn.png" /></p>
+<h2>The codes you will meet</h2>
+<p>You do not have to learn this table. Read the first digit, then read the body of the answer.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>In plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>Here it is</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Created</td>
+<td>Something new exists now</td>
+</tr>
+<tr>
+<td>204</td>
+<td>No Content</td>
+<td>It worked, and there is nothing to show</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>I do not understand your request</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized</td>
+<td>I do not know who you are</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden</td>
+<td>I know who you are, and you may not do this</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+<td>There is nothing at this address</td>
+</tr>
+<tr>
+<td>405</td>
+<td>Method Not Allowed</td>
+<td>The address is fine, but you cannot do that here</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Too Many Requests</td>
+<td>Slow down</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Internal Server Error</td>
+<td>Something broke on my side</td>
+</tr>
+<tr>
+<td>503</td>
+<td>Service Unavailable</td>
+<td>I am too busy, or I am being repaired</td>
+</tr>
+</tbody>
+</table>
+<h2>Two cases</h2>
+<blockquote>
+<p><strong>Question:</strong> The server runs, and the path has the right form. You ask for <code>/listings/three</code>. Which first digit do you expect?</p>
+</blockquote>
+<pre><code class="language-bash">curl -i http://127.0.0.1:8400/listings/three
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 404 Not Found
+Server: practice-api
+Date: Thu, 31 Dec 2026 16:20:57 GMT
+Content-Type: application/json
+Content-Length: 44
+
+{&quot;error&quot;: &quot;There is no three in listings.&quot;}
+</code></pre>
+<p>It is your turn: the request names a listing that does not exist. The body says so in words. Many APIs explain their errors like this. Always read that line.</p>
+<blockquote>
+<p><strong>Question:</strong> You get a 500, and you send exactly the same request again. Can that help? And after a 404?</p>
+</blockquote>
+<p>After a 500 it can help. The server may be fine again in a minute, and your request was never the problem. After a 404 it cannot. The same wrong question gets the same answer.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>You see an error in the body, but you never look at the code. Add <code>-i</code>.</li>
+<li>You repeat a request that got a 4xx, and hope. Change something first.</li>
+<li>You mix up 401 and 403. With 401 the server asks &ldquo;Who are you?&rdquo; With 403 it knows, and still says no.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>
