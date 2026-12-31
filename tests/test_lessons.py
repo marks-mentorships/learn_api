@@ -21,7 +21,7 @@ from practice.server import PORTS, make_server
 ROOT = Path(__file__).resolve().parent.parent
 LESSONS = sorted((ROOT / "lessons").rglob("*.md"))
 FENCE = re.compile(r"^```(\w*)\n(.*?)^```$", re.M | re.S)
-NOISE = re.compile(r"^(?:\* .*|\*|[{}] \[\d+ bytes data\])\n", re.M)  # curl's own notes
+NOISE = re.compile(r"^(?:\* .*|\*|Note: .*|[{}] \[\d+ bytes data\])\n", re.M)  # curl's own notes
 
 
 def run_commands(blocks: list[str]) -> list[str]:
