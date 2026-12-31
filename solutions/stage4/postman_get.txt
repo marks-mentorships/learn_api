@@ -1,0 +1,14 @@
+# Exercise: Search from Postman
+#
+# You need Postman, and the homestay API running in its own tab: api-learn serve
+#
+# Task:
+#   1. In Postman, make a GET request to http://127.0.0.1:8400/listings
+#   2. In the Params tab, ask for listings in Hue for at most 800000 VND. The names are city and max_price.
+#      Before you press Send: what will the address look like now?
+#   3. Press Send. Then look at what the server got:  tail -1 workspace/homestay.jsonl
+#   4. Answer the question below.
+#
+# Check it:  press v in the course window
+
+Which program does the User-Agent header name this time?  ->  PostmanRuntime

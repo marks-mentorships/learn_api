@@ -1,0 +1,15 @@
+# Exercise: Which endpoint answers?
+#
+# The server reads its endpoints from the file practice/homestay.txt. Open it. Every line is one endpoint.
+#
+# Task: after each arrow, write the endpoint that answers the request: its method and its path, as they
+# stand in the list. Write none if no endpoint does.
+#
+# Check it:  press v in the course window
+
+GET http://127.0.0.1:8400/listings/7           ->  GET /listings/{id}
+GET http://127.0.0.1:8400/listings?city=Hue    ->  GET /listings
+GET http://127.0.0.1:8400/bookings/12?lang=vi  ->  GET /bookings/{id}
+DELETE http://127.0.0.1:8400/listings/7        ->  none
+POST http://127.0.0.1:8400/bookings            ->  POST /bookings
+GET http://127.0.0.1:8400/cities               ->  none

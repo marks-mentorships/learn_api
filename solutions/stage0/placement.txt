@@ -1,0 +1,14 @@
+# Exercise: What do you know already?
+#
+# Five questions, from easy to hard. Nothing was explained yet, and that is the point:
+# your answers show where you should start.
+#
+# Task: write your answer after each arrow. Write ? when you do not know.
+#
+# Check it:  press v in the course window. It tells you where to start. Nobody fails this one.
+
+1. You ask a website for a page that does not exist. Which number comes back?                        ->  404
+2. http://127.0.0.1:8400/listings?city=Hue  Copy the part that comes after the path.                 ->  city=Hue
+3. An API wants your secret key with every request. Where does it usually go: path, header or body?  ->  header
+4. Which one is valid JSON?  a) {'nights': 3}  b) {"nights": 3}  c) {"nights": 3,}                   ->  b
+5. Booking 12 must go away. Which method and path ask for that?                                      ->  DELETE /bookings/12

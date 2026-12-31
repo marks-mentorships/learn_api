@@ -1,0 +1,343 @@
+# The course, in order. An id never changes: progress.txt stores it.
+# `proves:` names the skills that a final exercise shows. cli/skill_map.py reads it.
+
+requires:
+  python: "3.11"
+  uv: true
+  commands: [curl, bash]
+  ports: [8400, 8401, 8402]
+
+stages:
+  - id: stage_0_requests
+    title: "Stage 0 — Requests and answers"
+    items:
+      - id: welcome
+        title: "This course asks first"
+        type: lesson
+        file: lessons/stage0/welcome.html
+
+      - id: placement
+        title: "What do you know already?"
+        type: exercise
+        lesson: lessons/stage0/welcome.html
+        exercise: exercises/stage0/placement.txt
+        original: originals/stage0/placement.txt
+        test: checks/stage0/test_placement.py
+        hints: hints/stage0/placement.md
+        verifier: practice
+
+      - id: request_and_answer
+        title: "What is a request?"
+        type: lesson
+        file: lessons/stage0/request_and_answer.html
+
+      - id: first_request
+        title: "Send your first request"
+        type: exercise
+        lesson: lessons/stage0/request_and_answer.html
+        exercise: exercises/stage0/first_request.sh
+        original: originals/stage0/first_request.sh
+        test: checks/stage0/test_first_request.py
+        hints: hints/stage0/first_request.md
+        verifier: practice
+
+      - id: status_codes
+        title: "The number in the answer"
+        type: lesson
+        file: lessons/stage0/status_codes.html
+
+      - id: predict_status
+        title: "Guess the status code"
+        type: exercise
+        lesson: lessons/stage0/status_codes.html
+        exercise: exercises/stage0/predict_status.txt
+        original: originals/stage0/predict_status.txt
+        test: checks/stage0/test_predict_status.py
+        hints: hints/stage0/predict_status.md
+        verifier: practice
+        quiz: quiz/stage0.yaml
+
+  - id: stage_1_address
+    title: "Stage 1 — The address"
+    items:
+      - id: address_parts
+        title: "Take an address apart"
+        type: lesson
+        file: lessons/stage1/address_parts.html
+
+      - id: label_address
+        title: "Name the parts"
+        type: exercise
+        lesson: lessons/stage1/address_parts.html
+        exercise: exercises/stage1/label_address.txt
+        original: originals/stage1/label_address.txt
+        test: checks/stage1/test_label_address.py
+        hints: hints/stage1/label_address.md
+        verifier: practice
+
+      - id: filter_listings
+        title: "Ask for less"
+        type: exercise
+        lesson: lessons/stage1/address_parts.html
+        exercise: exercises/stage1/filter_listings.sh
+        original: originals/stage1/filter_listings.sh
+        test: checks/stage1/test_filter_listings.py
+        hints: hints/stage1/filter_listings.md
+        verifier: practice
+
+      - id: every_booking
+        title: "Is that all of them?"
+        type: exercise
+        lesson: lessons/stage1/address_parts.html
+        exercise: exercises/stage1/every_booking.sh
+        original: originals/stage1/every_booking.sh
+        test: checks/stage1/test_every_booking.py
+        hints: hints/stage1/every_booking.md
+        verifier: practice
+        quiz: quiz/stage1.yaml
+
+  - id: stage_2_headers
+    title: "Stage 2 — Headers and keys"
+    items:
+      - id: headers_and_keys
+        title: "The lines you did not write"
+        type: lesson
+        file: lessons/stage2/headers_and_keys.html
+
+      - id: find_header
+        title: "Find the header"
+        type: exercise
+        lesson: lessons/stage2/headers_and_keys.html
+        exercise: exercises/stage2/find_header.txt
+        original: originals/stage2/find_header.txt
+        test: checks/stage2/test_find_header.py
+        hints: hints/stage2/find_header.md
+        verifier: practice
+
+      - id: send_key
+        title: "Show who you are"
+        type: exercise
+        lesson: lessons/stage2/headers_and_keys.html
+        exercise: exercises/stage2/send_key.sh
+        original: originals/stage2/send_key.sh
+        test: checks/stage2/test_send_key.py
+        hints: hints/stage2/send_key.md
+        verifier: practice
+        quiz: quiz/stage2.yaml
+
+  - id: stage_3_body
+    title: "Stage 3 — The body"
+    items:
+      - id: json_body
+        title: "What is a body?"
+        type: lesson
+        file: lessons/stage3/json_body.html
+
+      - id: fix_json
+        title: "Repair a body"
+        type: exercise
+        lesson: lessons/stage3/json_body.html
+        exercise: exercises/stage3/fix_json.txt
+        original: originals/stage3/fix_json.txt
+        test: checks/stage3/test_fix_json.py
+        hints: hints/stage3/fix_json.md
+        verifier: practice
+
+      - id: create_booking
+        title: "Make a booking"
+        type: exercise
+        lesson: lessons/stage3/json_body.html
+        exercise: exercises/stage3/create_booking.sh
+        original: originals/stage3/create_booking.sh
+        test: checks/stage3/test_create_booking.py
+        hints: hints/stage3/create_booking.md
+        verifier: practice
+
+      - id: read_error
+        title: "Let the error tell you"
+        type: exercise
+        lesson: lessons/stage3/json_body.html
+        exercise: exercises/stage3/read_error.sh
+        original: originals/stage3/read_error.sh
+        test: checks/stage3/test_read_error.py
+        hints: hints/stage3/read_error.md
+        verifier: practice
+        quiz: quiz/stage3.yaml
+
+  - id: stage_4_postman
+    title: "Stage 4 — Postman"
+    items:
+      - id: postman_tour
+        title: "The same request, with buttons"
+        type: lesson
+        file: lessons/stage4/postman_tour.html
+
+      - id: postman_get
+        title: "Search from Postman"
+        type: exercise
+        lesson: lessons/stage4/postman_tour.html
+        exercise: exercises/stage4/postman_get.txt
+        original: originals/stage4/postman_get.txt
+        test: checks/stage4/test_postman_get.py
+        hints: hints/stage4/postman_get.md
+        verifier: practice
+
+      - id: postman_post
+        title: "Book from Postman"
+        type: exercise
+        lesson: lessons/stage4/postman_tour.html
+        exercise: exercises/stage4/postman_post.txt
+        original: originals/stage4/postman_post.txt
+        test: checks/stage4/test_postman_post.py
+        hints: hints/stage4/postman_post.md
+        verifier: practice
+        quiz: quiz/stage4.yaml
+
+  - id: stage_5_endpoints
+    title: "Stage 5 — Servers and endpoints"
+    items:
+      - id: server_and_endpoints
+        title: "What is on the other side?"
+        type: lesson
+        file: lessons/stage5/server_and_endpoints.html
+
+      - id: which_endpoint
+        title: "Which endpoint answers?"
+        type: exercise
+        lesson: lessons/stage5/server_and_endpoints.html
+        exercise: exercises/stage5/which_endpoint.txt
+        original: originals/stage5/which_endpoint.txt
+        test: checks/stage5/test_which_endpoint.py
+        hints: hints/stage5/which_endpoint.md
+        verifier: practice
+
+      - id: add_endpoint
+        title: "Open a new door"
+        type: exercise
+        lesson: lessons/stage5/server_and_endpoints.html
+        exercise: exercises/stage5/add_endpoint.txt
+        original: originals/stage5/add_endpoint.txt
+        test: checks/stage5/test_add_endpoint.py
+        hints: hints/stage5/add_endpoint.md
+        verifier: practice
+        quiz: quiz/stage5.yaml
+
+  - id: stage_6_calls
+    title: "Stage 6 — The four calls"
+    items:
+      - id: four_calls
+        title: "GET, POST, PUT and DELETE"
+        type: lesson
+        file: lessons/stage6/four_calls.html
+
+      - id: match_calls
+        title: "Which call is it?"
+        type: exercise
+        lesson: lessons/stage6/four_calls.html
+        exercise: exercises/stage6/match_calls.txt
+        original: originals/stage6/match_calls.txt
+        test: checks/stage6/test_match_calls.py
+        hints: hints/stage6/match_calls.md
+        verifier: practice
+
+      - id: move_booking
+        title: "Move a booking"
+        type: exercise
+        lesson: lessons/stage6/four_calls.html
+        exercise: exercises/stage6/move_booking.sh
+        original: originals/stage6/move_booking.sh
+        test: checks/stage6/test_move_booking.py
+        hints: hints/stage6/move_booking.md
+        verifier: practice
+
+      - id: send_it_twice
+        title: "What if you send it twice?"
+        type: exercise
+        lesson: lessons/stage6/four_calls.html
+        exercise: exercises/stage6/send_it_twice.txt
+        original: originals/stage6/send_it_twice.txt
+        test: checks/stage6/test_send_it_twice.py
+        hints: hints/stage6/send_it_twice.md
+        verifier: practice
+        quiz: quiz/stage6.yaml
+
+  - id: stage_7_design
+    title: "Stage 7 — Design an API"
+    items:
+      - id: design_rules
+        title: "Design before you build"
+        type: lesson
+        file: lessons/stage7/design_rules.html
+
+      - id: fix_design
+        title: "Repair a design"
+        type: exercise
+        lesson: lessons/stage7/design_rules.html
+        exercise: exercises/stage7/fix_design.txt
+        original: originals/stage7/fix_design.txt
+        test: checks/stage7/test_fix_design.py
+        hints: hints/stage7/fix_design.md
+        verifier: practice
+
+      - id: plan_errors
+        title: "Plan what can go wrong"
+        type: exercise
+        lesson: lessons/stage7/design_rules.html
+        exercise: exercises/stage7/plan_errors.txt
+        original: originals/stage7/plan_errors.txt
+        test: checks/stage7/test_plan_errors.py
+        hints: hints/stage7/plan_errors.md
+        verifier: practice
+
+      - id: reviews_api
+        title: "Design the reviews API"
+        type: exercise
+        lesson: lessons/stage7/design_rules.html
+        exercise: exercises/stage7/reviews_api.txt
+        original: originals/stage7/reviews_api.txt
+        test: checks/stage7/test_reviews_api.py
+        hints: hints/stage7/reviews_api.md
+        verifier: practice
+        quiz: quiz/stage7.yaml
+
+  - id: stage_8_final
+    title: "Stage 8 — The final"
+    items:
+      - id: final_use
+        title: "Use an API you have never seen"
+        type: exercise
+        lesson: lessons/stage8/cleaning_docs.html
+        exercise: exercises/stage8/final_use.sh
+        original: originals/stage8/final_use.sh
+        test: checks/stage8/test_final_use.py
+        hints: hints/stage8/final_use.md
+        verifier: practice
+        proves: [stage_0_requests, stage_1_address, stage_2_headers, stage_3_body]
+
+      - id: final_postman
+        title: "Order and cancel from Postman"
+        type: exercise
+        lesson: lessons/stage8/cleaning_docs.html
+        exercise: exercises/stage8/final_postman.txt
+        original: originals/stage8/final_postman.txt
+        test: checks/stage8/test_final_postman.py
+        hints: hints/stage8/final_postman.md
+        verifier: practice
+        proves: [stage_4_postman]
+
+      - id: final_design
+        title: "Design an API from one message"
+        type: exercise
+        lesson: lessons/stage8/pickup_brief.html
+        exercise: exercises/stage8/final_design.txt
+        original: originals/stage8/final_design.txt
+        test: checks/stage8/test_final_design.py
+        hints: hints/stage8/final_design.md
+        verifier: practice
+        proves: [stage_5_endpoints, stage_6_calls, stage_7_design]
+
+      - id: where_next
+        title: "Where to go from here"
+        type: lesson
+        file: lessons/stage8/where_next.html
+        quiz: quiz/stage8.yaml

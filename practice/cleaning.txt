@@ -1,0 +1,5 @@
+# The endpoints of the cleaning company's API. The final exercise uses it.
+GET       /v1/cleaners      200    key=X-Api-Key
+GET       /v1/orders/{id}   200    key=X-Api-Key
+POST      /v1/orders        201    key=X-Api-Key  cleaner_id:number  listing_id:number  day:date  hours:number
+DELETE    /v1/orders/{id}   204    key=X-Api-Key

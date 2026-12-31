@@ -1,0 +1,16 @@
+# Exercise: Open a new door
+#
+# The app needs a list of the cities. The server already holds five cities in its memory.
+#
+# Before you start: send curl -i http://127.0.0.1:8400/cities
+# What is missing on the server, the data or the endpoint?
+#
+# Task: add two endpoints to the list below: one for all cities, one for a single city.
+#
+# Try it:    api-learn serve exercises/stage5/add_endpoint.txt     (in a new tab. It uses port 8401.)
+#            curl http://127.0.0.1:8401/cities
+# Check it:  press v in the course window
+
+# method  path             status
+GET       /listings        200
+GET       /listings/{id}   200

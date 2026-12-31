@@ -1,0 +1,14 @@
+# Exercise: Name the parts
+#
+# The address:  https://api.homestay.example/bookings/12?lang=vi
+#
+# Task: write each part of this address after its arrow. One part is not written in the address.
+# Which one is it, and what is it anyway?
+#
+# Check it:  press v in the course window
+
+protocol  ->  https
+host      ->  api.homestay.example
+port      ->  443
+path      ->  /bookings/12
+query     ->  lang=vi

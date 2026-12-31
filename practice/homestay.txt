@@ -1,0 +1,12 @@
+# The endpoints of the homestay API. One line is one endpoint.
+#
+# method  path             status  key, or the fields of the body
+GET       /listings        200
+GET       /listings/{id}   200
+GET       /bookings        200
+GET       /bookings/{id}   200
+POST      /bookings        201     listing_id:number  guest:text  check_in:date  nights:number
+PUT       /bookings/{id}   200     listing_id:number  guest:text  check_in:date  nights:number
+DELETE    /bookings/{id}   204
+GET       /payouts         200     key
+GET       /report          500     # broken on purpose

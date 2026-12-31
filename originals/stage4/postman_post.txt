@@ -1,0 +1,14 @@
+# Exercise: Book from Postman
+#
+# Lan books listing 9 from 2027-09-03, for 5 nights.
+#
+# Task:
+#   1. In Postman, make a request that creates this booking. You know the method, the address and the body.
+#   2. Send it. Is the status what you expected?
+#   3. Look at what the server got:  tail -1 workspace/homestay.jsonl
+#   4. Answer the questions below.
+#
+# Check it:  press v in the course window
+
+Which status code did Postman show?                              ->
+You typed no Content-Type header. Which value did Postman send?  ->

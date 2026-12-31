@@ -1,0 +1,16 @@
+# Final exercise: Design an API from one message
+#
+# Press l to read Tuan's message. He builds the server, and you give him the endpoints.
+#
+# Task: design the endpoints of the collection pickups. One line per endpoint: method, path, status code,
+# the word key where a key is needed, and the fields of the body where there is one.
+#
+# Try it:    api-learn serve exercises/stage8/final_design.txt     (port 8401, its key is practice-key)
+# Check it:  press v in the course window
+
+# method  path             status
+GET       /pickups         200     key
+GET       /pickups/{id}    200
+POST      /pickups         201     booking_id:number  flight:text  day:date  people:number
+PUT       /pickups/{id}    200     booking_id:number  flight:text  day:date  people:number
+DELETE    /pickups/{id}    204

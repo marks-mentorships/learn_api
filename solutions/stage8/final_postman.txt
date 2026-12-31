@@ -1,0 +1,11 @@
+# Final exercise: Order and cancel from Postman
+#
+# The same cleaning company, the same documentation (press l). Start its API with: api-learn serve cleaning
+#
+# Linh writes: "Order Yen for listing 9 on 2027-07-20, for 2 hours." An hour later she writes: "Cancel it, please."
+#
+# Task: do both from Postman. Then answer the question below.
+#
+# Check it:  press v in the course window
+
+Which status code came back when you cancelled?  ->  204

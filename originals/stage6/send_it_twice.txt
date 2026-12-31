@@ -1,0 +1,14 @@
+# Exercise: What if you send it twice?
+#
+# The network is slow. No answer comes, so the app sends the same request again. Both requests arrive.
+#
+# Task: guess every number first. Then try each case with curl, and compare.
+# Restart the server between two cases, so that booking 12 is back.
+#
+# Check it:  press v in the course window
+
+GET /bookings/12, twice. How many bookings are changed?                  ->
+POST /bookings for Mai, twice. How many new bookings are there?          ->
+PUT /bookings/12 with a new date, twice. How many bookings are changed?  ->
+DELETE /bookings/12, twice. How many bookings are gone?                  ->
+DELETE /bookings/12, twice. Which status code has the second answer?     ->

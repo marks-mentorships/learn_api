@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-learn"
+version = "0.1.0"
+description = "Learn APIs: an interactive terminal course."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "learn-engine @ git+https://github.com/marks-mentorships/learn_engine@v0.1.2",
+    "pytest==9.2.0",
+]
+
+[project.scripts]
+api-learn = "cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cli*", "practice*", "verifier*"]
+
+[tool.setuptools.package-data]
+practice = ["*.txt", "*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

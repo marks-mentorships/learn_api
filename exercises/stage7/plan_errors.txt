@@ -1,0 +1,16 @@
+# Exercise: Plan what can go wrong
+#
+# Now you are the one who answers. A good API tells the client what happened, and whose turn it is.
+#
+# Task: after each arrow, write the status code that your API should send.
+#
+# Check it:  press v in the course window
+
+The booking is made.                                                 ->
+The booking is cancelled, and there is nothing left to show.         ->
+The body says "nights": "three".                                     ->
+Somebody asks for the payouts and sends no key.                      ->
+The key is right, but it belongs to a guest. Payouts are for staff.  ->
+Booking 999 does not exist.                                          ->
+Somebody sends DELETE /listings, and your API does not offer that.   ->
+The database behind your server does not answer.                     ->
