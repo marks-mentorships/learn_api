@@ -16,7 +16,7 @@ curl -i http://127.0.0.1:8400/listings/99
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:16:35 GMT
+Date: Thu, 31 Dec 2026 17:19:58 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -107,7 +107,7 @@ curl -i http://127.0.0.1:8400/listings/three
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:16:35 GMT
+Date: Thu, 31 Dec 2026 17:19:58 GMT
 Content-Type: application/json
 Content-Length: 44
 

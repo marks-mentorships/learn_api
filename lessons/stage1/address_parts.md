@@ -29,7 +29,7 @@ Copy the address to paper and draw a line between the parts. Then send the reque
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:16:36 GMT
+Date: Thu, 31 Dec 2026 17:19:58 GMT
 Content-Type: application/json
 Content-Length: 158
 
@@ -85,7 +85,7 @@ curl -i 'http://127.0.0.1:8400/listings?city=Vinh'
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:16:36 GMT
+Date: Thu, 31 Dec 2026 17:19:58 GMT
 Content-Type: application/json
 Content-Length: 55
 

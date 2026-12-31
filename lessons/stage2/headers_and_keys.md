@@ -27,7 +27,7 @@ curl -v http://127.0.0.1:8400/listings/4
 > 
 < HTTP/1.1 200 OK
 < Server: practice-api
-< Date: Thu, 31 Dec 2026 17:16:36 GMT
+< Date: Thu, 31 Dec 2026 17:19:58 GMT
 < Content-Type: application/json
 < Content-Length: 95
 < 
@@ -60,7 +60,7 @@ curl -i -H "X-Homework: done" http://127.0.0.1:8400/listings/4
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:16:36 GMT
+Date: Thu, 31 Dec 2026 17:19:58 GMT
 Content-Type: application/json
 Content-Length: 95
 
@@ -106,7 +106,7 @@ curl -i http://127.0.0.1:8400/payouts
 ```text
 HTTP/1.1 401 Unauthorized
 Server: practice-api
-Date: Thu, 31 Dec 2026 17:16:36 GMT
+Date: Thu, 31 Dec 2026 17:19:58 GMT
 WWW-Authenticate: Bearer
 Content-Type: application/json
 Content-Length: 83

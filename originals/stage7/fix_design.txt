@@ -8,7 +8,7 @@
 # Then ask for every line: may everybody do this?
 # One line is not needed at all. Which one?
 #
-# Try it:    api-learn serve exercises/stage7/fix_design.txt
+# Try it:    api-learn serve exercises/stage7/fix_design.txt     (port 8401, its key is practice-key)
 # Check it:  press v in the course window
 
 # method  path                    status  key

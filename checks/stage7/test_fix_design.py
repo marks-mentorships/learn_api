@@ -34,7 +34,8 @@ def test_the_list_follows_the_rules_and_loses_nothing():
     ask(extra is None, f"{extra}: can a filter on another line do this, or did nobody ask for it?")
     ask(found["POST /bookings"].status == 201, "POST /bookings: which code says that something new exists now?")
     ask(found["DELETE /bookings/{id}"].status == 204, "DELETE /bookings/{id}: which code says that it worked, and that there is nothing to show?")
-    other = next((line for line in ("GET /listings", "GET /listings/{id}", "PUT /bookings/{id}") if found[line].status != 200), None)
-    ask(other is None, f"{other}: which code says that it worked, and that the answer is in the body?")
+    codes = {"GET /listings": {200}, "GET /listings/{id}": {200}, "PUT /bookings/{id}": {200, 204}}
+    other = next((line for line in codes if found[line].status not in codes[line]), None)
+    ask(other is None, f"{other}: which code says that it worked?")
     open_line = next((line for line in found if "/bookings" in line and not found[line].key_header), None)
     ask(open_line is None, f"{open_line}: anybody can send this, for every booking. Which word in your list stops a stranger?")
