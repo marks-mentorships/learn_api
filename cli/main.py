@@ -43,7 +43,7 @@ def serve(
     except DesignError as e:
         problem = str(e)
     except OSError as e:
-        problem = f"Port {port} is not free ({e.strerror}). Does the server already run in another tab?"
+        problem = f"Port {port} is not free ({e.strerror}). An older server may still run in another tab. Stop it there with Ctrl + C."
     else:
         typer.echo(f"The {name} API listens at http://127.0.0.1:{port}\n"
                    "Every request shows up here. Stop the server with Ctrl + C.\n")

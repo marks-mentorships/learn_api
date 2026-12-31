@@ -10,4 +10,4 @@ def test_guests_write_reviews_and_everybody_reads_them():
         call(server, "POST", "/reviews", FIRST, key=server.key)
         call(server, "POST", "/reviews", {**FIRST, "listing_id": 4}, key=server.key)
         ask(call(server, "GET", "/reviews?listing_id=3")[1].get("total") == 1, "Reviews of one listing do not come back. Does the path name the collection only?")
-        ask(len(server.design) == 5, f"Your list has {len(server.design)} endpoints. Which one can a query parameter replace?")
+        ask(len(server.design) == 5, f"Your list has {len(server.design)} endpoints. Which one can a filter in the query replace?")

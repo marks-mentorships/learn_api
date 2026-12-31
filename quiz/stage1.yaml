@@ -25,7 +25,7 @@ questions:
       d: "`/listings&city=Hue&min_guests=6`"
     answer: c
     explanation: |
-      One `?` starts the query. A `&` stands between two filters. The path stays `/listings`, because the collection is the same.
+      One `?` starts the query. A `&` separates two filters. The path stays `/listings`, because the collection is the same.
     related_item: filter_listings
 
   - id: stage1_03

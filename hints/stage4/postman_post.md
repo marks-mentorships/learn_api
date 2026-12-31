@@ -17,4 +17,4 @@ Body     raw, JSON
 {"listing_id": 4, "guest": "Thu", "check_in": "2027-08-10", "nights": 3}
 ```
 
-The status code stands next to the answer. The value of `Content-Type` is in the last line of the log.
+The status code is next to the answer. The value of `Content-Type` is in the last line of the log.

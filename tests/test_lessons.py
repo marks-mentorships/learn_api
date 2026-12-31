@@ -72,6 +72,9 @@ def test_the_outputs_are_real(lesson):
 def test_the_page_is_built(lesson):
     from build_lessons import render
 
+    text = lesson.read_text(encoding="utf-8")
+    fold = '<details markdown="1">\n<summary>Compare</summary>\n\n'
+    assert text.count("<details") == text.count(fold) == text.count("\n\n</details>\n"), "A fold-out is not written as in CLAUDE.md"
     assert lesson.with_suffix(".html").read_text(encoding="utf-8") == render(lesson), f"Run: uv run python build_lessons.py {lesson}"
 
 

@@ -20,7 +20,7 @@ def test_your_guesses_match_the_server():
     one_by_one(answers("stage6/send_it_twice.txt"), [
         (str(twice("GET", "/bookings/12")[1]), "What does a call that only reads change?"),
         (str(twice("POST", "/bookings", MAI)[0]), "Look at the ids. Does the server know that the second request is the same one?"),
-        (str(twice("PUT", "/bookings/12", MAI)[1]), "The second request puts the same version in the same place. What is different after it?"),
+        (str(twice("PUT", "/bookings/12", MAI)[1]), "Count from the start. How many bookings look different after both requests?"),
         (str(delete[2]), "Can the same booking go away two times?"),
         (str(delete[3]), "The first request took booking 12 away. What is there for the second one to find?"),
     ])

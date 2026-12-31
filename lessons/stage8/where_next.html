@@ -5,10 +5,11 @@
 <title>Where to go from here</title>
 <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
 h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
-pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
 img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
 blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}
+details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}summary{cursor:pointer;padding:10px 0;font-weight:600;color:#7c3aed}</style>
 </head>
 <body>
 <h1>Where to go from here</h1>
@@ -17,27 +18,33 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <p><strong>Question:</strong> A friend asks you: &ldquo;What happens when I press <strong>Book</strong> in an app?&rdquo; Explain it in five sentences. Use these words: client, request, endpoint, body, status code.</p>
 </blockquote>
 <p>Say it out loud. Then compare.</p>
-<h2>One possible answer</h2>
+<details>
+<summary>Compare</summary>
 <p>&ldquo;The app is the client. It sends a request to a server. The request goes to one endpoint, such as <code>POST /bookings</code>, and carries the facts of your booking in its body. The server checks them and stores the booking. Then it answers with a status code, and when that is 201, the app tells you that it worked.&rdquo;</p>
 <p>Yours has other words. Did it say who starts, what travels, and how the app knows that it worked? Then you can explain an API.</p>
+</details>
 <h2>Look at your skill map</h2>
 <pre><code class="language-bash">api-learn map
 </code></pre>
 <p>Is a skill below 4? Then an exercise of that stage is still open. <code>api-learn list</code> shows which one.</p>
 <h2>Try a real API</h2>
 <p>This one needs the internet. GitHub answers a few questions without a key.</p>
+<pre><code>curl -i https://api.github.com/repos/marks-mentorships/learn_terminal
+</code></pre>
 <blockquote>
 <p><strong>Question:</strong> Before you send this: what is the protocol, the host, the path? What do you expect in the body?</p>
 </blockquote>
-<pre><code>curl -i https://api.github.com/repos/marks-mentorships/learn_terminal
-</code></pre>
-<p>Read the headers too. One of them tells you how many requests you have left in this hour. Which one?</p>
-<p>Did you get a 403? Then you asked 60 times in this hour, or somebody else in your network did. The body says so. Try again later.</p>
-<p>Then open the <a href="https://docs.github.com/en/rest">documentation of GitHub&rsquo;s API</a>, and find the endpoint that lists the issues of a repository. You know how to read it now.</p>
+<p>Then read the headers of the answer too. One of them tells you how many requests you have left in this hour. Which one?</p>
+<details>
+<summary>Compare</summary>
+<p>The protocol is <code>https</code>, the host is <code>api.github.com</code>, and the path is <code>/repos/marks-mentorships/learn_terminal</code>. The body describes one repository, in JSON.</p>
+<p>The header is <code>x-ratelimit-remaining</code>. Without a key, you have 60 requests in an hour. Did you get a 403? Then you, or somebody else in your network, used them up. Try again later.</p>
+</details>
+<p>Now open the <a href="https://docs.github.com/en/rest">documentation of GitHub&rsquo;s API</a>, and find the endpoint that lists the issues of a repository. You know how to read it.</p>
 <h2>Your next course</h2>
 <ul>
 <li><a href="https://github.com/marks-mentorships/learn_python">learn_python</a> teaches you to call an API from a program, and to collect all its pages.</li>
-<li><a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion</a> loads the data of an API into a database every day, without gaps and without doubles.</li>
+<li><a href="https://github.com/marks-mentorships/learn_ingestion">learn_ingestion</a> loads the data of an API into a database every day, without gaps and without duplicates.</li>
 </ul>
 <p>Do you want to build the server behind your own design? Look at <a href="https://fastapi.tiangolo.com/">FastAPI</a>. There, every endpoint is one small Python function.</p>
 <p>A last quiz waits for you. It mixes everything.</p>

@@ -87,7 +87,7 @@ questions:
   - id: stage6_07
     difficulty: medium
     type: multiple_choice
-    prompt: "Which of these lines may stand in a file that you push to GitHub?"
+    prompt: "Which of these lines is safe in a file that you push to GitHub?"
     options:
       a: "`export SHOP_KEY=9c1b44`"
       b: "`-H \"X-Api-Key: $SHOP_KEY\"`"

@@ -13,5 +13,5 @@ def test_the_payouts_come_back_and_the_key_stays_secret():
     ask(entry["path"] == "/payouts", f"The server got {entry['path']}. Where do the payouts live?")
     ask(sent, "The server got no Authorization header, so it answered 401. Which option of curl adds a header?")
     ask("HOMESTAY_KEY" not in sent, "The server got the name of the variable, not the key. Which quotes let your shell fill in a variable?")
-    ask(sent.startswith("Bearer "), "The header arrived, but the server still does not know you. Which word stands before the key?")
+    ask(sent.startswith("Bearer "), "The header arrived, but the server still does not know you. Which word goes before the key?")
     ask(entry["status"] == 200, "The header looks right, but the key is wrong. Do you use $HOMESTAY_KEY, and nothing around it?")

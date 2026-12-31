@@ -210,7 +210,7 @@ class ApiServer(ThreadingHTTPServer):
         try:
             body = json.loads(raw)
         except ValueError as e:
-            raise Refusal(400, f"The body is not valid JSON. Look at line {e.lineno}, near character {e.colno}.") from None
+            raise Refusal(400, f"The body is not valid JSON. Look at line {e.lineno} of the body, near character {e.colno}.") from None
         if not isinstance(body, dict):
             raise Refusal(400, "The body must be one JSON object, from { to }.")
         missing = [name for name, _ in endpoint.fields if name not in body]

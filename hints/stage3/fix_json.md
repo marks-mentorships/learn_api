@@ -4,7 +4,7 @@ Compare every line with the rules in the lesson. Which line breaks which rule?
 
 ## Hint 2
 
-Check four things. Does every name stand in double quotes? Does every text? Is there a comma between two pairs? Is there one after the last pair?
+Check four things. Does every name have double quotes? Does every text? Is there a comma between two pairs? Is there one after the last pair?
 
 ## Hint 3
 

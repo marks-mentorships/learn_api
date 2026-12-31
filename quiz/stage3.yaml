@@ -11,7 +11,7 @@ questions:
       d: "`\"paid\": 'true'`"
     answer: b
     explanation: |
-      The name stands in double quotes. `true` has small letters and no quotes. With quotes it would be text.
+      The name has double quotes. `true` has small letters and no quotes. With quotes it would be text.
     related_item: json_body
 
   - id: stage3_02
@@ -36,7 +36,7 @@ questions:
       a: "900 is too high, because there are only 57 bookings"
       b: "The server picks the ids, and not the client"
       c: "The server reads only the last field of a body"
-      d: "The id has to stand in the header `Location`"
+      d: "The id has to be in the header `Location`"
     answer: b
     explanation: |
       Only the server knows which number is free. It ignores yours, and tells you the real one in the body and in `Location`.

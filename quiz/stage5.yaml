@@ -53,7 +53,7 @@ questions:
       d: "\"A database has no tables that a partner could understand\""
     answer: c
     explanation: |
-      The server stands in front of the data. It looks at who is asking and what they want, and it shows only what the list offers.
+      The server is between the client and the data. It looks at who is asking and what they want, and it shows only what the list offers.
     related_item: server_and_endpoints
 
   - id: stage5_05

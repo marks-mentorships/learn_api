@@ -4,7 +4,12 @@
 
 > **Question:** The network broke, and you do not know if your request arrived. With one of the four calls, sending it again can do harm. With which one, and what harm?
 
-If you are not sure, open your answers in `exercises/stage6/send_it_twice.txt`.
+<details markdown="1">
+<summary>Compare</summary>
+
+With `POST`. If the first request arrived too, there are two bookings now.
+
+</details>
 
 ## Two designs
 
@@ -18,7 +23,10 @@ GET   /guestDetails?id=7       GET   /guests/{id}
 
 > **Question:** Guest 7 must be deleted. Write down the line you expect, once for design A and once for design B.
 
-Done? Here are the next two lines:
+<details markdown="1">
+<summary>Compare</summary>
+
+These are the next two lines:
 
 ```
 Design A                       Design B
@@ -26,9 +34,13 @@ POST  /guest/new               POST    /guests
 GET   /removeGuest/7           DELETE  /guests/{id}
 ```
 
-You guessed design B. Nobody guesses design A. That is the test for a good design: **somebody who has never seen it can guess the next line.**
-
 ![A stranger reads two lines of each design. For design B the guess is right, for design A it is not](../../images/stage7/design_rules/01_guess_the_next_line.png)
+
+You guessed design B. Nobody guesses design A.
+
+</details>
+
+That is the test for a good design: **somebody who has never seen it can guess the next line.**
 
 > **Question:** What does design B do differently? Find three things before you read on.
 
@@ -41,7 +53,12 @@ You guessed design B. Nobody guesses design A. That is the test for a good desig
 
 > **Question:** `GET /removeGuest/7` does its job. Why is it dangerous all the same?
 
+<details markdown="1">
+<summary>Compare</summary>
+
 Browsers, chat programs and search engines open links on their own, to show a preview or to fill an index. They use `GET`, because `GET` is safe. Somebody pastes the link into a chat, the chat loads a preview, and guest 7 is gone.
+
+</details>
 
 ## Say what happened
 
@@ -62,7 +79,12 @@ You know a code for each case. The table is in the lesson "The number in the ans
 {"error": "nights must be a number. You sent \"4\"."}
 ```
 
+<details markdown="1">
+<summary>Compare</summary>
+
 The second one. It names the field, the rule, and what you sent. You can repair your request without asking anybody.
+
+</details>
 
 ## Who may do this?
 
@@ -70,7 +92,12 @@ In the list of an API, the word `key` means that an endpoint needs a key. Go thr
 
 > **Question:** Open `practice/homestay.txt` once more. Anybody can read all bookings, with the names of the guests. Would you build it like that?
 
-You would not. A real API needs a key for every line with `/bookings`. The practice API leaves them open, so that you could start without a key.
+<details markdown="1">
+<summary>Compare</summary>
+
+Please do not. A real API needs a key for every line with `/bookings`. The practice API leaves them open, so that you could start without a key.
+
+</details>
 
 A key only says who is asking. The server still has to check what this person may do. A guest with a good key may change their own booking, but not the booking of somebody else. That is a 403.
 
@@ -80,10 +107,10 @@ Linh writes: "Owners want to add photos to a listing. Every guest can look at th
 
 > **Question:** Mark the things in this message, and then what people do with them. How many endpoints do you need?
 
-1. The things become collections. Here it is one: `photos`. The listings have their endpoints already.
-2. What people do becomes a call. Add is `POST`, look at is `GET`, take away is `DELETE`.
-3. "Of a listing" is a filter: `/photos?listing_id=3`. So a photo needs the field `listing_id`.
-4. Everybody looks. Only owners add and take away, so these two lines need a key.
+Write your list before you compare. One line is one endpoint: the method, the path, the status code, the word `key` where one is needed, and the fields of the body.
+
+<details markdown="1">
+<summary>Compare</summary>
 
 ```
 # method  path            status  key, and the fields of the body
@@ -92,15 +119,35 @@ POST      /photos         201     key  listing_id:number  url:text
 DELETE    /photos/{id}    204     key
 ```
 
+- The things are photos. The listings have their endpoints already.
+- Add is `POST`, look at is `GET`, take away is `DELETE`.
+- "Of a listing" is a filter: `/photos?listing_id=3`. So a photo needs the field `listing_id`.
+- Everybody looks. Only owners add and take away, so these two lines need a key.
+- There is no `PUT`, because nobody asked to change a photo.
+
+</details>
+
+## The same four steps every time
+
+1. The things in the message become collections.
+2. What people do with them becomes a call.
+3. "Of a ..." becomes a field, and with it a filter.
+4. Then ask for every line: who may do this?
+
 Each field has a kind: `number`, `text` or `date`. The practice server refuses a body that does not fit.
 
-There is no `PUT`, because nobody asked to change a photo. Leave out what nobody asked for. You can add an endpoint later. You cannot take one away without breaking somebody's program.
+Leave out what nobody asked for. You can add an endpoint later. You cannot take one away without breaking somebody's program.
 
 ## When the API changes
 
 > **Question:** A hundred programs use your API. You add a field `phone` to a guest. A week later you rename `guest` to `guest_name`. Which of the two changes hurts?
 
+<details markdown="1">
+<summary>Compare</summary>
+
 The second one. Clients ignore a new field. But a hundred programs look for `guest`, and stop at the same moment.
+
+</details>
 
 When you must change something like that, offer a new version next to the old one. That is why many paths begin with `/v1/`.
 

@@ -29,6 +29,6 @@ def test_the_list_follows_the_rules_and_loses_nothing():
         "DELETE /bookings/{id}": "How does a client cancel a booking, without a verb in the path?",
     }.items():
         ask(wanted in found, f"That call is not in your list yet. {question}")
-    ask(len(found) == 5, f"Your list has {len(found)} endpoints, and a client needs 5. Which one can a query parameter replace?")
+    ask(len(found) == 5, f"Your list has {len(found)} endpoints, and a client needs 5. Which one can a filter in the query replace?")
     ask(found["POST /bookings"] == 201, "POST /bookings: which code says that something new exists now?")
     ask(found["DELETE /bookings/{id}"] == 204, "DELETE /bookings/{id}: which code says that it worked, and that there is nothing to show?")

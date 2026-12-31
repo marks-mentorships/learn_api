@@ -5,10 +5,11 @@
 <title>The lines you did not write</title>
 <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
 h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
-pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
 img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
 blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}
+details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}summary{cursor:pointer;padding:10px 0;font-weight:600;color:#7c3aed}</style>
 </head>
 <body>
 <h1>The lines you did not write</h1>
@@ -16,7 +17,7 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <blockquote>
 <p><strong>Question:</strong> One status code means &ldquo;I do not know who you are&rdquo;. Which one?</p>
 </blockquote>
-<p>Write the number down. It comes back on this page.</p>
+<p>Write the number down. You will meet it on this page.</p>
 <h2>What curl writes for you</h2>
 <blockquote>
 <p><strong>Question:</strong> You type one address, and nothing else. What else could the server want to know about you and your request?</p>
@@ -24,7 +25,8 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <p>The option <code>-v</code> (verbose) shows everything that goes out and everything that comes in:</p>
 <pre><code class="language-bash">curl -v http://127.0.0.1:8400/listings/4
 </code></pre>
-<h2>What went out</h2>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">&gt; GET /listings/4 HTTP/1.1
 &gt; Host: 127.0.0.1:8400
 &gt; User-Agent: curl/8.7.1
@@ -32,15 +34,17 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 &gt; 
 &lt; HTTP/1.1 200 OK
 &lt; Server: practice-api
-&lt; Date: Thu, 31 Dec 2026 16:24:16 GMT
+&lt; Date: Thu, 31 Dec 2026 16:46:54 GMT
 &lt; Content-Type: application/json
 &lt; Content-Length: 95
 &lt; 
 {&quot;id&quot;: 4, &quot;name&quot;: &quot;River Room 4&quot;, &quot;city&quot;: &quot;Hue&quot;, &quot;type&quot;: &quot;room&quot;, &quot;price&quot;: 570000, &quot;guests&quot;: 2}
 </code></pre>
 <p>A line with <code>&gt;</code> went to the server. A line with <code>&lt;</code> came back. You also see lines with <code>*</code>. Those are curl&rsquo;s own notes, and this page leaves them out.</p>
+<p>You wrote none of these lines. curl did, and the server did.</p>
+</details>
 <p>A <strong>header</strong> is one line with a name, a colon and a value. It says something about the message, like the writing on an envelope. The body is the letter inside.</p>
-<p>You wrote none of the headers. curl did. <code>Accept: */*</code>, for example, means &ldquo;I take any format&rdquo;. The next exercise asks you what four of the others mean.</p>
+<p><code>Accept: */*</code>, for example, means &ldquo;I take any format&rdquo;. The next exercise asks you what four of the others mean.</p>
 <h2>Write one yourself</h2>
 <p><code>-H</code> adds a header.</p>
 <blockquote>
@@ -48,20 +52,27 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 </blockquote>
 <pre><code class="language-bash">curl -i -H &quot;X-Homework: done&quot; http://127.0.0.1:8400/listings/4
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 95
 
 {&quot;id&quot;: 4, &quot;name&quot;: &quot;River Room 4&quot;, &quot;city&quot;: &quot;Hue&quot;, &quot;type&quot;: &quot;room&quot;, &quot;price&quot;: 570000, &quot;guests&quot;: 2}
 </code></pre>
-<p>It does not complain. Did the header arrive at all? The practice API writes down every request it gets. Look at the last one:</p>
+<p>It does not complain. A server reads the headers it knows, and ignores the rest.</p>
+</details>
+<p>Did the header arrive at all? The practice API writes down every request it gets. Look at the last one:</p>
 <pre><code class="language-bash">tail -1 workspace/homestay.jsonl
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">{&quot;method&quot;: &quot;GET&quot;, &quot;path&quot;: &quot;/listings/4&quot;, &quot;query&quot;: {}, &quot;headers&quot;: {&quot;Host&quot;: &quot;127.0.0.1:8400&quot;, &quot;User-Agent&quot;: &quot;curl/8.7.1&quot;, &quot;Accept&quot;: &quot;*/*&quot;, &quot;X-Homework&quot;: &quot;done&quot;}, &quot;body&quot;: &quot;&quot;, &quot;status&quot;: 200, &quot;answer&quot;: {&quot;id&quot;: 4, &quot;name&quot;: &quot;River Room 4&quot;, &quot;city&quot;: &quot;Hue&quot;, &quot;type&quot;: &quot;room&quot;, &quot;price&quot;: 570000, &quot;guests&quot;: 2}}
 </code></pre>
-<p>There it is, between the others. The server got your header and did not care. It reads the headers it knows.</p>
+<p>There it is, between the others: <code>X-Homework</code>.</p>
+</details>
 <p>Remember this: anybody can write anything into a header.</p>
 <h2>Who are you?</h2>
 <blockquote>
@@ -70,17 +81,22 @@ Content-Length: 95
 <p>Ask without any header first:</p>
 <pre><code class="language-bash">curl -i http://127.0.0.1:8400/payouts
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 401 Unauthorized
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 WWW-Authenticate: Bearer
 Content-Type: application/json
 Content-Length: 83
 
 {&quot;error&quot;: &quot;I do not know who you are. Send your key in the Authorization header.&quot;}
 </code></pre>
-<p>401: &ldquo;I do not know who you are.&rdquo; A name would not help, because anybody can write a name. The server wants something that only you have.</p>
-<p>That is a <strong>key</strong>: a long secret text that the owner of the API gives to you, and to nobody else. It travels in a header. This is the usual form:</p>
+<p>A name would not help, because anybody can write a name. The server wants something that only you have.</p>
+<p>And there is the code from the start of this page: 401.</p>
+</details>
+<h2>Your key</h2>
+<p>What the server wants is a <strong>key</strong>: a long secret text that the owner of the API gives to you, and to nobody else. It travels in a header. This is the usual form:</p>
 <pre><code>Authorization: Bearer &lt;your key&gt;
 </code></pre>
 <p>A bearer is somebody who carries something. The line says: &ldquo;Whoever carries this key may come in.&rdquo;</p>
@@ -90,7 +106,10 @@ Content-Length: 83
 <blockquote>
 <p><strong>Question:</strong> You put a key in a file and push the file to GitHub. An hour later you delete the key. Is it secret again?</p>
 </blockquote>
+<details>
+<summary>Compare</summary>
 <p>No. Git keeps the old version, and there are programs that search GitHub for keys all day. A key that was public for a minute is not a secret any more. Ask the owner for a new one, and have the old one switched off.</p>
+</details>
 <p>The address is a bad place too. Servers write the addresses they get into their logs.</p>
 <p>So keep the key in a <strong>variable</strong> of your shell. Your file then holds only the name of the variable.</p>
 <blockquote>
@@ -100,10 +119,13 @@ Content-Length: 83
 echo &quot;I live in $CITY&quot;
 echo 'I live in $CITY'
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">I live in Hue
 I live in $CITY
 </code></pre>
-<p>In double quotes, your shell puts the value in the place of the name. In single quotes, it changes nothing.</p>
+<p>In double quotes, your shell replaces the name with the value. In single quotes, it changes nothing.</p>
+</details>
 <p><code>export</code> makes a variable for this tab, and for the programs you start in it. When you close the tab, the variable is gone.</p>
 <h2>Common mistakes</h2>
 <ul>

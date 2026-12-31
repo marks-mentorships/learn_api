@@ -10,33 +10,58 @@ Send the same request, and look at the server's tab too:
 curl -i http://127.0.0.1:8400/listings/99
 ```
 
-## What came back
+<details markdown="1">
+<summary>Compare</summary>
 
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:20:57 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 41
 
 {"error": "There is no 99 in listings."}
 ```
 
-A server that is down says nothing at all. This one answered at once. It understood the request, looked for listing 99, and found none. The API works. The address is wrong.
+No. A server that is down says nothing at all. This one answered at once. It understood the request, looked for listing 99, and found none. The API works. The address is wrong.
 
-Now see what "down" looks like. Stop the server in its tab with **Ctrl + C**, and send the request again:
+</details>
+
+## What "down" looks like
+
+Stop the server in its tab with **Ctrl + C**.
+
+> **Question:** You send the same request again. Which status code will you see now?
+
+<details markdown="1">
+<summary>Compare</summary>
+
+None. Nobody answered, so there is no status code. This line comes from curl itself:
 
 ```
 curl: (7) Failed to connect to 127.0.0.1 port 8400 after 0 ms: Couldn't connect to server
 ```
 
-There is no status code, because nobody answered. This line comes from curl itself. Its last words can differ on your computer. Start the server again with `api-learn serve`.
+Its last words can differ on your computer.
 
-## The first digit
+</details>
+
+Start the server again with `api-learn serve`.
+
+## An answer with an error
 
 > **Question:** You get an answer with an error. What do you want to know first?
 
-Most people say: "Is it my mistake, or theirs?" The first digit tells you.
+<details markdown="1">
+<summary>Compare</summary>
+
+Most people say: "Is it my mistake, or theirs?" The status code tells you.
+
+</details>
+
+## The first digit
+
+The first digit of the status code says whose turn it is:
 
 | Code | What happened | Whose turn is it? |
 | --- | --- | --- |
@@ -68,27 +93,37 @@ You do not have to learn this table. Read the first digit, then read the body of
 
 ## Two cases
 
-> **Question:** The server runs, and the path has the right form. You ask for `/listings/three`. Which first digit do you expect?
+> **Question:** The server runs, and you ask for `/listings/three`. Which first digit do you expect?
 
 ```bash
 curl -i http://127.0.0.1:8400/listings/three
 ```
 
+<details markdown="1">
+<summary>Compare</summary>
+
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:20:57 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 44
 
 {"error": "There is no three in listings."}
 ```
 
-It is your turn: the request names a listing that does not exist. The body says so in words. Many APIs explain their errors like this. Always read that line.
+A 4: it is your turn. The request names a listing that does not exist. The body says so in words. Many APIs explain their errors like this. Always read that line.
+
+</details>
 
 > **Question:** You get a 500, and you send exactly the same request again. Can that help? And after a 404?
 
+<details markdown="1">
+<summary>Compare</summary>
+
 After a 500 it can help. The server may be fine again in a minute, and your request was never the problem. After a 404 it cannot. The same wrong question gets the same answer.
+
+</details>
 
 ## Common mistakes
 

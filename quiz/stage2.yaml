@@ -22,7 +22,7 @@ questions:
       a: "The variable was empty when the command ran"
       b: "Single quotes kept the shell from filling it in"
       c: "The server cannot read keys that curl sends to it"
-      d: "The word `Bearer` must not stand in this header"
+      d: "The word `Bearer` must not be in this header"
     answer: b
     explanation: |
       In single quotes, the shell changes nothing. The server got the name of the variable. Use double quotes around this header.

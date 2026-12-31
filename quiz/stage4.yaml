@@ -67,7 +67,7 @@ questions:
       d: "JSON needs a line of its own for every field"
     answer: a
     explanation: |
-      A comma stands between two pairs. Without it, the server cannot read any part of the body. Line breaks do not matter in JSON.
+      A comma separates two pairs. Without it, the server cannot read any part of the body. Line breaks do not matter in JSON.
     related_item: fix_json
 
   - id: stage4_06

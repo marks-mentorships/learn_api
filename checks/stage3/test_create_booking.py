@@ -11,6 +11,7 @@ def test_the_booking_is_made():
     ask(last["method"] == "POST", f"The server got a {last['method']}. Which option of curl carries a body, and turns the call into a POST?")
     ask(last["path"] == "/bookings", f"The server got POST {last['path']}. Where do the bookings live?")
     ask(last["status"] != 415, "The server answered 415. What did curl tell it about the format of your body?")
+    ask(not last["body"] or '"' in last["body"], f"This is the body that arrived: {last['body'][:70]} Who took your double quotes away?")
     ask(last["status"] == 201, f"The server says: {(last['answer'] or {}).get('error', '')} What does that ask you to change?")
     made = {name: last["answer"].get(name) for name in RIGHT}
     wrong = next((name for name in RIGHT if made[name] != RIGHT[name]), None)

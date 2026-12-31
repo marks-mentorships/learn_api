@@ -4,7 +4,7 @@ What does the server say when you ask without a key? Which header does it want?
 
 ## Hint 2
 
-The header has a name, the word `Bearer`, and the key. Which option of curl adds a header? And which quotes let your shell put the key in the place of `$HOMESTAY_KEY`?
+The header has a name, the word `Bearer`, and the key. Which option of curl adds a header? And which quotes let your shell replace `$HOMESTAY_KEY` with the key?
 
 ## Hint 3
 

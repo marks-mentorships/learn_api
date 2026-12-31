@@ -15,4 +15,4 @@ def test_the_server_got_the_booking_from_postman():
     ask(wrong is None, f"The booking is made, but {wrong} is {last['answer'].get(wrong)}. What did Lan ask for?")
     found = {question: answer.split(";")[0].removesuffix(" Created") for question, answer in answers("stage4/postman_post.txt").items()}
     one_by_one(found, [("201", "It worked, but it is not the code of a search. Which number did you see?"),
-                       ("application/json", "Which value stands behind Content-Type in the last line of the log?")])
+                       ("application/json", "Which value comes after Content-Type in the last line of the log?")])

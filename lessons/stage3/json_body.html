@@ -5,10 +5,11 @@
 <title>What is a body?</title>
 <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
 h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
-pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
 img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
 blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}
+details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}summary{cursor:pointer;padding:10px 0;font-weight:600;color:#7c3aed}</style>
 </head>
 <body>
 <h1>What is a body?</h1>
@@ -16,15 +17,22 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <blockquote>
 <p><strong>Question:</strong> Every answer of this API says which format it has. In which header?</p>
 </blockquote>
-<p>You need that header soon.</p>
+<details>
+<summary>Compare</summary>
+<p><code>Content-Type</code>. Its value was <code>application/json</code>. You need both on this page.</p>
+</details>
 <h2>More than an address can hold</h2>
 <p>So far you only asked for things. Now a guest called Thu wants to book listing 4, from 2027-08-10, for 3 nights.</p>
 <blockquote>
 <p><strong>Question:</strong> The server needs these facts. Where in the request would you put them?</p>
 </blockquote>
-<p>You could squeeze them into the address. But an address should name a thing, and servers write addresses into their logs.</p>
-<p>A request has a better place. After the headers comes an empty line, and then the <strong>body</strong>: the data that you send. A request that only asks has none. A request that brings something has one.</p>
+<details>
+<summary>Compare</summary>
+<p>You could squeeze them into the address. But an address should name a thing, and servers write addresses into their logs. The headers are only for facts about the message.</p>
+<p>There is a better place: the third part, after the empty line.</p>
+</details>
 <h2>Facts that a program can read</h2>
+<p>The third part of a request is the <strong>body</strong>: the data that you send. A request that only asks has no body. A request that brings something has one.</p>
 <p>The body needs a format that both sides understand. Nearly every API uses <strong>JSON</strong>:</p>
 <pre><code>{
   &quot;listing_id&quot;: 4,
@@ -36,14 +44,17 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <blockquote>
 <p><strong>Question:</strong> <code>"Thu"</code> has quotes, and <code>3</code> has none. Why?</p>
 </blockquote>
+<details>
+<summary>Compare</summary>
 <p>A program can calculate with <code>3</code>. It cannot calculate with <code>"3"</code>, because that is text. The quotes tell it which of the two you mean.</p>
-<p>These are the rules:</p>
+</details>
+<h2>The rules of JSON</h2>
 <ul>
-<li><code>{</code> and <code>}</code> stand around an <strong>object</strong>: pairs of a name and a value.</li>
-<li>Every name stands in double quotes. A colon comes after it.</li>
-<li>Text stands in double quotes. Numbers, <code>true</code>, <code>false</code> and <code>null</code> do not.</li>
-<li>A comma stands between two pairs. No comma comes after the last one.</li>
-<li><code>[</code> and <code>]</code> stand around a list.</li>
+<li><code>{</code> and <code>}</code> go around an <strong>object</strong>: pairs of a name and a value.</li>
+<li>Every name has double quotes around it, and a colon after it.</li>
+<li>Text has double quotes too. Numbers, <code>true</code>, <code>false</code> and <code>null</code> have none.</li>
+<li>A comma separates two pairs. There is no comma after the last one.</li>
+<li><code>[</code> and <code>]</code> go around a list.</li>
 <li>A date is text. Most APIs want it like this: year, month, day.</li>
 </ul>
 <p>JSON forgives nothing. With one comma missing, the server cannot read any of it.</p>
@@ -52,66 +63,80 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <blockquote>
 <p><strong>Question:</strong> You do not tell the server that this is JSON. Will it find out?</p>
 </blockquote>
-<pre><code class="language-bash">curl -i -d '{&quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;2027-08-10&quot;, &quot;nights&quot;: 3}' http://127.0.0.1:8400/bookings
+<pre><code class="language-bash">curl -i -d '{&quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;2027-08-10&quot;, &quot;nights&quot;: 3}' \
+  http://127.0.0.1:8400/bookings
 </code></pre>
-<h2>What came back</h2>
+<p>A <code>\</code> at the end of a line means: the command goes on in the next line.</p>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 415 Unsupported Media Type
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 101
 
 {&quot;error&quot;: &quot;The body must be JSON. Your Content-Type header says application/x-www-form-urlencoded.&quot;}
 </code></pre>
 <p>A server does not guess the format. It reads a header, and curl wrote one for you: <code>application/x-www-form-urlencoded</code>. That is the format of old web forms. It is not true here.</p>
+</details>
 <blockquote>
-<p><strong>Question:</strong> Which header repairs this, and with which value? You have seen both in every answer of this API.</p>
+<p><strong>Question:</strong> Which header repairs this, and with which value?</p>
 </blockquote>
-<p>Add it to the command with <code>-H</code>, and send it. Then read on.</p>
-<h2>The booking exists</h2>
-<pre><code class="language-bash">curl -i -H &quot;Content-Type: application/json&quot; -d '{&quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;2027-08-10&quot;, &quot;nights&quot;: 3}' http://127.0.0.1:8400/bookings
+<p>Add it to the command with <code>-H</code>, and send it again.</p>
+<details>
+<summary>Compare</summary>
+<pre><code class="language-bash">curl -i -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;2027-08-10&quot;, &quot;nights&quot;: 3}' \
+  http://127.0.0.1:8400/bookings
 </code></pre>
 <pre><code class="language-text">HTTP/1.1 201 Created
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Location: /bookings/58
 Content-Type: application/json
 Content-Length: 83
 
 {&quot;id&quot;: 58, &quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;2027-08-10&quot;, &quot;nights&quot;: 3}
 </code></pre>
+</details>
+<h2>The booking exists</h2>
 <blockquote>
 <p><strong>Question:</strong> You sent four facts, and the booking has five. The server&rsquo;s tab says <code>POST</code>, and you never typed that. Who decided these two things?</p>
 </blockquote>
+<details>
+<summary>Compare</summary>
 <ul>
 <li>The server gave the booking the number 58. Only the server knows which number is free. The header <code>Location</code> says where the new booking lives.</li>
 <li>curl chose the method <strong>POST</strong>, because you used <code>-d</code>. It means &ldquo;here is something new&rdquo;.</li>
-<li>The code is <code>201</code>: created.</li>
 </ul>
-<p>This is the whole request, as it went to the server:</p>
+</details>
+<p>The code <code>201</code> says it in one word: created. This is the whole request, as it went to the server:</p>
 <p><img alt="A request with four parts: the method and path, the headers, an empty line, and the body with the facts of the booking" src="../../images/stage3/json_body/01_request_with_a_body.png" /></p>
 <p>Look at the new booking in its own place:</p>
 <pre><code class="language-bash">curl http://127.0.0.1:8400/bookings/58
-</code></pre>
-<pre><code class="language-text">{&quot;id&quot;: 58, &quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;2027-08-10&quot;, &quot;nights&quot;: 3}
 </code></pre>
 <h2>When the server says no</h2>
 <blockquote>
 <p><strong>Question:</strong> You write the date as <code>10 August</code>. After the answer, whose turn is it? And how do you find out what to repair?</p>
 </blockquote>
-<pre><code class="language-bash">curl -i -H &quot;Content-Type: application/json&quot; -d '{&quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;10 August&quot;, &quot;nights&quot;: 3}' http://127.0.0.1:8400/bookings
+<pre><code class="language-bash">curl -i -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;listing_id&quot;: 4, &quot;guest&quot;: &quot;Thu&quot;, &quot;check_in&quot;: &quot;10 August&quot;, &quot;nights&quot;: 3}' \
+  http://127.0.0.1:8400/bookings
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 400 Bad Request
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 78
 
 {&quot;error&quot;: &quot;check_in must be a date like 2027-07-14. You sent \&quot;10 August\&quot;.&quot;}
 </code></pre>
 <p>The first digit says that it is your turn. The body says what to repair. Change only that, and send it again. Many servers name one mistake at a time, so you may need more than one round.</p>
+</details>
 <h2>The quotes around it</h2>
-<p>JSON is full of double quotes. So the whole body stands in single quotes, and your shell leaves it alone.</p>
+<p>JSON is full of double quotes. So put single quotes around the whole body. Then your shell leaves it alone.</p>
 <p>A long body is easier to write in a file. <code>-d @booking.json</code> sends what the file <code>booking.json</code> holds.</p>
 <h2>Common mistakes</h2>
 <ul>

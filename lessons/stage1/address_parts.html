@@ -5,10 +5,11 @@
 <title>Take an address apart</title>
 <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
 h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
-pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
 img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
 blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}
+details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}summary{cursor:pointer;padding:10px 0;font-weight:600;color:#7c3aed}</style>
 </head>
 <body>
 <h1>Take an address apart</h1>
@@ -16,7 +17,10 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <blockquote>
 <p><strong>Question:</strong> curl shows only the body of an answer. Which option also shows the status code and the headers?</p>
 </blockquote>
-<p>Answer without looking back. The first command on this page uses it.</p>
+<details>
+<summary>Compare</summary>
+<p><code>-i</code>. The first command on this page uses it.</p>
+</details>
 <h2>Read it like a letter</h2>
 <p>This request looks for homes in Hanoi with space for six guests:</p>
 <pre><code class="language-bash">curl -i 'http://127.0.0.1:8400/listings?city=Hanoi&amp;min_guests=6'
@@ -25,10 +29,11 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <p><strong>Question:</strong> Which part of the address names the computer? Which part names what you want? Where does one end, and where does the next one begin?</p>
 </blockquote>
 <p>Copy the address to paper and draw a line between the parts. Then send the request.</p>
-<h2>What came back</h2>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 158
 
@@ -38,6 +43,8 @@ Content-Length: 158
 </code></pre>
 <p>One home fits. The server needed five facts to find it, and all five are in the address:</p>
 <p><img alt="The address of the request, cut into protocol, host, port, path and query" src="../../images/stage1/address_parts/01_five_parts.png" /></p>
+</details>
+<h2>The five parts</h2>
 <table>
 <thead>
 <tr>
@@ -74,22 +81,28 @@ Content-Length: 158
 </tr>
 </tbody>
 </table>
-<p>An address like this is also called a <strong>URL</strong>. The signs <code>://</code>, <code>:</code> and <code>?</code> only stand between the parts.</p>
+<p>An address like this is also called a <strong>URL</strong>. The signs <code>://</code>, <code>:</code> and <code>?</code> only separate the parts.</p>
 <h2>The part that nobody writes</h2>
+<p>One computer can run many servers at the same time. The <strong>port</strong> is the number of the door where one of them waits.</p>
 <blockquote>
-<p><strong>Question:</strong> <code>http://homestay.example/listings</code> has no port. Does the request arrive at no port at all?</p>
+<p><strong>Question:</strong> <code>http://homestay.example/listings</code> has no port. Does the request arrive at no door at all?</p>
 </blockquote>
-<p>One computer can run many servers at the same time. The <strong>port</strong> is the number of the door where one of them waits. Every request needs one.</p>
-<p>When an address has no port, the client uses the usual one: <strong>80</strong> for <code>http</code>, and <strong>443</strong> for <code>https</code>. The practice API waits at another door, so you have to write <code>8400</code>.</p>
+<details>
+<summary>Compare</summary>
+<p>It needs a door, like every request. When an address has no port, the client uses the usual one: <strong>80</strong> for <code>http</code>, and <strong>443</strong> for <code>https</code>.</p>
+</details>
+<p>The practice API waits at another door. That is why you have to write <code>8400</code>.</p>
 <h2>Path or query?</h2>
 <blockquote>
 <p><strong>Question:</strong> There are no homes in Vinh. Which status code do you expect for <code>/listings?city=Vinh</code>?</p>
 </blockquote>
 <pre><code class="language-bash">curl -i 'http://127.0.0.1:8400/listings?city=Vinh'
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 55
 
@@ -97,40 +110,49 @@ Content-Length: 55
 </code></pre>
 <p>It is not a 404. The path names a thing: the collection of listings. It exists. The query only filters it, and &ldquo;none&rdquo; is a correct answer to a filter.</p>
 <p>For <code>/listings/99</code> it was different. That path names one listing, and there is no such listing.</p>
+</details>
 <h2>Write a query</h2>
 <ul>
 <li>A <code>?</code> starts it.</li>
 <li>A filter is a name, a <code>=</code> and a value: <code>city=Hue</code>. The name is a field of the data.</li>
-<li>A <code>&amp;</code> stands between two filters.</li>
+<li>A <code>&amp;</code> separates two filters.</li>
 <li>This API also knows <code>min_</code> and <code>max_</code> in front of a field that holds a number: <code>min_guests=6</code>. Every API has its own names. Its documentation lists them.</li>
-<li>An address cannot hold a space. Write <code>%20</code> in its place: <code>city=Hoi%20An</code>.</li>
+<li>An address cannot hold a space. Write <code>%20</code> instead: <code>city=Hoi%20An</code>.</li>
 </ul>
 <blockquote>
-<p><strong>Question:</strong> The address above stands in quotes. What happens when you forget them?</p>
+<p><strong>Question:</strong> The address at the top of this page has quotes around it. What happens when you forget them?</p>
 </blockquote>
 <p>Try it with your own shell:</p>
 <pre><code>curl http://127.0.0.1:8400/listings?city=Hanoi&amp;min_guests=6
 </code></pre>
-<p>Your shell reads the line before curl does. For the shell, <code>?</code> and <code>&amp;</code> are commands.</p>
+<details>
+<summary>Compare</summary>
+<p>Your shell reads the line before curl does. For the shell, <code>?</code> and <code>&amp;</code> are signs with a meaning of their own.</p>
 <p><strong>Mac:</strong> zsh looks for a file that fits the <code>?</code>, finds none, and stops: <code>no matches found: http://127.0.0.1:8400/listings?city=Hanoi</code>. Nothing reaches the server.</p>
 <p><strong>WSL:</strong> bash reads <code>&amp;</code> as &ldquo;run this in the background&rdquo;. curl sends only the first half, and you get three homes. No error tells you that the second filter is missing.</p>
+</details>
 <p>So put quotes around every address with a <code>?</code>.</p>
 <h2>A name that the server does not know</h2>
 <blockquote>
-<p><strong>Question:</strong> You write <code>town</code> in the place of <code>city</code>. Do you get an error, no homes, or something else?</p>
+<p><strong>Question:</strong> You write <code>town</code> instead of <code>city</code>. Do you get an error, no homes, or something else?</p>
 </blockquote>
 <pre><code class="language-bash">curl -s 'http://127.0.0.1:8400/listings?town=Hue' | tail -1
 </code></pre>
 <p>Here <code>| tail -1</code> keeps only the last line. <code>-s</code> turns off the progress display that curl shows when its output goes to another program.</p>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">], &quot;total&quot;: 12, &quot;page&quot;: 1, &quot;next_page&quot;: null}
 </code></pre>
-<p>You get all 12, and a 200. This server ignores what it does not know, and many real APIs do the same. So a 200 does not mean &ldquo;you got what you meant&rdquo;. Count what comes back.</p>
+<p>You get all 12, and no error. This server ignores what it does not know, and many real APIs do the same. So a 200 does not mean &ldquo;you got what you meant&rdquo;. Count what comes back.</p>
+</details>
 <h2>A long list comes in pieces</h2>
 <blockquote>
 <p><strong>Question:</strong> You ask for all listings, but for only five at a time. What must the answer tell you, besides the five rows?</p>
 </blockquote>
 <pre><code class="language-bash">curl 'http://127.0.0.1:8400/listings?per_page=5'
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">{&quot;data&quot;: [
   {&quot;id&quot;: 1, &quot;name&quot;: &quot;Lotus House 1&quot;, &quot;city&quot;: &quot;Hanoi&quot;, &quot;type&quot;: &quot;house&quot;, &quot;price&quot;: 1220000, &quot;guests&quot;: 6},
   {&quot;id&quot;: 2, &quot;name&quot;: &quot;Bamboo House 2&quot;, &quot;city&quot;: &quot;Hoi An&quot;, &quot;type&quot;: &quot;house&quot;, &quot;price&quot;: 1650000, &quot;guests&quot;: 6},
@@ -139,17 +161,19 @@ Content-Length: 55
   {&quot;id&quot;: 5, &quot;name&quot;: &quot;Jasmine House 5&quot;, &quot;city&quot;: &quot;Sa Pa&quot;, &quot;type&quot;: &quot;house&quot;, &quot;price&quot;: 1300000, &quot;guests&quot;: 6}
 ], &quot;total&quot;: 12, &quot;page&quot;: 1, &quot;next_page&quot;: 2}
 </code></pre>
-<p>Servers cut a long list into <strong>pages</strong>, so that no answer gets too big. The last line tells you the rest:</p>
+<p>It must tell you that there is more, and how to get it. Both are in the last line:</p>
 <ul>
 <li><code>total</code>: how many rows there are in all.</li>
 <li><code>next_page</code>: the number of the next page. You get it with <code>per_page=5&amp;page=2</code>.</li>
 <li><code>null</code> means &ldquo;nothing&rdquo;. When <code>next_page</code> is <code>null</code>, you have the last page.</li>
 </ul>
-<p>A server also does this when you did not ask for it. This one sends 20 rows at most, if you say nothing.</p>
+</details>
+<p>Servers cut a long list into <strong>pages</strong>, so that no answer gets too big. They also do it when you did not ask for it. If you say nothing, this server sends 20 rows. You can ask for more, but never for more than 50.</p>
+<p>A page after the last one is empty. It is not an error, because the collection exists.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li>No quotes around an address with a <code>?</code> or a <code>&amp;</code>.</li>
-<li>A space in the address. curl then says <code>URL rejected</code>, and nothing is sent.</li>
+<li>A space in the address. curl then complains about the URL, and sends nothing.</li>
 <li>You trust a 200, and never check if the filter worked.</li>
 <li>You take the first page for the whole list.</li>
 </ul>

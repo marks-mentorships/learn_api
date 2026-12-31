@@ -4,38 +4,43 @@
 
 > **Question:** Once curl said `Failed to connect`. Once you got a 404. In which of the two cases did your request reach a server?
 
-This page starts with the other case.
+<details markdown="1">
+<summary>Compare</summary>
 
-## A program that waits
+With the 404. Only a server can send a status code. In the other case, nobody was there.
+
+</details>
+
+## In the second tab
 
 > **Question:** `api-learn serve` has been running in the second tab all the time. What is it doing right now, while you read this?
 
-Nothing. It waits. That is what a **server** is: a program that waits at a port for requests, and answers each one.
+<details markdown="1">
+<summary>Compare</summary>
 
-It is not a special kind of computer. Your laptop is running a server right now. People also call the computer "the server", when its only job is to run such programs.
+Nothing. It waits.
 
-Stop it with **Ctrl + C**, and ask for listing 3:
+</details>
 
-```
-curl: (7) Failed to connect to 127.0.0.1 port 8400 after 0 ms: Couldn't connect to server
-```
+## A program that waits
 
-Nobody waits at door 8400 now. So nobody is there to say 404.
+A **server** is a program that waits at a port for requests, and answers each one. It is not a special kind of computer. Your laptop is running a server right now.
 
-> **Question:** In Stage 3 you made booking 58. You start the server again. Is the booking still there?
+People also call the computer "the server", when its only job is to run such programs.
 
-Start it, and look:
+> **Question:** In Stage 3 you made booking 58. You stop the server with **Ctrl + C** and start it again. Is the booking still there?
 
 ```bash
 curl -i http://127.0.0.1:8400/bookings/58
 ```
 
-## What came back
+<details markdown="1">
+<summary>Compare</summary>
 
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:26:51 GMT
+Date: Thu, 31 Dec 2026 16:46:55 GMT
 Content-Type: application/json
 Content-Length: 41
 
@@ -44,17 +49,22 @@ Content-Length: 41
 
 It is gone. The practice API keeps its data in memory, and a restart brings the first data back. You can break things and start again.
 
+</details>
+
 A real API keeps its data in a **database**, which is another program. Only the server talks to the database. A client never does. So the server can check every request before anything is read or changed.
 
 ## How the server finds the answer
 
 > **Question:** `GET /listings/3` works, and `GET /hotels/3` does not. How does the server know the difference?
 
-It has a list. The list of the practice API is a text file:
+The answer is in a text file. Look into it:
 
 ```bash
 cat practice/homestay.txt
 ```
+
+<details markdown="1">
+<summary>Compare</summary>
 
 ```text
 # The endpoints of the homestay API. One line is one endpoint.
@@ -71,7 +81,13 @@ GET       /payouts         200     key
 GET       /report          500     # broken on purpose
 ```
 
-One line is one **endpoint**: a method and a path that the server answers. The number is the status code when all goes well. The rest of the line says what the request needs: a key, or fields in the body.
+The server has a list. `/listings/{id}` is in it, and nothing in it begins with `/hotels`.
+
+</details>
+
+## One line, one endpoint
+
+One line of the list is one **endpoint**: a method and a path that the server answers. The number is the status code when all goes well. The rest of the line says what the request needs: a key, or fields in the body.
 
 `{id}` is a gap. Any value fits into it, so one line answers `/bookings/8`, `/bookings/9` and all the others.
 
@@ -79,7 +95,12 @@ One line is one **endpoint**: a method and a path that the server answers. The n
 
 > **Question:** How many endpoints of this API begin with `/bookings`? Two, or five?
 
+<details markdown="1">
+<summary>Compare</summary>
+
 Five. `GET /bookings` and `POST /bookings` have the same path, but they do two different things. The method belongs to the endpoint.
+
+</details>
 
 ## Two ways to miss
 
@@ -89,26 +110,23 @@ The option `-X` sets the method.
 
 ```bash
 curl -i http://127.0.0.1:8400/hosts
+curl -i -X POST http://127.0.0.1:8400/payouts
 ```
+
+<details markdown="1">
+<summary>Compare</summary>
 
 ```text
 HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:26:51 GMT
+Date: Thu, 31 Dec 2026 16:46:55 GMT
 Content-Type: application/json
 Content-Length: 41
 
 {"error": "There is nothing at /hosts."}
-```
-
-```bash
-curl -i -X POST http://127.0.0.1:8400/payouts
-```
-
-```text
 HTTP/1.1 405 Method Not Allowed
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:26:51 GMT
+Date: Thu, 31 Dec 2026 16:46:55 GMT
 Allow: GET
 Content-Type: application/json
 Content-Length: 56
@@ -119,11 +137,13 @@ Content-Length: 56
 - **404**: no line of the list has this path.
 - **405**: the path is in the list, but not with this method. The header `Allow` names the methods that work.
 
+</details>
+
 ## An API of your own
 
-> **Question:** The practice server reads its list from a text file. How many lines do you need for an API of your own?
+The practice server can read any list, also one that you write. One line is enough for an API.
 
-One. Make a file with the name `my_list.txt` in the course folder, and write this line into it:
+Make a file with the name `my_list.txt` in the course folder, and write this line into it:
 
 ```
 GET /bookings 200
@@ -140,11 +160,17 @@ The design API listens at http://127.0.0.1:8401
 Every request shows up here. Stop the server with Ctrl + C.
 ```
 
-It has the same data as the first one, but it waits at port 8401. Ask it for the bookings of Quan, and then for a listing:
+It has the same data as the first one, but it waits at port 8401.
+
+> **Question:** You ask your API for the bookings of Quan, and then for listing 3. What comes back?
 
 ```bash
 curl 'http://127.0.0.1:8401/bookings?guest=Quan'
+curl http://127.0.0.1:8401/listings/3
 ```
+
+<details markdown="1">
+<summary>Compare</summary>
 
 ```text
 {"data": [
@@ -153,19 +179,14 @@ curl 'http://127.0.0.1:8401/bookings?guest=Quan'
   {"id": 48, "listing_id": 11, "guest": "Quan", "check_in": "2027-08-11", "nights": 5},
   {"id": 49, "listing_id": 11, "guest": "Quan", "check_in": "2027-07-05", "nights": 3}
 ], "total": 4, "page": 1, "next_page": null}
-```
-
-```bash
-curl http://127.0.0.1:8401/listings/3
-```
-
-```text
 {"error": "There is nothing at /listings/3."}
 ```
 
-The listings are in its memory. But your list has no line for them, so no client can get them. An API offers what its list says, and nothing else.
+The listings are in its memory too. But your list has no line for them, so no client can get them. An API offers what its list says, and nothing else.
 
-So this is what **designing an API** means: you decide what stands in that list. The practice server does the work behind each line by itself. In a real project, an engineer like Tuan writes that part.
+</details>
+
+So this is what **designing an API** means: you decide what is in that list. The practice server does the work behind each line by itself. In a real project, an engineer like Tuan writes that part.
 
 ## Common mistakes
 

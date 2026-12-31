@@ -7,8 +7,9 @@
 #
 # Task: add two endpoints to the list below: one for all cities, one for a single city.
 #
-# Try it:    api-learn serve exercises/stage5/add_endpoint.txt     (in a new tab. It uses port 8401.)
-#            curl http://127.0.0.1:8401/cities
+# Try it:    stop the server of my_list.txt with Ctrl + C, because this one uses the same port. Then:
+#            api-learn serve exercises/stage5/add_endpoint.txt
+#            curl http://127.0.0.1:8401/cities     (in another tab)
 # Check it:  press v in the course window
 
 # method  path             status

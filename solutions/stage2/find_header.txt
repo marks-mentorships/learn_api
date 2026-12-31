@@ -8,7 +8,7 @@
 #
 # Check it:  press v in the course window
 
-Which header tells the server what program you use?     ->  User-Agent
-Which header tells the server which address you asked?  ->  Host
-Which header tells you the format of the answer?        ->  Content-Type
-Which header tells you how long the answer is?          ->  Content-Length
+Which header tells the server what program you use?             ->  User-Agent
+Which header tells the server which computer and port you want?  ->  Host
+Which header tells you the format of the answer?                ->  Content-Type
+Which header tells you how long the answer is?                  ->  Content-Length

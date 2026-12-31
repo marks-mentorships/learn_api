@@ -11,7 +11,7 @@ The course runs on the shared engine (`learn_engine`). This repo holds the conte
 The method comes from Jane Street's `socratic-tutor` skill (see the README). Every page, hint and check follows it.
 
 1. **Ask before you explain.** A new idea starts with a question in a quote block (`> **Question:** ...`). The learner guesses, runs a command, and compares.
-2. **No answer next to its question.** Put a command between them, or a new heading. A drawing that shows the answer comes after the question too.
+2. **No answer next to its question.** The answer is folded away behind **Compare**. The text below a closed fold must not give it away either: put a heading between them. The same goes for the title of a section, and for a drawing.
 3. **A wrong answer gets a smaller question**, never the solution. This holds for checks and for hints 1 and 2. Hint 3 is a worked example with other data: another listing, another booking.
 4. **One question at a time.** A check is one test that stops at the first problem.
 5. **Argue against the right idea now and then.** "Linh got a 404 and says that the API is down. Is that right?"
@@ -74,6 +74,25 @@ Every item is listed in `curriculum.yaml`. An `id` never changes: `progress.txt`
 - Do not use the data of an exercise in its lesson. The lesson uses other listings and bookings.
 
 **Lesson page:** `# Title`, `## From memory`, short `##` sections, one drawing, `## Common mistakes`, and a last line: `Press \`n\` and do the exercise.` or `Press \`n\` to move on.`
+
+A question and its answer look like this:
+
+```
+> **Question:** Is the API down?
+
+(a command, when there is something to try)
+
+<details markdown="1">
+<summary>Compare</summary>
+
+The output, the answer and a short reason.
+
+</details>
+```
+
+Definitions and rules stay visible, under a heading of their own, so that a learner finds them again. Only a question that the page answers later has no fold.
+
+The import of the learn site (`tools/sync-lessons.mjs` in `learn-data`) has a list of allowed tags, `TAGS`. Add `details` and `summary` to it before this course goes on the site.
 
 **Exercise file:** `Exercise: ...`, one or two lines of context, `Before you start:` with a question, `Task:`, `Try it:` and `Check it:`.
 

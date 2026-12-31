@@ -5,10 +5,11 @@
 <title>The number in the answer</title>
 <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
 h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
-pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;padding:0}
 img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
 blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}
+details{border:1px solid #ddd;border-radius:6px;padding:0 16px;margin:16px 0}summary{cursor:pointer;padding:10px 0;font-weight:600;color:#7c3aed}</style>
 </head>
 <body>
 <h1>The number in the answer</h1>
@@ -19,25 +20,41 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <p>Send the same request, and look at the server&rsquo;s tab too:</p>
 <pre><code class="language-bash">curl -i http://127.0.0.1:8400/listings/99
 </code></pre>
-<h2>What came back</h2>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:20:57 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 41
 
 {&quot;error&quot;: &quot;There is no 99 in listings.&quot;}
 </code></pre>
-<p>A server that is down says nothing at all. This one answered at once. It understood the request, looked for listing 99, and found none. The API works. The address is wrong.</p>
-<p>Now see what &ldquo;down&rdquo; looks like. Stop the server in its tab with <strong>Ctrl + C</strong>, and send the request again:</p>
+<p>No. A server that is down says nothing at all. This one answered at once. It understood the request, looked for listing 99, and found none. The API works. The address is wrong.</p>
+</details>
+<h2>What &ldquo;down&rdquo; looks like</h2>
+<p>Stop the server in its tab with <strong>Ctrl + C</strong>.</p>
+<blockquote>
+<p><strong>Question:</strong> You send the same request again. Which status code will you see now?</p>
+</blockquote>
+<details>
+<summary>Compare</summary>
+<p>None. Nobody answered, so there is no status code. This line comes from curl itself:</p>
 <pre><code>curl: (7) Failed to connect to 127.0.0.1 port 8400 after 0 ms: Couldn't connect to server
 </code></pre>
-<p>There is no status code, because nobody answered. This line comes from curl itself. Its last words can differ on your computer. Start the server again with <code>api-learn serve</code>.</p>
-<h2>The first digit</h2>
+<p>Its last words can differ on your computer.</p>
+</details>
+<p>Start the server again with <code>api-learn serve</code>.</p>
+<h2>An answer with an error</h2>
 <blockquote>
 <p><strong>Question:</strong> You get an answer with an error. What do you want to know first?</p>
 </blockquote>
-<p>Most people say: &ldquo;Is it my mistake, or theirs?&rdquo; The first digit tells you.</p>
+<details>
+<summary>Compare</summary>
+<p>Most people say: &ldquo;Is it my mistake, or theirs?&rdquo; The status code tells you.</p>
+</details>
+<h2>The first digit</h2>
+<p>The first digit of the status code says whose turn it is:</p>
 <table>
 <thead>
 <tr>
@@ -136,23 +153,29 @@ Content-Length: 41
 </table>
 <h2>Two cases</h2>
 <blockquote>
-<p><strong>Question:</strong> The server runs, and the path has the right form. You ask for <code>/listings/three</code>. Which first digit do you expect?</p>
+<p><strong>Question:</strong> The server runs, and you ask for <code>/listings/three</code>. Which first digit do you expect?</p>
 </blockquote>
 <pre><code class="language-bash">curl -i http://127.0.0.1:8400/listings/three
 </code></pre>
+<details>
+<summary>Compare</summary>
 <pre><code class="language-text">HTTP/1.1 404 Not Found
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:20:57 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 44
 
 {&quot;error&quot;: &quot;There is no three in listings.&quot;}
 </code></pre>
-<p>It is your turn: the request names a listing that does not exist. The body says so in words. Many APIs explain their errors like this. Always read that line.</p>
+<p>A 4: it is your turn. The request names a listing that does not exist. The body says so in words. Many APIs explain their errors like this. Always read that line.</p>
+</details>
 <blockquote>
 <p><strong>Question:</strong> You get a 500, and you send exactly the same request again. Can that help? And after a 404?</p>
 </blockquote>
+<details>
+<summary>Compare</summary>
 <p>After a 500 it can help. The server may be fine again in a minute, and your request was never the problem. After a 404 it cannot. The same wrong question gets the same answer.</p>
+</details>
 <h2>Common mistakes</h2>
 <ul>
 <li>You see an error in the body, but you never look at the code. Add <code>-i</code>.</li>

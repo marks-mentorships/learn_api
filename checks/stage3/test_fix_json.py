@@ -14,7 +14,7 @@ def test_the_body_is_json_with_the_same_facts():
     except ValueError as e:
         problem = f"JSON gives up near this line: {lines[e.lineno - 1].strip()[:60]} How does it differ from a line that is fine? Look at the line above it too."
     ask(not problem, problem)
-    ask(isinstance(body, dict), "The body is JSON, but not an object. Which signs stand around an object?")
+    ask(isinstance(body, dict), "The body is JSON, but not an object. Which signs go around an object?")
     for name, value in RIGHT.items():
         ask(name in body, f"The body has no {name} any more. Did you change a fact?")
         ask(body[name] == value and type(body[name]) is type(value),

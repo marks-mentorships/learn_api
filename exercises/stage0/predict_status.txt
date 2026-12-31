@@ -2,7 +2,9 @@
 #
 # Task:
 #   1. Write the status code you expect after each arrow. Guess all six before you send anything.
-#   2. Send each request with curl -i, and compare. The address starts with http://127.0.0.1:8400
+#   2. Send each request with curl -i, and compare. Put quotes around the address, like this:
+#          curl -i 'http://127.0.0.1:8400/listings/12'
+#      The next stage explains the quotes.
 #   3. Where you were wrong, change the number, and say to yourself why the server is right.
 #
 # Check it:  press v in the course window

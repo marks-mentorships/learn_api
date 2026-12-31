@@ -49,7 +49,7 @@ questions:
     options:
       a: "401"
       b: "403"
-      c: "404"
+      c: "400"
       d: "405"
     answer: b
     explanation: |

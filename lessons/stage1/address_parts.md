@@ -4,7 +4,12 @@
 
 > **Question:** curl shows only the body of an answer. Which option also shows the status code and the headers?
 
-Answer without looking back. The first command on this page uses it.
+<details markdown="1">
+<summary>Compare</summary>
+
+`-i`. The first command on this page uses it.
+
+</details>
 
 ## Read it like a letter
 
@@ -18,12 +23,13 @@ curl -i 'http://127.0.0.1:8400/listings?city=Hanoi&min_guests=6'
 
 Copy the address to paper and draw a line between the parts. Then send the request.
 
-## What came back
+<details markdown="1">
+<summary>Compare</summary>
 
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 158
 
@@ -36,6 +42,10 @@ One home fits. The server needed five facts to find it, and all five are in the 
 
 ![The address of the request, cut into protocol, host, port, path and query](../../images/stage1/address_parts/01_five_parts.png)
 
+</details>
+
+## The five parts
+
 | Part | Here | What it says |
 | --- | --- | --- |
 | **Protocol** | `http` | How the two programs talk. `https` is the same, but encrypted |
@@ -44,15 +54,22 @@ One home fits. The server needed five facts to find it, and all five are in the 
 | **Path** | `/listings` | What you want |
 | **Query** | `city=Hanoi&min_guests=6` | Which of them |
 
-An address like this is also called a **URL**. The signs `://`, `:` and `?` only stand between the parts.
+An address like this is also called a **URL**. The signs `://`, `:` and `?` only separate the parts.
 
 ## The part that nobody writes
 
-> **Question:** `http://homestay.example/listings` has no port. Does the request arrive at no port at all?
+One computer can run many servers at the same time. The **port** is the number of the door where one of them waits.
 
-One computer can run many servers at the same time. The **port** is the number of the door where one of them waits. Every request needs one.
+> **Question:** `http://homestay.example/listings` has no port. Does the request arrive at no door at all?
 
-When an address has no port, the client uses the usual one: **80** for `http`, and **443** for `https`. The practice API waits at another door, so you have to write `8400`.
+<details markdown="1">
+<summary>Compare</summary>
+
+It needs a door, like every request. When an address has no port, the client uses the usual one: **80** for `http`, and **443** for `https`.
+
+</details>
+
+The practice API waits at another door. That is why you have to write `8400`.
 
 ## Path or query?
 
@@ -62,10 +79,13 @@ When an address has no port, the client uses the usual one: **80** for `http`, a
 curl -i 'http://127.0.0.1:8400/listings?city=Vinh'
 ```
 
+<details markdown="1">
+<summary>Compare</summary>
+
 ```text
 HTTP/1.1 200 OK
 Server: practice-api
-Date: Thu, 31 Dec 2026 16:24:16 GMT
+Date: Thu, 31 Dec 2026 16:46:54 GMT
 Content-Type: application/json
 Content-Length: 55
 
@@ -76,15 +96,17 @@ It is not a 404. The path names a thing: the collection of listings. It exists. 
 
 For `/listings/99` it was different. That path names one listing, and there is no such listing.
 
+</details>
+
 ## Write a query
 
 - A `?` starts it.
 - A filter is a name, a `=` and a value: `city=Hue`. The name is a field of the data.
-- A `&` stands between two filters.
+- A `&` separates two filters.
 - This API also knows `min_` and `max_` in front of a field that holds a number: `min_guests=6`. Every API has its own names. Its documentation lists them.
-- An address cannot hold a space. Write `%20` in its place: `city=Hoi%20An`.
+- An address cannot hold a space. Write `%20` instead: `city=Hoi%20An`.
 
-> **Question:** The address above stands in quotes. What happens when you forget them?
+> **Question:** The address at the top of this page has quotes around it. What happens when you forget them?
 
 Try it with your own shell:
 
@@ -92,17 +114,22 @@ Try it with your own shell:
 curl http://127.0.0.1:8400/listings?city=Hanoi&min_guests=6
 ```
 
-Your shell reads the line before curl does. For the shell, `?` and `&` are commands.
+<details markdown="1">
+<summary>Compare</summary>
+
+Your shell reads the line before curl does. For the shell, `?` and `&` are signs with a meaning of their own.
 
 **Mac:** zsh looks for a file that fits the `?`, finds none, and stops: `no matches found: http://127.0.0.1:8400/listings?city=Hanoi`. Nothing reaches the server.
 
 **WSL:** bash reads `&` as "run this in the background". curl sends only the first half, and you get three homes. No error tells you that the second filter is missing.
 
+</details>
+
 So put quotes around every address with a `?`.
 
 ## A name that the server does not know
 
-> **Question:** You write `town` in the place of `city`. Do you get an error, no homes, or something else?
+> **Question:** You write `town` instead of `city`. Do you get an error, no homes, or something else?
 
 ```bash
 curl -s 'http://127.0.0.1:8400/listings?town=Hue' | tail -1
@@ -110,11 +137,16 @@ curl -s 'http://127.0.0.1:8400/listings?town=Hue' | tail -1
 
 Here `| tail -1` keeps only the last line. `-s` turns off the progress display that curl shows when its output goes to another program.
 
+<details markdown="1">
+<summary>Compare</summary>
+
 ```text
 ], "total": 12, "page": 1, "next_page": null}
 ```
 
-You get all 12, and a 200. This server ignores what it does not know, and many real APIs do the same. So a 200 does not mean "you got what you meant". Count what comes back.
+You get all 12, and no error. This server ignores what it does not know, and many real APIs do the same. So a 200 does not mean "you got what you meant". Count what comes back.
+
+</details>
 
 ## A long list comes in pieces
 
@@ -123,6 +155,9 @@ You get all 12, and a 200. This server ignores what it does not know, and many r
 ```bash
 curl 'http://127.0.0.1:8400/listings?per_page=5'
 ```
+
+<details markdown="1">
+<summary>Compare</summary>
 
 ```text
 {"data": [
@@ -134,18 +169,22 @@ curl 'http://127.0.0.1:8400/listings?per_page=5'
 ], "total": 12, "page": 1, "next_page": 2}
 ```
 
-Servers cut a long list into **pages**, so that no answer gets too big. The last line tells you the rest:
+It must tell you that there is more, and how to get it. Both are in the last line:
 
 - `total`: how many rows there are in all.
 - `next_page`: the number of the next page. You get it with `per_page=5&page=2`.
 - `null` means "nothing". When `next_page` is `null`, you have the last page.
 
-A server also does this when you did not ask for it. This one sends 20 rows at most, if you say nothing.
+</details>
+
+Servers cut a long list into **pages**, so that no answer gets too big. They also do it when you did not ask for it. If you say nothing, this server sends 20 rows. You can ask for more, but never for more than 50.
+
+A page after the last one is empty. It is not an error, because the collection exists.
 
 ## Common mistakes
 
 - No quotes around an address with a `?` or a `&`.
-- A space in the address. curl then says `URL rejected`, and nothing is sent.
+- A space in the address. curl then complains about the URL, and sends nothing.
 - You trust a 200, and never check if the filter worked.
 - You take the first page for the whole list.
 

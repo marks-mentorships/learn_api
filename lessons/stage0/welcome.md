@@ -2,11 +2,14 @@
 
 Most courses explain, and then they ask. This one turns it around. You get a question, you guess, you try it, and then you read why.
 
+It looks like this:
+
 > **Question:** How can a wrong guess help you more than reading the right answer?
 
-Think for ten seconds. Then read on.
+Think for ten seconds. Then click on **Compare**.
 
-## Why you guess
+<details markdown="1">
+<summary>Compare</summary>
 
 A guess shows what you believe. When the computer answers something else, you notice it, and you remember the reason. When it answers what you expected, you know that you can trust the idea.
 
@@ -14,11 +17,15 @@ A reader who gets the answer first sees neither of the two. So the most useful s
 
 ![An guesses that there are 50 listings, asks the server, gets a total of 12, and wonders why](../../images/stage0/welcome/01_guess_try_compare.png)
 
+</details>
+
 ## How a lesson works
 
-1. **Guess.** A question stands in a box. Answer it in your head, or on paper.
-2. **Try.** Run the command below the box.
-3. **Compare.** The next part of the page shows what came back, and why.
+1. **Guess.** A question has a grey line on its left. Answer it in your head, or on paper.
+2. **Try.** Is there a command below the question? Run it.
+3. **Compare.** Click on **Compare**. It shows what should come back, and why.
+
+Do not click before you have a guess. Nobody checks that but you.
 
 ## How an exercise works
 
@@ -61,7 +68,7 @@ You work for a small homestay company. It has 12 places to sleep in five cities.
 
 Everything runs on your own computer. Nothing you send here leaves it, and nothing you break is real.
 
-## Where you stand
+## Where do you start?
 
 The next item is a test with five questions. Nobody has explained anything yet. That is the point: your answers show where you should start.
 
@@ -94,7 +101,7 @@ Do you use Claude Code? Start it in this folder and type `/api-tutor`. It asks y
 
 ## Common mistakes
 
-- You read the answer before you guess. Then the page is only a text, and you forget it by Friday.
+- You click on **Compare** before you have a guess. Then the page is only a text, and you forget it by Friday.
 - You read all three hints at once. Stop after the first one, and try again.
 - You type `api-learn` in a new tab and see `command not found`. Type the two lines from "Three tabs" first.
 

@@ -25,7 +25,7 @@ questions:
       d: "`GET https://api.shop.example`"
     answer: b
     explanation: |
-      Take the host and the query away, and put a name in the place of the number. What is left is the method and the path of the endpoint.
+      Take the host and the query away, and replace the number with a name. What is left is the method and the path of the endpoint.
     related_item: server_and_endpoints
 
   - id: stage8_03
